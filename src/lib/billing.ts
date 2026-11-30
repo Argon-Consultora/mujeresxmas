@@ -2,7 +2,7 @@ import { PAYMENT_NOTIFICATIONS_PATH } from "@/config/navigation"
 import { PAYMENTS } from "@/content/pagos"
 import { cancelKiero } from "@/lib/kiero"
 import { cancelSubscription, chargeSubscription } from "@/lib/paypertic"
-import { applyPayment, paymentsMode, type PaymentRow } from "@/lib/payments"
+import { applyPayment, paymentsMode, syncsKiero, usesPaypertic, type PaymentRow } from "@/lib/payments"
 import { createAdminClient } from "@/lib/supabase/admin"
 
 // Cobro mensual de los planes pagos. Lo corre una tarea diaria (/api/cron/cobros):
@@ -46,7 +46,9 @@ export async function downgradeToFree(userId: string) {
     .select("email, canceled_at")
     .eq("user_id", userId)
     .maybeSingle()
-  if (kiero && !kiero.canceled_at) {
+  if (kiero && !kiero.canceled_at && !syncsKiero()) {
+    console.info("[downgradeToFree] modo prueba: se simula la baja en Kiero de", userId)
+  } else if (kiero && !kiero.canceled_at) {
     const result = await cancelKiero(kiero.email)
     if (result.ok) {
       await supabase
@@ -176,7 +178,7 @@ export async function cancelRenewal(userId: string): Promise<{ ok: true; until: 
   // Solo los planes que se pagan por el sitio (con vencimiento); los asignados a mano, desde el panel
   if (!membership?.renews_at) return { ok: false }
 
-  if (membership.subscription_id && paymentsMode() === "live") {
+  if (membership.subscription_id && usesPaypertic()) {
     const canceled = await cancelSubscription(membership.subscription_id, "Cancelada por la socia desde el sitio")
     if (!canceled) return { ok: false }
   }

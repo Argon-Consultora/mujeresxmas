@@ -1,20 +1,22 @@
 import { subscribeToKiero } from "@/lib/kiero"
-import { getPayment, isPayperticLive, subscriptionIdOf, type PayperticPayment } from "@/lib/paypertic"
+import { getPayment, payperticMode, subscriptionIdOf, type PayperticPayment } from "@/lib/paypertic"
 import { createAdminClient } from "@/lib/supabase/admin"
 
 // Cobros de los planes pagos. El estado de cada pago siempre se confirma consultando a Pay per TIC
 // (los avisos que llegan al sitio no vienen firmados) y recién ahí se activa el plan.
 //
 // Modos:
-// - live: PAYPERTIC_MODE=live y credenciales cargadas. Usa la API (en prueba o en producción, según
-//   la cuenta de Pay per TIC).
+// - live: PAYPERTIC_MODE=live y credenciales de producción. Cobra de verdad.
+// - test: PAYPERTIC_MODE=test y credenciales de la cuenta de prueba. Usa la API, pero solo acepta
+//   tarjetas de prueba. Kiero no se toca (el alta y la baja automáticas se simulan).
 // - simulated: en local sin PAYPERTIC_MODE. No llama a Pay per TIC: el pago se aprueba solo, para
 //   probar el circuito completo.
 // - off: en el sitio publicado sin PAYPERTIC_MODE. Los planes pagos siguen en "Próximamente".
-export type PaymentsMode = "live" | "simulated" | "off"
+export type PaymentsMode = "live" | "test" | "simulated" | "off"
 
 export function paymentsMode(): PaymentsMode {
-  if (isPayperticLive()) return "live"
+  const mode = payperticMode()
+  if (mode) return mode
   return process.env.NODE_ENV === "production" ? "off" : "simulated"
 }
 
@@ -33,6 +35,17 @@ export type PaymentRow = {
 
 // Estados de Pay per TIC que cuentan como pagado
 const PAID_STATUSES = new Set(["approved", "accredited"])
+
+// ¿Se usa la API de Pay per TIC? (en prueba o en producción)
+export function usesPaypertic(mode: PaymentsMode = paymentsMode()) {
+  return mode === "live" || mode === "test"
+}
+
+// El alta y la baja automáticas en Kiero solo con pagos reales; con pagos de prueba o simulados se
+// simulan, para no mandar invitaciones de verdad. El panel sigue pudiendo dar de alta a mano.
+export function syncsKiero() {
+  return paymentsMode() === "live"
+}
 
 export function isPaidStatus(status: string) {
   return PAID_STATUSES.has(status)
@@ -73,6 +86,10 @@ export async function applyPayment(row: PaymentRow, subscriptionId: string | nul
 async function activateKiero(userId: string) {
   const supabase = createAdminClient()
   if (!supabase) return
+  if (!syncsKiero()) {
+    console.info("[activateKiero] pago de prueba: se simula el alta en Kiero de", userId)
+    return
+  }
   // Ya tiene Kiero activo (p. ej. volvió a pagar después de cancelar)
   const { data: current } = await supabase
     .from("kiero_accounts")
@@ -147,7 +164,7 @@ export async function confirmPayment(ref: { providerPaymentId?: string; external
   })
 
   // Simulado: el pago ya quedó aprobado al crearlo
-  if (paymentsMode() !== "live") {
+  if (!usesPaypertic()) {
     if (isPaidStatus(row.status) && !row.applied_at) await applyPayment(row, null)
     return result(row.status)
   }

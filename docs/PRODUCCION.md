@@ -173,18 +173,30 @@ Todas están documentadas en `.env.example`. En producción:
 | `KIERO_API_URL` | Vacía, salvo que Kiero indique otra | Kiero |
 | `KIERO_INVITE_URL` | Link de invitación con `{token}`, si Kiero lo usa | Kiero |
 
-Cuando estén los cobros se suman las credenciales de Pay per TIC (punto 7).
+| `PAYPERTIC_MODE` | `test` mientras se prueba; `live` para cobrar de verdad (punto 7) | — |
+| `PAYPERTIC_COLLECTOR_ID` / `_USERNAME` / `_PASSWORD` / `_CLIENT_ID` / `_CLIENT_SECRET` | Credenciales de la cuenta de Pay per TIC (las de producción al pasar a `live`) | Ejecutivo de cuenta de Pay per TIC |
+| `PAYPERTIC_CONCEPT_ID` | Concepto del cobro, si Pay per TIC asigna uno | Pay per TIC |
+| `CRON_SECRET` | Clave larga al azar para la tarea diaria de cobros | Equipo (`openssl rand -hex 32`) |
 
 ## 7. Cobros con Pay per TIC (plan Crecer)
 
-Hoy el plan Crecer muestra **"Próximamente"**: no se puede contratar desde el sitio.
+Está programado y publicado en **modo prueba** (`PAYPERTIC_MODE=test`): se paga con la cuenta de
+prueba de Pay per TIC (solo tarjetas de prueba, no se cobra dinero real) y el alta y la baja
+automáticas en Kiero se simulan. Las tarjetas de los planes y el panel (`/admin/pagos`) lo avisan.
 
-- [ ] Credenciales de Pay per TIC a nombre de la clienta. — clienta con Pay per TIC
-- [ ] Resolver con el ejecutivo de cuenta: cómo es el primer cobro y la recurrencia, si la adhesión es obligatoria y cómo se cancela. — clienta con Pay per TIC
-- [ ] Programar la suscripción: el primer mes se cobra al suscribirse y el plan se activa cuando se aprueba ese pago. — equipo
-- [ ] Recibir las notificaciones de pago y confirmar cada estado consultando la API antes de activar un plan. — equipo
-- [ ] Bajar el plan al cancelar o si deja de pagar. — equipo
+- [x] Programar la suscripción: el primer mes se cobra al suscribirse y el plan se activa cuando se aprueba ese pago. — equipo
+- [x] Recibir las notificaciones de pago y confirmar cada estado consultando la API antes de activar un plan. — equipo
+- [x] Cobro mensual (tarea diaria de Vercel) y bajar el plan al cancelar o si deja de pagar. — equipo
+- [ ] Resolver con el ejecutivo de cuenta: que el formulario muestre "Mujeres x Más" como entidad, cómo se adhiere la tarjeta al débito y el concepto del cobro. — clienta con Pay per TIC
 - [ ] Probar todo en el entorno de prueba de Pay per TIC antes de cobrar de verdad.
+- [ ] Credenciales de producción de Pay per TIC a nombre de la clienta. — clienta con Pay per TIC
+
+**Pasar a cobros reales:**
+
+1. Cargar en Vercel las credenciales de producción de Pay per TIC (reemplazan a las de prueba).
+2. Cambiar `PAYPERTIC_MODE` de `test` a `live` y volver a publicar (redeploy).
+3. Desde ese momento los pagos dan de alta y de baja en Kiero de verdad (si `KIERO_MODE=live`).
+4. Borrar los pagos y suscripciones de prueba de las tablas `payments` y `memberships` antes de anunciar.
 
 ## 8. Kiero (tienda online incluida en Crecer)
 

@@ -3,6 +3,8 @@
 export const PAYMENTS = {
   subscribe: "Suscribirme",
   subscribing: "Te llevamos al pago…",
+  // Debajo del botón mientras Pay per TIC está en modo prueba
+  testModeNote: "Modo prueba: usá una tarjeta de prueba, no se cobra dinero real.",
   // Lo que ve la persona en el formulario de Pay per TIC
   conceptDescription: "Plan {plan} de Mujeres x Más: primer mes",
   // Débito de cada mes siguiente

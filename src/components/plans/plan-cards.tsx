@@ -18,10 +18,12 @@ type PlanCardsProps = {
   signedIn: boolean
   // Si ya se puede contratar un plan pago (Pay per TIC configurado o simulado en local)
   canSubscribe: boolean
+  // Pay per TIC en modo prueba: se avisa debajo del botón que no se cobra de verdad
+  testMode?: boolean
 }
 
 // Tarjetas de los planes: una por plan, en el orden que trae la base.
-export function PlanCards({ plans, currentPlanId, signedIn, canSubscribe }: PlanCardsProps) {
+export function PlanCards({ plans, currentPlanId, signedIn, canSubscribe, testMode = false }: PlanCardsProps) {
   return (
     <div
       className={cn(
@@ -38,6 +40,7 @@ export function PlanCards({ plans, currentPlanId, signedIn, canSubscribe }: Plan
             isCurrent={plan.id === currentPlanId}
             signedIn={signedIn}
             canSubscribe={canSubscribe}
+            testMode={testMode}
           />
         </BlurFade>
       ))}
@@ -73,9 +76,10 @@ type PlanCardProps = {
   isCurrent: boolean
   signedIn: boolean
   canSubscribe: boolean
+  testMode: boolean
 }
 
-function PlanCard({ plan, level, levels, isCurrent, signedIn, canSubscribe }: PlanCardProps) {
+function PlanCard({ plan, level, levels, isCurrent, signedIn, canSubscribe, testMode }: PlanCardProps) {
   const isPaid = plan.priceArs !== 0
   const kind: CardKind = !isPaid ? "free" : plan.id === PLANS_PAGE.featuredPlanId ? "featured" : "paid"
   const dark = kind === "featured"
@@ -171,6 +175,7 @@ function PlanCard({ plan, level, levels, isCurrent, signedIn, canSubscribe }: Pl
           purchasable={canSubscribe && plan.isActive && (plan.priceArs ?? 0) > 0}
           dark={dark}
           signedIn={signedIn}
+          testMode={testMode}
         />
       </div>
     </IconHoverArea>
@@ -276,6 +281,7 @@ function PlanAction({
   purchasable,
   dark,
   signedIn,
+  testMode,
 }: {
   planId: string
   isCurrent: boolean
@@ -283,6 +289,7 @@ function PlanAction({
   purchasable: boolean
   dark: boolean
   signedIn: boolean
+  testMode: boolean
 }) {
   if (isCurrent) {
     return (
@@ -290,7 +297,7 @@ function PlanAction({
     )
   }
   if (isPaid && purchasable) {
-    if (signedIn) return <SubscribeButton planId={planId} />
+    if (signedIn) return <SubscribeButton planId={planId} testMode={testMode} />
     return (
       <ShimmerLink href={ROUTES.registro} size="md" className="min-h-11 w-full">
         {PLANS_PAGE.guestCta}

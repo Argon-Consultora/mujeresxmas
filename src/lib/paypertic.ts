@@ -4,8 +4,8 @@ import { z } from "zod"
 // con su formulario de pago, donde la persona también deja adherida la tarjeta para los débitos
 // mensuales. Las credenciales van solo en el servidor (PAYPERTIC_*, ver .env.example).
 //
-// La API real se usa solo con PAYPERTIC_MODE=live y las credenciales cargadas. La cuenta arranca en
-// modo de prueba (STARTING): mismas URLs, pero solo acepta las tarjetas de prueba.
+// La API se usa con PAYPERTIC_MODE=test (cuenta de prueba, STARTING: solo acepta tarjetas de prueba)
+// o PAYPERTIC_MODE=live (producción), siempre con las credenciales cargadas. Las URLs son las mismas.
 
 const DEFAULT_AUTH_URL = "https://a.paypertic.com"
 const DEFAULT_API_URL = "https://api.paypertic.com"
@@ -16,17 +16,23 @@ const TOKEN_MARGIN_MS = 60_000
 
 const env = (name: string) => process.env[name]?.trim() || ""
 
-export function isPayperticLive() {
-  return (
-    env("PAYPERTIC_MODE") === "live" &&
-    [
-      "PAYPERTIC_COLLECTOR_ID",
-      "PAYPERTIC_USERNAME",
-      "PAYPERTIC_PASSWORD",
-      "PAYPERTIC_CLIENT_ID",
-      "PAYPERTIC_CLIENT_SECRET",
-    ].every((name) => Boolean(env(name)))
-  )
+export type PayperticMode = "test" | "live"
+
+// "test" o "live" si está configurado, null si no se usa la API
+export function payperticMode(): PayperticMode | null {
+  const mode = env("PAYPERTIC_MODE")
+  if (mode !== "test" && mode !== "live") return null
+  return hasCredentials() ? mode : null
+}
+
+function hasCredentials() {
+  return [
+    "PAYPERTIC_COLLECTOR_ID",
+    "PAYPERTIC_USERNAME",
+    "PAYPERTIC_PASSWORD",
+    "PAYPERTIC_CLIENT_ID",
+    "PAYPERTIC_CLIENT_SECRET",
+  ].every((name) => Boolean(env(name)))
 }
 
 const apiUrl = () => (env("PAYPERTIC_API_URL") || DEFAULT_API_URL).replace(/\/$/, "")

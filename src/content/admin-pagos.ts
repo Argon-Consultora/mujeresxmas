@@ -7,7 +7,8 @@ export const ADMIN_PAYMENTS = {
     pending: "Pagos en proceso",
   },
   mode: {
-    live: "Conectado a Pay per TIC",
+    live: "Conectado a Pay per TIC: cobros reales",
+    test: "Pay per TIC en modo prueba: solo tarjetas de prueba y Kiero simulado en los pagos",
     simulated: "Modo simulado: los pagos se aprueban solos (solo en local)",
     off: "Pagos apagados: los planes pagos muestran “Próximamente” hasta activar Pay per TIC",
   },

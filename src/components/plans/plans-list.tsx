@@ -6,6 +6,7 @@ import { listPlans } from "@/lib/plans"
 // Planes cargados en el admin, marcando el de la usuaria si tiene sesión. Va dentro de <Suspense>.
 export async function PlansList() {
   const [plans, summary] = await Promise.all([listPlans(), getAccountSummary()])
+  const mode = paymentsMode()
   if (!plans) {
     return (
       <p className="mx-auto max-w-4xl rounded-xl bg-background p-6 text-center">
@@ -18,7 +19,8 @@ export async function PlansList() {
       plans={plans}
       currentPlanId={summary?.membership?.planId ?? null}
       signedIn={Boolean(summary)}
-      canSubscribe={paymentsMode() !== "off"}
+      canSubscribe={mode !== "off"}
+      testMode={mode === "test"}
     />
   )
 }
