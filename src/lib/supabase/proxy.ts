@@ -60,7 +60,8 @@ export async function updateSession(request: NextRequest) {
   // Páginas privadas: sin sesión, al login y de vuelta a donde iba
   if (!data?.claims && PROTECTED_ROUTES.some((route) => path === route || path.startsWith(`${route}/`))) {
     const login = new URL(ROUTES.login, request.url)
-    login.searchParams.set("next", path)
+    // Con la consulta incluida (p. ej. ?pago=… al volver de Pay per TIC)
+    login.searchParams.set("next", `${path}${request.nextUrl.search}`)
     return redirectTo(login)
   }
 
