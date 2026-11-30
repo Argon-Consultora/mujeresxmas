@@ -62,6 +62,8 @@ export const ROUTES = {
 // Adonde Pay per TIC manda los avisos de cada pago (notification_url). Abierta a cualquiera: el
 // estado se confirma siempre consultando la API.
 export const PAYMENT_NOTIFICATIONS_PATH = "/api/paypertic/notificaciones"
+// Tarea diaria de cobros mensuales (vercel.json)
+export const BILLING_CRON_PATH = "/api/cron/cobros"
 
 // Páginas solo para visitantes: con sesión iniciada, el proxy redirige al inicio.
 export const GUEST_ONLY_ROUTES = [ROUTES.login, ROUTES.registro] as const

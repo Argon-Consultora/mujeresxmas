@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { CancelSubscription } from "@/components/account/cancel-subscription"
 import { AvatarUploader } from "@/components/account/avatar-uploader"
 import { CoverUploader } from "@/components/account/cover-uploader"
 import { MyCourses, MyEvents, MyNotifications } from "@/components/account/account-sections"
@@ -11,6 +12,7 @@ import { BandBackdrop, PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { PLANS_ANCHOR, ROUTES } from "@/config/navigation"
 import { ACCOUNT_SECTIONS, UPGRADE_PLAN_LABEL } from "@/content/mi-cuenta"
+import { PAYMENTS } from "@/content/pagos"
 import type { AccountSummary } from "@/lib/account"
 import type { CommunityEvent, Course } from "@/lib/content"
 import { formatDay, formatMonth, formatPrice } from "@/lib/format"
@@ -131,6 +133,19 @@ function PlanCard({ membership }: { membership: AccountSummary["membership"] }) 
             {membership.planPriceArs > 0 ? `${formatPrice(membership.planPriceArs)} por mes · ` : "Sin costo · "}
             desde el {formatDay(membership.startedAt)}
           </p>
+          {membership.renewsAt && (
+            <p
+              className={cn(
+                "mt-1.5 text-sm",
+                membership.cancelAtPeriodEnd ? "font-medium text-brand-soft" : "text-primary-foreground/70"
+              )}
+            >
+              {(membership.cancelAtPeriodEnd ? PAYMENTS.endsOn : PAYMENTS.renews).replace(
+                "{date}",
+                formatDay(membership.renewsAt)
+              )}
+            </p>
+          )}
           {membership.planFeatures.length > 0 && (
             <IconHoverArea className="mt-6 border-t border-primary-foreground/15 pt-6">
               <h3 className="text-sm font-medium text-primary-foreground/70">Qué incluye</h3>
@@ -154,15 +169,20 @@ function PlanCard({ membership }: { membership: AccountSummary["membership"] }) 
               </ul>
             </IconHoverArea>
           )}
-          <IconHoverArea className="mt-8 w-full sm:w-fit md:mt-auto md:pt-8">
-            <Link
-              href={`${ROUTES.membresia}#${PLANS_ANCHOR}`}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-strong px-5 py-2 text-sm font-semibold text-white transition-opacity outline-none hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/40"
-            >
-              <HoverIcon name="trending-up" size={16} />
-              {UPGRADE_PLAN_LABEL}
-            </Link>
-          </IconHoverArea>
+          <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap md:mt-auto md:pt-8">
+            <IconHoverArea className="w-full sm:w-fit">
+              <Link
+                href={`${ROUTES.membresia}#${PLANS_ANCHOR}`}
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-strong px-5 py-2 text-sm font-semibold text-white transition-opacity outline-none hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/40"
+              >
+                <HoverIcon name="trending-up" size={16} />
+                {UPGRADE_PLAN_LABEL}
+              </Link>
+            </IconHoverArea>
+            {membership.renewsAt && !membership.cancelAtPeriodEnd && (
+              <CancelSubscription planName={membership.planName} until={formatDay(membership.renewsAt)} />
+            )}
+          </div>
         </div>
       ) : (
         <p className="relative mt-10 text-sm text-primary-foreground/70">

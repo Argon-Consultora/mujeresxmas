@@ -28,6 +28,7 @@ export type PaymentRow = {
   status: string
   applied_at: string | null
   created_at: string
+  kind: "first" | "recurring"
 }
 
 // Estados de Pay per TIC que cuentan como pagado
@@ -37,8 +38,8 @@ export function isPaidStatus(status: string) {
   return PAID_STATUSES.has(status)
 }
 
-// Activa el plan del pago (una sola vez) y da de alta en Kiero si el plan es pago.
-async function applyPayment(row: PaymentRow, subscriptionId: string | null) {
+// Activa (primer pago) o renueva (débito mensual) el plan del pago, una sola vez y da de alta en Kiero si el plan es pago.
+export async function applyPayment(row: PaymentRow, subscriptionId: string | null) {
   const supabase = createAdminClient()
   if (!supabase) return false
 
@@ -62,7 +63,8 @@ async function applyPayment(row: PaymentRow, subscriptionId: string | null) {
     return false
   }
 
-  await activateKiero(row.user_id)
+  // Kiero se da de alta con el primer pago; los débitos mensuales solo renuevan el plan
+  if (row.kind === "first") await activateKiero(row.user_id)
   return true
 }
 
@@ -71,6 +73,14 @@ async function applyPayment(row: PaymentRow, subscriptionId: string | null) {
 async function activateKiero(userId: string) {
   const supabase = createAdminClient()
   if (!supabase) return
+  // Ya tiene Kiero activo (p. ej. volvió a pagar después de cancelar)
+  const { data: current } = await supabase
+    .from("kiero_accounts")
+    .select("canceled_at")
+    .eq("user_id", userId)
+    .maybeSingle()
+  if (current && !current.canceled_at) return
+
   const { data: user } = await supabase.auth.admin.getUserById(userId)
   const email = user?.user?.email
   if (!email) return
@@ -114,7 +124,7 @@ async function syncPayment(row: PaymentRow, payment: PayperticPayment) {
 }
 
 const ROW_COLUMNS =
-  "id, user_id, plan_id, external_transaction_id, provider_payment_id, amount, status, applied_at, created_at"
+  "id, user_id, plan_id, external_transaction_id, provider_payment_id, amount, status, applied_at, created_at, kind"
 
 // Confirma un pago con la API a partir del id de Pay per TIC (aviso) o del nuestro (vuelta del
 // formulario). Devuelve el estado confirmado y el plan, o null si no se encontró.

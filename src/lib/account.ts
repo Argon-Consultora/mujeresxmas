@@ -11,6 +11,9 @@ export type ActiveMembership = {
   planPriceArs: number
   planFeatures: string[]
   startedAt: string
+  // Planes pagos por el sitio: hasta cuándo está pago y si la socia lo canceló
+  renewsAt: string | null
+  cancelAtPeriodEnd: boolean
 }
 
 export type AccountSummary = {
@@ -30,7 +33,7 @@ export const getAccountSummary = cache(async (): Promise<AccountSummary | null> 
     supabase.from("profiles").select("created_at").eq("id", user.id).maybeSingle(),
     supabase
       .from("memberships")
-      .select("started_at, plans (id, name, description, price_ars, features)")
+      .select("started_at, renews_at, cancel_at_period_end, plans (id, name, description, price_ars, features)")
       .eq("user_id", user.id)
       .eq("status", "active")
       .maybeSingle(),
@@ -54,6 +57,8 @@ export const getAccountSummary = cache(async (): Promise<AccountSummary | null> 
             planPriceArs: plan.price_ars ?? 0,
             planFeatures: plan.features,
             startedAt: membership.started_at,
+            renewsAt: membership.renews_at ?? null,
+            cancelAtPeriodEnd: Boolean(membership.cancel_at_period_end),
           }
         : null,
   }

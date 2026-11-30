@@ -1,10 +1,12 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import { PAYMENT_NOTIFICATIONS_PATH, ROUTES } from "@/config/navigation"
 import { PAYMENTS } from "@/content/pagos"
 import { getAccountSummary } from "@/lib/account"
+import { cancelRenewal } from "@/lib/billing"
 import { createPayment } from "@/lib/paypertic"
 import { paymentsMode } from "@/lib/payments"
 import { listPlans } from "@/lib/plans"
@@ -23,7 +25,10 @@ export async function startSubscription(planId: string): Promise<SubscribeState>
 
   const summary = await getAccountSummary()
   if (!summary?.user.email) redirect(`${ROUTES.login}?next=${encodeURIComponent(ROUTES.membresia)}`)
-  if (summary.membership?.planId === planId) return { status: "error", message: "Ya tenés este plan." }
+  // El mismo plan solo si lo canceló: vuelve a pagar y sigue sin cortes
+  if (summary.membership?.planId === planId && !summary.membership.cancelAtPeriodEnd) {
+    return { status: "error", message: "Ya tenés este plan." }
+  }
 
   const plan = (await listPlans())?.find((p) => p.id === planId)
   if (!plan?.isActive || !plan.priceArs || plan.priceArs <= 0) {
@@ -77,4 +82,19 @@ export async function startSubscription(planId: string): Promise<SubscribeState>
     .eq("external_transaction_id", externalTransactionId)
 
   redirect(payment.form_url)
+}
+
+export type CancelState = { status: "idle" } | { status: "done" } | { status: "error"; message: string }
+
+// Cancelar el plan pago desde Mi cuenta: no se debita más y el plan sigue hasta el vencimiento.
+export async function cancelMembership(): Promise<CancelState> {
+  const summary = await getAccountSummary()
+  if (!summary) redirect(`${ROUTES.login}?next=${encodeURIComponent(ROUTES.miCuenta)}`)
+  if (!summary.membership?.renewsAt || summary.membership.cancelAtPeriodEnd) {
+    return { status: "error", message: PAYMENTS.cancel.nothingToCancel }
+  }
+  const result = await cancelRenewal(summary.user.id)
+  if (!result.ok) return { status: "error", message: PAYMENTS.cancel.failed }
+  revalidatePath(ROUTES.miCuenta)
+  return { status: "done" }
 }

@@ -89,7 +89,9 @@ async function request(method: "GET" | "POST", path: string, body?: unknown): Pr
       console.error("[paypertic]", method, path, response.status, (await response.text()).slice(0, 500))
       return null
     }
-    return await response.json()
+    // Algunas respuestas (p. ej. cancelar) pueden venir sin cuerpo
+    const text = await response.text()
+    return text ? JSON.parse(text) : {}
   } catch (error) {
     console.error("[paypertic]", method, path, error instanceof Error ? error.message : error)
     return null
@@ -199,4 +201,50 @@ export async function getPayment(paymentId: string): Promise<PayperticPayment | 
       : null
   const parsed = paymentSchema.safeParse(Array.isArray(list) ? list[0] : null)
   return parsed.success ? parsed.data : null
+}
+
+export type SubscriptionCharge = {
+  externalTransactionId: string
+  amount: number
+  conceptId: string
+  description: string
+  // Fecha en la que se debita (el vencimiento del mes que se paga)
+  dueDate: Date
+  notificationUrl: string
+}
+
+// Débito mensual sobre la adhesión que dejó la persona al pagar el primer mes. Pay per TIC lo procesa
+// cerca del vencimiento y avisa la aprobación o el rechazo.
+export async function chargeSubscription(
+  subscriptionId: string,
+  input: SubscriptionCharge
+): Promise<PayperticPayment | null> {
+  const data = await request("POST", `/suscripciones/adhesion/${encodeURIComponent(subscriptionId)}/pago`, {
+    currency_id: "ARS",
+    external_transaction_id: input.externalTransactionId,
+    due_date: apiDate(input.dueDate),
+    notification_url: input.notificationUrl,
+    details: [
+      {
+        external_reference: input.externalTransactionId,
+        concept_id: input.conceptId,
+        concept_description: input.description,
+        amount: input.amount,
+      },
+    ],
+  })
+  const parsed = paymentSchema.safeParse(data)
+  if (!parsed.success) {
+    if (data) console.error("[paypertic] respuesta inesperada al debitar la adhesión", parsed.error.message)
+    return null
+  }
+  return parsed.data
+}
+
+// Cancela la adhesión: no se le vuelve a debitar nada.
+export async function cancelSubscription(subscriptionId: string, reason: string): Promise<boolean> {
+  const data = await request("POST", `/suscripciones/cancelar/${encodeURIComponent(subscriptionId)}`, {
+    status_detail: reason,
+  })
+  return data !== null
 }

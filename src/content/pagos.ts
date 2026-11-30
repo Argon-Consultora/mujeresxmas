@@ -5,6 +5,8 @@ export const PAYMENTS = {
   subscribing: "Te llevamos al pago…",
   // Lo que ve la persona en el formulario de Pay per TIC
   conceptDescription: "Plan {plan} de Mujeres x Más: primer mes",
+  // Débito de cada mes siguiente
+  monthlyConcept: "Plan {plan} de Mujeres x Más: cuota mensual",
   // Detalle del pago en la página de vuelta
   summary: {
     plan: "Plan",
@@ -48,6 +50,19 @@ export const PAYMENTS = {
     },
   },
   secondaryCta: "Ir a mi cuenta",
+  // Renovación y cancelación en Mi cuenta
+  renews: "Se renueva el {date}",
+  endsOn: "Cancelado: sigue activo hasta el {date}",
+  cancel: {
+    trigger: "Cancelar suscripción",
+    title: "¿Cancelar tu suscripción?",
+    text: "No se te va a cobrar más. Tu plan {plan} y todos sus beneficios siguen hasta el {date}; después pasás al plan Inicio, sin costo.",
+    keep: "Mantener mi plan",
+    confirm: "Sí, cancelar",
+    canceling: "Cancelando…",
+    nothingToCancel: "Tu plan no tiene una suscripción para cancelar.",
+    failed: "No pudimos cancelar la suscripción. Volvé a intentar en unos minutos.",
+  },
   // Próximos pasos después de un pago aprobado
   nextSteps: {
     title: "Qué sigue",
