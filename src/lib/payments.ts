@@ -27,6 +27,7 @@ export type PaymentRow = {
   amount: number
   status: string
   applied_at: string | null
+  created_at: string
 }
 
 // Estados de Pay per TIC que cuentan como pagado
@@ -112,7 +113,8 @@ async function syncPayment(row: PaymentRow, payment: PayperticPayment) {
   return payment.status
 }
 
-const ROW_COLUMNS = "id, user_id, plan_id, external_transaction_id, provider_payment_id, amount, status, applied_at"
+const ROW_COLUMNS =
+  "id, user_id, plan_id, external_transaction_id, provider_payment_id, amount, status, applied_at, created_at"
 
 // Confirma un pago con la API a partir del id de Pay per TIC (aviso) o del nuestro (vuelta del
 // formulario). Devuelve el estado confirmado y el plan, o null si no se encontró.
@@ -126,7 +128,13 @@ export async function confirmPayment(ref: { providerPaymentId?: string; external
   else return null
   const { data: row } = await query.maybeSingle<PaymentRow>()
   if (!row) return null
-  const result = (status: string) => ({ status, planId: row.plan_id, userId: row.user_id })
+  const result = (status: string) => ({
+    status,
+    planId: row.plan_id,
+    userId: row.user_id,
+    amount: Number(row.amount),
+    createdAt: row.created_at,
+  })
 
   // Simulado: el pago ya quedó aprobado al crearlo
   if (paymentsMode() !== "live") {

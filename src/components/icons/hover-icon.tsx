@@ -14,6 +14,7 @@ import { CheckIcon } from "@/components/icons/check"
 import { ChevronDownIcon } from "@/components/icons/chevron-down"
 import { CheckCheckIcon } from "@/components/icons/check-check"
 import { CircleCheckIcon } from "@/components/icons/circle-check"
+import { ClockIcon } from "@/components/icons/clock"
 import { CompassIcon } from "@/components/icons/compass"
 import { CpuIcon } from "@/components/icons/cpu"
 import { DownloadIcon } from "@/components/icons/download"
@@ -63,6 +64,7 @@ const ICONS = {
   "check-check": CheckCheckIcon,
   "chevron-down": ChevronDownIcon,
   "circle-check": CircleCheckIcon,
+  clock: ClockIcon,
   compass: CompassIcon,
   cpu: CpuIcon,
   download: DownloadIcon,
