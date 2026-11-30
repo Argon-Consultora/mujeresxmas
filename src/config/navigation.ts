@@ -38,6 +38,7 @@ export const ROUTES = {
   adminEventos: "/admin/eventos",
   adminNotificaciones: "/admin/notificaciones",
   adminPlanes: "/admin/planes",
+  adminPagos: "/admin/pagos",
   adminEmpresas: "/admin/empresas",
   adminContactos: "/admin/contactos",
   adminBlog: "/admin/blog",
@@ -82,6 +83,7 @@ export const ADMIN_NAV = [
   { href: ROUTES.adminBlog, label: "Blog", icon: "file-text" },
   { href: ROUTES.adminNotificaciones, label: "Notificaciones", icon: "bell" },
   { href: ROUTES.adminPlanes, label: "Planes", icon: "sparkles" },
+  { href: ROUTES.adminPagos, label: "Pagos", icon: "wallet" },
   { href: ROUTES.adminEmpresas, label: "Empresas", icon: "heart-handshake" },
   { href: ROUTES.adminContactos, label: "Contactos", icon: "mail-check" },
 ] as const
