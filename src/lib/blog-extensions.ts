@@ -2,7 +2,7 @@ import Image from "@tiptap/extension-image"
 import Link from "@tiptap/extension-link"
 import StarterKit from "@tiptap/starter-kit"
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
+import { SITE_URL } from "@/config/site-url"
 
 // "/kiero" o una dirección del propio sitio. "//otro.com" es externa.
 function isInternalLink(href: unknown) {

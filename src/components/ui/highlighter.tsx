@@ -54,6 +54,12 @@ export function Highlighter({
     let resizeObserver: ResizeObserver | null = null
 
     if (shouldShow && element) {
+      // Adaptado: rough-notation pone el trazo (un svg absoluto) dentro del elemento padre. Si ese
+      // padre no está posicionado, el trazo se ubica respecto de un ancestro más lejano (p. ej. la
+      // animación de entrada) y queda corrido cuando esa animación termina. Se ancla al padre.
+      const host = element.parentElement
+      if (host && getComputedStyle(host).position === "static") host.style.position = "relative"
+
       const currentPadding = () =>
         paddingEm === undefined ? padding : paddingEm * parseFloat(getComputedStyle(element).fontSize)
 
@@ -71,12 +77,15 @@ export function Highlighter({
       annotation = currentAnnotation
       currentAnnotation.show()
 
-      // Adaptado: se redibuja sin animar y solo si el texto cambió de lugar o de ancho (cambio de
-      // tipografía, giro de pantalla). Así no se repite el trazo cada vez que crece la página.
+      // Adaptado: se redibuja sin animar y solo si el texto cambió de lugar o de tamaño (cambio de
+      // tipografía, giro de pantalla). Así no se repite el trazo cada vez que crece la página. Mide
+      // también la posición vertical: si la tipografía carga tarde y el título se reacomoda en otras
+      // líneas, el subrayado no queda flotando debajo.
       const parent = element.parentElement ?? element
       const measure = () => {
         const box = element.getBoundingClientRect()
-        return `${box.left - parent.getBoundingClientRect().left}:${box.width}`
+        const parentBox = parent.getBoundingClientRect()
+        return [box.left - parentBox.left, box.top - parentBox.top, box.width, box.height].map(Math.round).join(":")
       }
       let lastMeasure = measure()
       const redraw = () => {
@@ -104,7 +113,10 @@ export function Highlighter({
   }, [shouldShow, action, color, strokeWidth, animationDuration, iterations, padding, paddingEm, multiline])
 
   return (
-    <span ref={elementRef} className={inline ? "relative inline bg-transparent" : "relative inline-block bg-transparent"}>
+    <span
+      ref={elementRef}
+      className={inline ? "relative inline bg-transparent" : "relative inline-block bg-transparent"}
+    >
       {children}
     </span>
   )

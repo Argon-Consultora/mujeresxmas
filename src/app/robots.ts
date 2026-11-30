@@ -2,8 +2,7 @@ import type { MetadataRoute } from "next"
 
 import { ROUTES } from "@/config/navigation"
 import { REGISTRATION_ONLY } from "@/config/site-mode"
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+import { SITE_URL } from "@/config/site-url"
 
 export default function robots(): MetadataRoute.Robots {
   return {

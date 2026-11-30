@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader, SiteHeaderView } from "@/components/site-header/site-header";
 import { SiteHeaderWithSession } from "@/components/site-header/site-header-with-session";
 import { Toaster } from "@/components/toast/toaster";
+import { SITE_URL } from "@/config/site-url";
 import "./globals.css";
 
 // Textos y botones
@@ -29,15 +30,16 @@ const script = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Mujeres x Más",
     template: "%s | Mujeres x Más",
   },
   description:
     "Una comunidad de emprendedoras que se acompañan para vender más, ordenar sus números y crecer.",
+  // Al compartir un link: la imagen sale de app/opengraph-image.jpg
+  openGraph: { siteName: "Mujeres x Más", locale: "es_AR", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

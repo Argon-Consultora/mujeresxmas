@@ -28,6 +28,7 @@ import {
   toArgentinaInput,
 } from "@/lib/blog-shared"
 import type { ContentStatus } from "@/lib/content-status"
+import { SITE_URL } from "@/config/site-url"
 import { cn } from "@/lib/utils"
 import {
   countWords,
@@ -64,7 +65,7 @@ const toValues = (post: EditablePost | null): Values => ({
 })
 
 // Dirección con la que se muestra la vista previa de Google
-const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mujeresxmas.com").replace(/^https?:\/\//, "")
+const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "")
 
 const SECONDARY_BUTTON = pillLinkVariants({ variant: "outline", size: "md" })
 const SMALL_BUTTON = cn(pillLinkVariants({ variant: "outline", size: "sm" }), "rounded-lg")

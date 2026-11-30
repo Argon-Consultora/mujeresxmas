@@ -1,4 +1,5 @@
 import { PAYMENT_NOTIFICATIONS_PATH } from "@/config/navigation"
+import { SITE_URL } from "@/config/site-url"
 import { PAYMENTS } from "@/content/pagos"
 import { cancelKiero } from "@/lib/kiero"
 import { cancelSubscription, chargeSubscription } from "@/lib/paypertic"
@@ -100,7 +101,7 @@ async function chargeNextMonth(membership: DueMembership) {
     conceptId: process.env.PAYPERTIC_CONCEPT_ID?.trim() || membership.plan_id,
     description: PAYMENTS.monthlyConcept.replace("{plan}", membership.plans?.name ?? ""),
     dueDate: new Date(Math.max(new Date(membership.renews_at).getTime(), Date.now() + DAY_MS)),
-    notificationUrl: `${siteUrl()}${PAYMENT_NOTIFICATIONS_PATH}`,
+    notificationUrl: `${SITE_URL}${PAYMENT_NOTIFICATIONS_PATH}`,
   })
   if (!payment) {
     // Se borra para volver a intentarlo mañana
@@ -112,10 +113,6 @@ async function chargeNextMonth(membership: DueMembership) {
     .update({ provider_payment_id: payment.id, status: payment.status, status_detail: payment.status_detail ?? null })
     .eq("id", row.id)
   return true
-}
-
-function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "")
 }
 
 export async function runMonthlyBilling(now = new Date()): Promise<BillingReport | null> {

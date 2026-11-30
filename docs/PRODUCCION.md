@@ -9,81 +9,55 @@ Cada punto dice **quién** lo resuelve: el equipo (programación), la clienta, o
 
 ---
 
-## 0. Estado actual (actualizado el 13/11/2026)
+## 0. Estado actual (actualizado el 30/11/2026)
 
-Resumen rápido para no perder el hilo. El detalle de cada punto está más abajo.
+El sitio está **terminado y revisado** en `https://mujeresxmas.vercel.app`: todas las páginas se
+probaron en celular (320 y 375 px), tablet y escritorio sin desbordes, con página de error propia,
+imagen para compartir en todas las páginas (`src/app/opengraph-image.jpg`), sitemap y robots.
 
-### Funciona hoy en prueba (`mujeresxmas.vercel.app`)
+Hoy está en **modo solo registro** (el público ve `/sumate`), con **pagos de prueba** de Pay per TIC
+y el **alta automática en Kiero simulada**. Para lanzar faltan solo estos tres pasos:
 
-- **Inicio** completo: portada con retratos en profundidad, pilares, planes, lo que hay adentro,
-  cursos, Kiero (maqueta de la app en dos celulares), notas, voces y eventos.
-- **Registro, ingreso, cierre de sesión y recuperación de contraseña**, con confirmación por correo
-  (sale por el SMTP de Hostinger de `micuenta@mujeresxmas.com`, configurado en Supabase el 25/11/2026).
-- **Plan Comunidad automático** al registrarse.
-- **Mi cuenta** y **editar perfil** con foto.
-- **Membresía** (`/membresia`): elegí tu momento, planes con el recomendado resaltado, comparación y
-  preguntas frecuentes animadas. `/planes` redirige acá.
-- **Empresas** (`/empresas`): propuestas por tipo de organización y formulario que guarda el pedido;
-  las administradoras lo ven en `/admin/empresas`.
-- **Kiero** (`/kiero`) y activación de la tienda en **modo prueba**: todo simulado, no toca la API real.
-- **Panel de administración**: usuarias, planes editables, notificaciones, blog con comentarios,
-  altas y bajas de Kiero (simuladas) y pedidos de empresas.
-- **Blog** con búsqueda, comentarios y avisos.
-- **Notificaciones** y avisos flotantes.
+### Paso 1: dominio real
 
-### Pendiente en el entorno de prueba
+1. Conectar `mujeresxmas.com` y `www.mujeresxmas.com` en Vercel → Settings → Domains (uno redirige
+   al otro) y cargar los DNS que pide Vercel en el proveedor del dominio. — clienta carga los DNS
+2. Marcar `mujeresxmas.com` como dominio de producción. Los links absolutos (correos, sitemap, imagen
+   para compartir, avisos de Pay per TIC) toman ese dominio solos (`src/config/site-url.ts`).
+   Opcional: cargar `NEXT_PUBLIC_SITE_URL=https://mujeresxmas.com` para fijarlo.
+3. Supabase → Authentication → URL Configuration: **Site URL** `https://mujeresxmas.com` y sumar
+   `https://mujeresxmas.com/**` y `https://www.mujeresxmas.com/**` a las Redirect URLs (punto 3).
+4. Cargar `SITE_MODE=abierto` en Vercel para mostrar el sitio completo.
+5. Volver a publicar (Deployments → Redeploy) y revisar que cargue con el dominio.
 
-- [ ] **Modo solo registro activo** (`SITE_MODE` vacío): el público solo ve `/sumate` y `/baja`; el
-  resto redirige a `/sumate`. Las administradoras entran por `/admin` y con sesión ven todo. Para el
-  lanzamiento, cargar `SITE_MODE=abierto` en Vercel y volver a desplegar (`src/config/site-mode.ts`). — equipo
+### Paso 2: pagos reales (Pay per TIC)
 
-- [ ] **Correos con el SMTP de Hostinger** (agradecimiento de `/sumate` y envíos masivos de `/admin/contactos`):
-  con una casilla del dominio de la clienta. Cargar en `.env.local` y en Vercel `EMAIL_PROVIDER=smtp`,
-  `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465`, `SMTP_USER` (la casilla completa), `SMTP_PASSWORD` y
-  `EMAIL_FROM` con esa misma casilla. Hostinger limita la cantidad de correos por día según el plan de la
-  casilla: para envíos masivos grandes conviene Brevo o Resend con el dominio autenticado. — equipo
-  Con el mismo SMTP salen el **correo de bienvenida** (al confirmar la cuenta) y los **avisos al equipo**
-  (registro en `/sumate` y pedido de empresa) a la casilla de `ADMIN_NOTIFY_EMAIL`. Los textos están en
-  `src/content/correos.ts` y el diseño en `src/lib/email-templates.ts`. Al cambiar el diseño o los textos de
-  confirmación y recuperación, correr `npm run correos` (regenera `supabase/templates`) y volver a pegarlas
-  en Supabase → Authentication → Emails → Templates. También avisa al equipo cada cuenta nueva confirmada.
+1. Pedir al ejecutivo de cuenta las **credenciales de producción** y resolver los temas del punto 7
+   (nombre que muestra el formulario y adhesión de la tarjeta al débito mensual).
+2. Reemplazar en Vercel las `PAYPERTIC_*` por las de producción y cambiar `PAYPERTIC_MODE` de
+   `test` a `live`.
+3. Redeploy. Desaparece el aviso de "modo prueba" de los planes y del panel.
+4. Borrar los pagos de prueba (tablas `payments` y las membresías pagas de prueba).
 
-- [x] **SMTP de Hostinger en Supabase** para la confirmación de cuenta y la recuperación de contraseña,
-  con las plantillas de `supabase/templates`. Site URL `https://mujeresxmas.vercel.app` y Redirect URLs
-  `https://mujeresxmas.vercel.app/**` y `http://localhost:3000/**`. Al conectar el dominio, cambiarlos
-  como dice el punto 3.
+### Paso 3: Kiero real
 
-### Hallazgos del análisis del código (17/11/2026)
+`KIERO_MODE=live` y la clave ya están cargados: el panel ya da de alta y de baja de verdad. El alta
+y la baja **automáticas** al pagar o cancelar Crecer se activan solas cuando `PAYPERTIC_MODE=live`
+(paso 2). Antes, confirmar con Kiero lo que sigue abierto del punto 8 y borrar las altas simuladas.
 
-Cosas que el sitio todavía no hace, aunque parezca que sí:
+### Depende de la clienta (no bloquea el lanzamiento técnico)
 
-- [ ] **Casi ningún correo propio sale del sitio.** Brevo (o Resend) solo se usa para el agradecimiento de `/sumate`
-  y los correos masivos de `/admin/contactos` (`src/lib/email.ts`). Los demás son los de Supabase (confirmación y
-  recuperación). Falta: bienvenida, aviso de pedido de empresa y, más
-  adelante, avisos de pago. — equipo
-- [ ] **`SUPABASE_SECRET_KEY` no se usa**: se puede dejar de pedir o reservarla para los avisos de
-  pago (punto 7), que necesitan escribir sin sesión. — equipo
-- [ ] **Sin página de error**: falta `error.tsx` y `global-error.tsx`; si algo falla se ve la
-  pantalla genérica de Next. — equipo
-- [ ] **Sin imagen para compartir**: solo las notas del blog tienen Open Graph; el resto de las
-  páginas se comparte sin foto ni descripción propia. — equipo
-- [ ] **Sin analítica** (GA4 o Vercel Analytics). — equipo, con la cuenta de la clienta
-- [ ] **Sin protección contra bots** en registro y Empresas más allá del campo trampa. Conviene
-  sumar Cloudflare Turnstile (gratis) en Supabase Auth y en el formulario. — equipo
-- [ ] **`supabase/config.toml`** tiene `site_url` y redirects en `localhost`: es la configuración
-  local; la de producción se carga en el panel (punto 3), pero dejarla documentada. — equipo
-- [ ] **Crear cursos y eventos** en el panel sigue en "Próximamente". — equipo
-- [ ] **Redes del pie vacías** (`SOCIAL_LINKS` en `src/config/site.ts`). — clienta pasa los links
-- [ ] **Sin páginas legales** (términos y privacidad). — clienta con su asesoría
+- [ ] Términos y condiciones y política de privacidad (punto 11).
+- [ ] Links de redes del pie (`SOCIAL_LINKS` en `src/config/site.ts`).
+- [ ] Textos y fotos definitivos, logo original y datos entre corchetes (punto 9).
+- [ ] Cuenta de analítica (GA4 o Vercel Analytics).
+- [ ] Pasar las cuentas (Supabase, Vercel, GitHub) a su nombre (punto 1).
 
-### Falta para producción (lo más importante)
+### Mejoras que quedan para después
 
-1. Cuentas a nombre de la clienta y dominio (punto 1).
-2. SMTP propio en Supabase (Hostinger, Brevo o Resend): **sin esto el registro no funciona para el público** (puntos 3 y 4).
-3. Cobros con Pay per TIC: hoy Crecer dice "Próximamente" (punto 7).
-4. Kiero en modo real: falta que Kiero confirme API key, entorno de prueba e invitaciones (punto 8).
-5. Textos marcados para completar en Membresía y Empresas, y textos y fotos definitivos (punto 9).
-6. Términos y condiciones y política de privacidad (punto 11).
+- [ ] Protección contra bots con Cloudflare Turnstile en registro y Empresas (hoy hay campo trampa).
+- [ ] Crear cursos y eventos desde el panel (sigue en "Próximamente").
+- [ ] `supabase/config.toml` es la configuración local (localhost); la de producción es la del Paso 1.
 
 ---
 
@@ -114,6 +88,15 @@ SQL Editor, o con `supabase db push` desde una red que lo permita.
   11. `20261112120000_planes_inicio_crecer.sql`
   12. `20261113120000_cuentas_kiero.sql`
   13. `20261113150000_membresias_y_empresas.sql`
+  14. `20261117120000_descargas_y_correos.sql`
+  15. `20261118120000_textos_editables.sql`
+  16. `20261125120000_planes_correcciones.sql`
+  17. `20261125130000_plan_inicio_gratis.sql`
+  18. `20261125150000_blog_notas_anteriores.sql`
+  19. `20261125170000_blog_notas_de_interes.sql`
+  20. `20261125190000_perfil_portada.sql`
+  21. `20261130120000_pagos_paypertic.sql`
+  22. `20261130150000_cobros_mensuales.sql`
 - [ ] **No** cargar los datos de prueba (`supabase/demo`). Ver [DATOS-DE-PRUEBA.md](DATOS-DE-PRUEBA.md).
 - [ ] Dar de alta a las administradoras reales (tienen que registrarse primero). Ver [ADMINISTRADORAS.md](ADMINISTRADORAS.md). — clienta dice quiénes, equipo las carga
 - [ ] Sacar la cuenta del equipo de diseño de las administradoras, si ya no hace falta.
@@ -166,13 +149,12 @@ Todas están documentadas en `.env.example`. En producción:
 | `SITE_MODE` | Vacío = solo registro (`/sumate`); `abierto` = sitio completo | Equipo, al lanzar |
 | `EMAIL_FROM` | Remitente verificado | Punto 4 |
 | `ADMIN_NOTIFY_EMAIL` | Casilla del equipo que recibe los avisos | Clienta |
-| `NEXT_PUBLIC_SITE_URL` | `https://mujeresxmas.com` | — |
+| `NEXT_PUBLIC_SITE_URL` | Opcional: `https://mujeresxmas.com` (si falta, usa el dominio de producción de Vercel) | — |
 | `SHOW_SAMPLE_CONTENT` | **Vacía** (si no, se ven cursos, notas y voces de ejemplo) | — |
-| `KIERO_MODE` | `live` solo cuando Kiero confirme todo (punto 8) | — |
+| `KIERO_MODE` | `live` (ya cargado) | — |
 | `KIERO_API_KEY` | Clave de la API de partners | Admin de Kiero → PartnerProgram |
 | `KIERO_API_URL` | Vacía, salvo que Kiero indique otra | Kiero |
 | `KIERO_INVITE_URL` | Link de invitación con `{token}`, si Kiero lo usa | Kiero |
-
 | `PAYPERTIC_MODE` | `test` mientras se prueba; `live` para cobrar de verdad (punto 7) | — |
 | `PAYPERTIC_COLLECTOR_ID` / `_USERNAME` / `_PASSWORD` / `_CLIENT_ID` / `_CLIENT_SECRET` | Credenciales de la cuenta de Pay per TIC (las de producción al pasar a `live`) | Ejecutivo de cuenta de Pay per TIC |
 | `PAYPERTIC_CONCEPT_ID` | Concepto del cobro, si Pay per TIC asigna uno | Pay per TIC |
@@ -200,9 +182,9 @@ automáticas en Kiero se simulan. Las tarjetas de los planes y el panel (`/admin
 
 ## 8. Kiero (tienda online incluida en Crecer)
 
-La integración está programada y publicada en **modo prueba**: el sitio simula las respuestas y
-**no se conecta con Kiero**. Las administradoras ya pueden dar de alta y de baja desde `/admin`, y
-las socias con Crecer pueden activar su tienda desde `/kiero/solicitud`, siempre de forma simulada.
+La integración está publicada con `KIERO_MODE=live`: las altas y bajas desde `/admin` son reales.
+Las automáticas al pagar o cancelar Crecer se simulan mientras los pagos estén en prueba y se
+activan solas con `PAYPERTIC_MODE=live`.
 
 Antes de pasar a `KIERO_MODE=live`, confirmar con Kiero:
 
@@ -214,7 +196,7 @@ Antes de pasar a `KIERO_MODE=live`, confirmar con Kiero:
 
 Después, con el equipo:
 
-- [ ] Dar de alta en Kiero automáticamente cuando se apruebe el pago de Crecer, y de baja al cancelar (depende del punto 7).
+- [x] Dar de alta en Kiero automáticamente cuando se apruebe el pago de Crecer, y de baja al cancelar (se activa con `PAYPERTIC_MODE=live`).
 - [ ] Borrar las altas simuladas que hayan quedado en la tabla `kiero_accounts` (las de prueba tienen un token que empieza con `prueba-`).
 
 ## 9. Contenido de la clienta
@@ -246,8 +228,8 @@ Los textos y las imágenes de hoy son provisorios (están en `src/content`).
 
 Según [FUNCIONES-MVP.md](FUNCIONES-MVP.md), siguen pendientes:
 
-- [ ] **6.** Correo de bienvenida y envío desde el dominio propio.
-- [ ] **10.** Open Graph en todas las páginas (hoy solo en las notas del blog) y revisar el sitemap y robots con el dominio final.
+- [x] **6.** Correo de bienvenida (sale por el SMTP del dominio).
+- [x] **10.** Open Graph en todas las páginas; sitemap y robots toman el dominio de producción solos.
 - [ ] **11.** Analítica con Google Analytics 4: visitas y registros como conversión. Necesita la cuenta de GA4 de la clienta.
 - [ ] **12.** Deploy en producción (este documento).
 - [ ] **14.** Crear cursos y eventos desde el panel.
@@ -264,6 +246,6 @@ Según [FUNCIONES-MVP.md](FUNCIONES-MVP.md), siguen pendientes:
 - [ ] Registrarse con un correo nuevo, confirmar la cuenta y recuperar la contraseña.
 - [ ] Completar el perfil y subir una foto.
 - [ ] Probar el panel de administración con una cuenta administradora.
-- [ ] Revisar el sitio en celular, tablet y escritorio.
+- [x] Revisar el sitio en celular, tablet y escritorio (30/11/2026).
 - [ ] Revisar que no se vea ningún contenido de ejemplo.
 - [ ] Compartir un link en WhatsApp y redes para ver la vista previa.

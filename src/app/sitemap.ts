@@ -2,9 +2,8 @@ import type { MetadataRoute } from "next"
 
 import { ROUTES } from "@/config/navigation"
 import { REGISTRATION_ONLY } from "@/config/site-mode"
+import { SITE_URL } from "@/config/site-url"
 import { listPostsForSitemap } from "@/lib/blog"
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 
 // Páginas públicas y publicaciones del blog, para los buscadores.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -2,6 +2,7 @@
 // (canvas, partículas, degradés armados en JS). Equivalen a --brand y sus tonos en globals.css.
 export const BRAND_HEX = {
   brand: "#FF4F00", // Naranja
+  brandStrong: "#D43E00", // Naranja oscuro (botones con texto blanco, --brand-strong)
   pink: "#EABBD2", // Rosa
   green: "#5AAD8B", // Verde
   ink: "#1A1A1A", // Negro 90%

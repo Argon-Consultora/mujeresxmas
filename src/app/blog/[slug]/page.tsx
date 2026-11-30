@@ -10,12 +10,12 @@ import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { HeroLights } from "@/components/landing/screen"
 import { BandBackdrop, PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { ROUTES } from "@/config/navigation"
+import { SITE_URL } from "@/config/site-url"
 import { getPublicPost, listRelatedPosts, type PublicPost } from "@/lib/blog"
 import { blogImageUrl } from "@/lib/blog-shared"
 import { cn } from "@/lib/utils"
 
 const SITE_NAME = "Mujeres x Más"
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 
 type Props = PageProps<"/blog/[slug]">
 
