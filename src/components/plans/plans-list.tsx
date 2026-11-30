@@ -1,5 +1,6 @@
 import { PlanCards } from "@/components/plans/plan-cards"
 import { getAccountSummary } from "@/lib/account"
+import { paymentsMode } from "@/lib/payments"
 import { listPlans } from "@/lib/plans"
 
 // Planes cargados en el admin, marcando el de la usuaria si tiene sesión. Va dentro de <Suspense>.
@@ -12,7 +13,14 @@ export async function PlansList() {
       </p>
     )
   }
-  return <PlanCards plans={plans} currentPlanId={summary?.membership?.planId ?? null} signedIn={Boolean(summary)} />
+  return (
+    <PlanCards
+      plans={plans}
+      currentPlanId={summary?.membership?.planId ?? null}
+      signedIn={Boolean(summary)}
+      canSubscribe={paymentsMode() !== "off"}
+    />
+  )
 }
 
 export function PlansListSkeleton() {

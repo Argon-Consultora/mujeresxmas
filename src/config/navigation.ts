@@ -49,6 +49,8 @@ export const ROUTES = {
   conexion: "/pilares/conexion",
   kiero: "/kiero",
   membresia: "/membresia",
+  // Vuelta del formulario de pago de Pay per TIC
+  membresiaPago: "/membresia/pago",
   empresas: "/empresas",
   sumate: "/sumate",
   baja: "/baja",
@@ -57,11 +59,15 @@ export const ROUTES = {
   kieroSolicitud: "/kiero/solicitud",
 } as const
 
+// Adonde Pay per TIC manda los avisos de cada pago (notification_url). Abierta a cualquiera: el
+// estado se confirma siempre consultando la API.
+export const PAYMENT_NOTIFICATIONS_PATH = "/api/paypertic/notificaciones"
+
 // Páginas solo para visitantes: con sesión iniciada, el proxy redirige al inicio.
 export const GUEST_ONLY_ROUTES = [ROUTES.login, ROUTES.registro] as const
 
 // Páginas privadas (incluye sus subpáginas): sin sesión, el proxy manda al login.
-export const PROTECTED_ROUTES = [ROUTES.miCuenta, ROUTES.kieroSolicitud, ROUTES.admin] as const
+export const PROTECTED_ROUTES = [ROUTES.miCuenta, ROUTES.kieroSolicitud, ROUTES.admin, ROUTES.membresiaPago] as const
 
 // Secciones del panel de administración. Para sumar una: ruta en ROUTES, página en
 // src/app/admin/<seccion>/page.tsx, ícono en src/components/icons/hover-icon.tsx y una línea acá.

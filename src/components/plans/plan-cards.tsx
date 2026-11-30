@@ -2,6 +2,7 @@ import { ShimmerLink } from "@/components/buttons/shimmer-link"
 import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea, type IconName } from "@/components/icons/hover-icon"
 import { DarkBackdrop } from "@/components/landing/landing-ui"
+import { SubscribeButton } from "@/components/plans/subscribe-button"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { ROUTES } from "@/config/navigation"
 import { PLANS_PAGE } from "@/content/planes"
@@ -15,10 +16,12 @@ type PlanCardsProps = {
   // Plan activo de la usuaria; null para visitantes o si no tiene ninguno
   currentPlanId: string | null
   signedIn: boolean
+  // Si ya se puede contratar un plan pago (Pay per TIC configurado o simulado en local)
+  canSubscribe: boolean
 }
 
 // Tarjetas de los planes: una por plan, en el orden que trae la base.
-export function PlanCards({ plans, currentPlanId, signedIn }: PlanCardsProps) {
+export function PlanCards({ plans, currentPlanId, signedIn, canSubscribe }: PlanCardsProps) {
   return (
     <div
       className={cn(
@@ -34,6 +37,7 @@ export function PlanCards({ plans, currentPlanId, signedIn }: PlanCardsProps) {
             levels={plans.length}
             isCurrent={plan.id === currentPlanId}
             signedIn={signedIn}
+            canSubscribe={canSubscribe}
           />
         </BlurFade>
       ))}
@@ -62,9 +66,16 @@ const STRIPE_CLASS: Record<CardKind, string> = {
 
 const PLAN_ICON: Record<CardKind, IconName> = { free: "compass", featured: "trending-up", paid: "rocket" }
 
-type PlanCardProps = { plan: Plan; level: number; levels: number; isCurrent: boolean; signedIn: boolean }
+type PlanCardProps = {
+  plan: Plan
+  level: number
+  levels: number
+  isCurrent: boolean
+  signedIn: boolean
+  canSubscribe: boolean
+}
 
-function PlanCard({ plan, level, levels, isCurrent, signedIn }: PlanCardProps) {
+function PlanCard({ plan, level, levels, isCurrent, signedIn, canSubscribe }: PlanCardProps) {
   const isPaid = plan.priceArs !== 0
   const kind: CardKind = !isPaid ? "free" : plan.id === PLANS_PAGE.featuredPlanId ? "featured" : "paid"
   const dark = kind === "featured"
@@ -153,7 +164,14 @@ function PlanCard({ plan, level, levels, isCurrent, signedIn }: PlanCardProps) {
       </div>
 
       <div className="mt-auto pt-6 empty:hidden">
-        <PlanAction isCurrent={isCurrent} isPaid={isPaid} dark={dark} signedIn={signedIn} />
+        <PlanAction
+          planId={plan.id}
+          isCurrent={isCurrent}
+          isPaid={isPaid}
+          purchasable={canSubscribe && plan.isActive && (plan.priceArs ?? 0) > 0}
+          dark={dark}
+          signedIn={signedIn}
+        />
       </div>
     </IconHoverArea>
   )
@@ -248,22 +266,35 @@ function FeatureItem({ feature, dark }: { feature: PlanFeature; dark: boolean })
 const STATIC_ACTION_CLASS =
   "flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2 text-center text-sm font-medium"
 
-// Qué se puede hacer con cada plan. Cuando estén los cobros, el botón de contratar va en lugar de
-// "Próximamente"; un plan gratuito no se muestra como opción a quien ya tiene uno pago.
+// Qué se puede hacer con cada plan. Un plan pago con cobros habilitados muestra "Suscribirme" (sin
+// sesión, lleva a crear la cuenta); si no, "Próximamente". Un plan gratuito no se muestra como opción
+// a quien ya tiene uno pago.
 function PlanAction({
+  planId,
   isCurrent,
   isPaid,
+  purchasable,
   dark,
   signedIn,
 }: {
+  planId: string
   isCurrent: boolean
   isPaid: boolean
+  purchasable: boolean
   dark: boolean
   signedIn: boolean
 }) {
   if (isCurrent) {
     return (
       <p className={cn(STATIC_ACTION_CLASS, dark ? "bg-white/10" : "bg-brand-soft/40")}>{PLANS_PAGE.currentAction}</p>
+    )
+  }
+  if (isPaid && purchasable) {
+    if (signedIn) return <SubscribeButton planId={planId} />
+    return (
+      <ShimmerLink href={ROUTES.registro} size="md" className="min-h-11 w-full">
+        {PLANS_PAGE.guestCta}
+      </ShimmerLink>
     )
   }
   if (isPaid) {

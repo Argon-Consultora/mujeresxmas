@@ -1,4 +1,4 @@
-import { ROUTES } from "@/config/navigation"
+import { PAYMENT_NOTIFICATIONS_PATH, ROUTES } from "@/config/navigation"
 
 // Modo "solo registro" (pre-lanzamiento): el público solo ve la página de registro (/sumate) y la
 // de baja de correos. Todo lo demás redirige a /sumate. Las administradoras entran escribiendo
@@ -7,7 +7,14 @@ import { ROUTES } from "@/config/navigation"
 export const REGISTRATION_ONLY = process.env.SITE_MODE !== "abierto"
 
 // Páginas abiertas a cualquiera en modo solo registro (incluye subpáginas)
-export const REGISTRATION_ONLY_PUBLIC = [ROUTES.sumate, ROUTES.baja, ROUTES.admin, ROUTES.authConfirm] as const
+// Los avisos de Pay per TIC también: llegan sin sesión.
+export const REGISTRATION_ONLY_PUBLIC = [
+  ROUTES.sumate,
+  ROUTES.baja,
+  ROUTES.admin,
+  ROUTES.authConfirm,
+  PAYMENT_NOTIFICATIONS_PATH,
+] as const
 
 // El login solo se puede usar viniendo de /admin (?next=/admin…). Recuperar la contraseña sigue
 // disponible para que una administradora no quede afuera.
