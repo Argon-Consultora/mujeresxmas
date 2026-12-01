@@ -7,13 +7,16 @@ import { KieroPricing, KieroPricingSkeleton } from "@/components/kiero/kiero-pri
 import { cycleTone, IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { KieroFeatures } from "@/components/kiero/kiero-features"
+import { KieroPriceCallout } from "@/components/kiero/kiero-price-callout"
 import { KieroHeroMockup } from "@/components/landing/kiero-store-mockup"
 import { HEADING_CLASS, Pill, SectionHeading } from "@/components/landing/landing-ui"
 import { HeroLights, ScreenClosing, ScreenSection } from "@/components/landing/screen"
 import { BandBackdrop } from "@/components/page-band"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { JOIN_HREF, ROUTES } from "@/config/navigation"
+import { KIERO_PRICE_ARS } from "@/config/pricing"
 import { KIERO_PAGE } from "@/content/kiero"
+import { formatPrice } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -21,18 +24,14 @@ export const metadata: Metadata = {
   description: "Kiero es la tienda online de Mujeres x Más: catálogo, pedidos y cobros para vender desde tus redes.",
 }
 
-// Sin sesión lleva a los planes (la tienda viene con Crecer e Impulso); con sesión, a la activación.
-// Debajo, una línea que aclara en qué planes está incluida.
-function KieroCta({ center = false }: { center?: boolean }) {
+// Sin sesión lleva a los planes (la tienda viene incluida a partir de Crecer); con sesión, a la activación.
+function KieroCta() {
   return (
-    <div className={cn("flex w-full flex-col items-center gap-3 sm:w-auto", !center && "sm:items-start")}>
-      <SessionCta
-        className="w-full px-12 sm:w-auto"
-        guest={{ href: JOIN_HREF, label: KIERO_PAGE.cta.guest }}
-        member={{ href: ROUTES.kieroSolicitud, label: KIERO_PAGE.cta.member }}
-      />
-      <p className="text-sm text-muted-foreground">{KIERO_PAGE.ctaNote}</p>
-    </div>
+    <SessionCta
+      className="w-full px-12 sm:w-auto"
+      guest={{ href: JOIN_HREF, label: KIERO_PAGE.cta.guest }}
+      member={{ href: ROUTES.kieroSolicitud, label: KIERO_PAGE.cta.member }}
+    />
   )
 }
 
@@ -135,6 +134,9 @@ export default function KieroPage() {
             <BlurFade delay={0.18} className="mt-9 w-full sm:w-auto">
               <KieroCta />
             </BlurFade>
+            <BlurFade delay={0.22} className="mt-6 w-full">
+              <KieroPriceCallout />
+            </BlurFade>
           </div>
           <KieroHeroMockup />
         </div>
@@ -174,7 +176,7 @@ export default function KieroPage() {
           eyebrow={KIERO_PAGE.pricing.eyebrow}
           title={KIERO_PAGE.pricing.title}
           accent={KIERO_PAGE.pricing.highlight}
-          description={KIERO_PAGE.pricing.description}
+          description={KIERO_PAGE.pricing.description.replace("{kiero}", formatPrice(KIERO_PRICE_ARS))}
         />
         <Suspense fallback={<KieroPricingSkeleton />}>
           <KieroPricing />
@@ -186,7 +188,7 @@ export default function KieroPage() {
         title={KIERO_PAGE.closingTitle}
         highlight={KIERO_PAGE.closingHighlight}
       >
-        <KieroCta center />
+        <KieroCta />
       </ScreenClosing>
     </main>
   )

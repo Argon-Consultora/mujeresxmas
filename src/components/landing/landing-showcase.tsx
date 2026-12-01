@@ -15,6 +15,7 @@ import {
   SectionHeading,
 } from "@/components/landing/landing-ui"
 import { BandBackdrop, PAGE_WIDTH_CLASS, PhotoTile } from "@/components/page-band"
+import { KieroPriceCallout } from "@/components/kiero/kiero-price-callout"
 import { KieroStoreMockup } from "@/components/landing/kiero-store-mockup"
 import { ScreenSection } from "@/components/landing/screen"
 import { BlurFade } from "@/components/ui/blur-fade"
@@ -192,7 +193,7 @@ function Product() {
             {home.secondaryCta}
           </ArrowLink>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">{home.priceNote}</p>
+        <KieroPriceCallout className="mt-6" />
       </BlurFade>
 
       <KieroStoreMockup />

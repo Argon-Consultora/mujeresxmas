@@ -1,7 +1,5 @@
 import type { IconName } from "@/components/icons/hover-icon"
 import { HOME_PRODUCT } from "@/content/home"
-import { KIERO_PRICE_ARS } from "@/config/pricing"
-import { formatPrice } from "@/lib/format"
 
 // Textos e imágenes de la página de Kiero, separados del diseño. Son provisorios hasta tener el
 // contenido definitivo de la clienta. Las funciones salen del diseño de la app, que todavía está en
@@ -12,19 +10,29 @@ export const KIERO_PAGE = {
   description:
     "Tu tienda online para vender desde tus redes: catálogo, pedidos y cobros en un mismo lugar. Te acompañamos en cada paso.",
   cta: { guest: "Quiero mi tienda", member: "Activar mi tienda" },
-  ctaNote: `Incluida en los planes Crecer e Impulso. Sola cuesta ${formatPrice(KIERO_PRICE_ARS)} por mes.`,
+  // Recuadro de precio debajo del botón (y en la franja del inicio): Kiero sin membresía contra el
+  // plan Crecer, cuyo precio sale del panel
+  priceCallout: {
+    without: "Sin membresía",
+    withPlan: "Con el plan Crecer",
+    included: "Kiero incluida",
+    includedFallback: "A partir del plan Crecer, Kiero viene incluida",
+    savings: "Ahorrás {monto} por mes",
+    perMonth: "/mes",
+    planId: "crecimiento",
+  },
   highlights: ["Link y QR para compartir", "Envío o retiro", "Cobros online"],
 
   // Precio: Kiero sola contra los planes que la incluyen (sus precios y beneficios salen del admin)
   pricing: {
     eyebrow: "Precio",
-    title: "Sumá Kiero",
-    highlight: "y ahorrá",
+    title: "Con tu membresía, Kiero",
+    highlight: "te sale menos",
     description:
-      "Kiero se puede contratar sola, pero con los planes Crecer e Impulso viene incluida en tu suscripción.",
+      "Si comprás Kiero sin ser socia de Mujeres x Más, cuesta {kiero} por mes. A partir del plan Crecer ya viene incluida en tu membresía y pagás menos que por Kiero sola.",
     standalone: {
-      name: "Kiero sola",
-      text: "Solo la tienda online, sin los beneficios de la comunidad.",
+      name: "Kiero sin membresía",
+      text: "Solo la tienda online, sin ser socia ni los beneficios de la comunidad.",
       features: ["Tu tienda online en Kiero"],
     },
     perMonth: "/mes",
