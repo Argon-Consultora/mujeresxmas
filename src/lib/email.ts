@@ -35,11 +35,42 @@ export type OutgoingEmail = {
 
 type SendResult = { sent: number; failed: number }
 
-// Envía los correos con el proveedor configurado. Devuelve cuántos salieron y cuántos fallaron.
-export async function sendEmails(emails: OutgoingEmail[]): Promise<SendResult> {
+// Casilla desde la que sale cada tipo de correo:
+// - "cuenta" (micuenta@): la principal (SMTP_USER, SMTP_PASSWORD y EMAIL_FROM). Bienvenida y correos de
+//   la cuenta; Supabase usa la misma para la confirmación y la recuperación de la contraseña.
+// - "crecer" (crecer@): el agradecimiento de /sumate con el ebook.
+// - "info" (info@): los envíos del panel y los avisos al equipo.
+// "crecer" e "info" usan sus propias variables; si faltan, salen desde la principal.
+export type Sender = "cuenta" | "crecer" | "info"
+
+const SENDER_ENV: Record<Exclude<Sender, "cuenta">, { from: string; password: string }> = {
+  crecer: { from: "EMAIL_FROM_CRECER", password: "SMTP_PASSWORD_CRECER" },
+  info: { from: "EMAIL_FROM_INFO", password: "SMTP_PASSWORD_INFO" },
+}
+
+type SenderConfig = { from: string; user?: string; password?: string }
+
+function getSender(sender: Sender): SenderConfig {
+  const main = { from: process.env.EMAIL_FROM!, user: process.env.SMTP_USER, password: process.env.SMTP_PASSWORD }
+  if (sender === "cuenta") return main
+  const env = SENDER_ENV[sender]
+  const from = process.env[env.from]?.trim()
+  if (!from) return main
+  // Por SMTP cada casilla entra con su propia contraseña; sin ella, el correo sale desde la principal
+  if (getProvider() === "smtp") {
+    const password = process.env[env.password]
+    return password ? { from, user: parseSender(from).email, password } : main
+  }
+  return { from }
+}
+
+// Envía los correos con el proveedor configurado, desde la casilla del tipo de correo. Devuelve
+// cuántos salieron y cuántos fallaron.
+export async function sendEmails(emails: OutgoingEmail[], sender: Sender = "cuenta"): Promise<SendResult> {
   const provider = getProvider()
-  if (provider === "smtp") return sendWithSmtp(emails)
-  return provider === "brevo" ? sendWithBrevo(emails) : sendWithResend(emails)
+  const config = getSender(sender)
+  if (provider === "smtp") return sendWithSmtp(emails, config)
+  return provider === "brevo" ? sendWithBrevo(emails, config) : sendWithResend(emails, config)
 }
 
 // SMTP: una sola conexión que se reutiliza, de a pocos correos a la vez, con una pausa corta entre
@@ -47,17 +78,17 @@ export async function sendEmails(emails: OutgoingEmail[]): Promise<SendResult> {
 const SMTP_BATCH_SIZE = 5
 const SMTP_PAUSE_MS = 1500
 
-async function sendWithSmtp(emails: OutgoingEmail[]): Promise<SendResult> {
+async function sendWithSmtp(emails: OutgoingEmail[], config: SenderConfig): Promise<SendResult> {
   const port = Number(process.env.SMTP_PORT || 465)
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port,
     secure: port === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD },
+    auth: { user: config.user, pass: config.password },
     pool: true,
     maxConnections: 1,
   })
-  const from = process.env.EMAIL_FROM!
+  const from = config.from
   let sent = 0
   let failed = 0
 
@@ -98,8 +129,8 @@ function parseSender(from: string) {
 // Brevo: un pedido por correo, de a 10 en paralelo para no pasar el límite de la API.
 const BREVO_CONCURRENCY = 10
 
-async function sendWithBrevo(emails: OutgoingEmail[]): Promise<SendResult> {
-  const sender = parseSender(process.env.EMAIL_FROM!)
+async function sendWithBrevo(emails: OutgoingEmail[], config: SenderConfig): Promise<SendResult> {
+  const sender = parseSender(config.from)
   let sent = 0
   let failed = 0
 
@@ -142,9 +173,9 @@ async function sendWithBrevo(emails: OutgoingEmail[]): Promise<SendResult> {
 // Resend acepta hasta 100 correos por pedido.
 const RESEND_BATCH_SIZE = 100
 
-async function sendWithResend(emails: OutgoingEmail[]): Promise<SendResult> {
+async function sendWithResend(emails: OutgoingEmail[], config: SenderConfig): Promise<SendResult> {
   const resend = new Resend(process.env.RESEND_API_KEY)
-  const from = process.env.EMAIL_FROM!
+  const from = config.from
   let sent = 0
   let failed = 0
 
@@ -184,6 +215,6 @@ const adminNoticeAddress = () => process.env.ADMIN_NOTIFY_EMAIL?.trim() || null
 export async function notifyTeam(subject: string, message: { html: string; text: string }) {
   const to = adminNoticeAddress()
   if (!to || !isEmailConfigured()) return
-  const { failed } = await sendEmails([{ to, subject, ...message }])
+  const { failed } = await sendEmails([{ to, subject, ...message }], "info")
   if (failed) console.error("[notifyTeam] no salió el aviso:", subject)
 }

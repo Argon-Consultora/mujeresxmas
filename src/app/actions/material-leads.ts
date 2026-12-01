@@ -61,7 +61,7 @@ export async function registerMaterialLead(_prev: MaterialLeadState, formData: F
     const message = thankYouEmail({ copy: THANK_YOU_EMAIL, fullName, siteUrl, unsubscribeUrl, ebookUrl })
     // Después de responder: la persona ve el agradecimiento sin esperar al envío
     after(async () => {
-      const { failed } = await sendEmails([{ to: email, ...message, unsubscribeUrl }])
+      const { failed } = await sendEmails([{ to: email, ...message, unsubscribeUrl }], "crecer")
       if (failed) console.error("[registerMaterialLead] no salió el correo de agradecimiento")
     })
   }

@@ -148,6 +148,8 @@ Todas están documentadas en `.env.example`. En producción:
 | `BREVO_API_KEY` | Clave de Brevo para los correos | Brevo → SMTP y API → Claves API |
 | `SITE_MODE` | Vacío = solo registro (`/sumate`); `abierto` = sitio completo | Equipo, al lanzar |
 | `EMAIL_FROM` | Remitente verificado | Punto 4 |
+| `EMAIL_FROM_CRECER` y `SMTP_PASSWORD_CRECER` | Casilla crecer@: agradecimiento de /sumate con el ebook | Clienta |
+| `EMAIL_FROM_INFO` y `SMTP_PASSWORD_INFO` | Casilla info@: envíos del panel y avisos al equipo | Clienta |
 | `ADMIN_NOTIFY_EMAIL` | Casilla del equipo que recibe los avisos | Clienta |
 | `NEXT_PUBLIC_SITE_URL` | Opcional: `https://mujeresxmas.com` (si falta, usa el dominio de producción de Vercel) | — |
 | `SHOW_SAMPLE_CONTENT` | **Vacía** (si no, se ven cursos, notas y voces de ejemplo) | — |

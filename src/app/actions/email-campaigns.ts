@@ -53,9 +53,10 @@ export async function sendEmailCampaign(_prev: EmailCampaignState, formData: For
       body: personalize(body, name),
       siteUrl: await getRequestOrigin(),
     })
-    const { sent } = await sendEmails([
-      { to: user.email, subject: `[Prueba] ${personalize(subject, name)}`, html, text },
-    ])
+    const { sent } = await sendEmails(
+      [{ to: user.email, subject: `[Prueba] ${personalize(subject, name)}`, html, text }],
+      "info"
+    )
     if (!sent)
       return {
         status: "error",
@@ -100,7 +101,7 @@ export async function sendEmailCampaign(_prev: EmailCampaignState, formData: For
     return { status: "error", message: "No hay personas suscriptas para esa selección." }
   }
 
-  const { sent, failed } = await sendEmails(emails)
+  const { sent, failed } = await sendEmails(emails, "info")
 
   const { error: logError } = await supabase
     .from("email_campaigns")
