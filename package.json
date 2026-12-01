@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "correos": "node scripts/correos.mjs",
+    "cron:cobros": "node scripts/cron-cobros.mjs",
     "kiero:prueba": "node --env-file=.env.local scripts/kiero-prueba.mjs",
     "paypertic:prueba": "node --env-file=.env.local scripts/paypertic-prueba.mjs"
   },

@@ -1,7 +1,8 @@
 import { runMonthlyBilling } from "@/lib/billing"
 
-// Tarea diaria de Vercel (vercel.json → crons): pide los débitos mensuales y baja a Inicio los planes
-// cancelados o impagos. Vercel la llama con "Authorization: Bearer <CRON_SECRET>".
+// Tarea diaria: pide los débitos mensuales y baja a Inicio los planes cancelados o impagos. La llama
+// el cron de Vercel (vercel.json) o, en Railway, el servicio de railway.cron.json (scripts/cron-cobros.mjs),
+// siempre con "Authorization: Bearer <CRON_SECRET>".
 export const maxDuration = 60
 
 export async function GET(request: Request) {

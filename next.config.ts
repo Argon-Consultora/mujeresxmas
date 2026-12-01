@@ -2,7 +2,13 @@ import type { NextConfig } from "next"
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 
+// En Railway, si no se cargó NEXT_PUBLIC_SITE_URL, se usa el dominio público del servicio. Va en `env`
+// para que también lo vean las partes del sitio que corren en el navegador (ver src/config/site-url.ts).
+const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN
+const railwaySiteUrl = !process.env.NEXT_PUBLIC_SITE_URL && railwayDomain ? `https://${railwayDomain}` : null
+
 const nextConfig: NextConfig = {
+  env: railwaySiteUrl ? { NEXT_PUBLIC_SITE_URL: railwaySiteUrl } : undefined,
   images: {
     // Todas las fotos del sitio se sirven con esta calidad (la predeterminada, 75, se notaba comprimida)
     qualities: [90],
