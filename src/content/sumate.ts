@@ -37,7 +37,7 @@ export const THANK_YOU_EMAIL = {
 
 // Ebook que se descarga desde el botón del correo de agradecimiento. El archivo va en public/descargas
 // y acá se indica su ruta. Con null, el correo sale sin el párrafo ni el botón.
-export const THANK_YOU_EBOOK: { path: string } | null = null
+export const THANK_YOU_EBOOK: { path: string } | null = { path: "/descargas/mujeresxmas-ebook-21-herramientas.pdf" }
 
 // Países del formulario: Argentina y Paraguay primero, después la región.
 export const COUNTRIES = [
