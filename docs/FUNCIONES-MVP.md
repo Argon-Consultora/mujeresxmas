@@ -1,10 +1,9 @@
 # Funciones MVP – Mujeres x Más
 
 > [!IMPORTANT]
-> **Reglas de este documento (para Claude):**
-> - Claude **no escribe contenido propio** en este documento.
-> - Solo agrega las funciones que le dicta la persona a cargo del proyecto, y ayuda a adaptarlas y redactarlas. Cada función se agrega recién cuando esa persona aprueba el texto.
-> - El único cambio que Claude hace por su cuenta es **actualizar el estado** de cada función a medida que avanza el desarrollo.
+> **Reglas de este documento:**
+> - Solo se agregan las funciones que dicta la persona a cargo del proyecto, recién cuando aprueba el texto.
+> - El único cambio que se hace sin consultar es **actualizar el estado** de cada función a medida que avanza el desarrollo.
 > - No se borran funciones. Si una cambia o se descarta, se decide con la persona a cargo del proyecto.
 
 ## Estados
