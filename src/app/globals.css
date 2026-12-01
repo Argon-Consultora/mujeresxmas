@@ -20,6 +20,8 @@
   --color-brand-strong: var(--brand-strong);
   --color-brand-green-strong: var(--brand-green-strong);
   --color-brand-pink-strong: var(--brand-pink-strong);
+  /* Color de acción de la app Kiero (solo para las maquetas de la app, que respetan su propio diseño) */
+  --color-kiero: var(--kiero);
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
   /* Ancho del contenido del sitio. "content-inner" es el mismo ancho sin el margen lateral (px-6):
      lo usan el header al bajar y el footer para alinearse con el contenido. */
@@ -226,6 +228,7 @@
   /* Más oscuros que la paleta, solo para íconos sobre el fondo suave de su color */
   --brand-green-strong: #3a8f6d;
   --brand-pink-strong: #c4488a;
+  --kiero: #cf3f2a;
   --radius: 0.5rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);

@@ -5,10 +5,13 @@ import { createContext, useContext, useEffect, useRef, useState } from "react"
 import { ArrowLeftIcon } from "@/components/icons/arrow-left"
 import { ArrowRightIcon } from "@/components/icons/arrow-right"
 import { BadgeAlertIcon } from "@/components/icons/badge-alert"
+import { BadgePercentIcon } from "@/components/icons/badge-percent"
 import { BellIcon } from "@/components/icons/bell"
 import { BoldIcon } from "@/components/icons/bold"
 import { BookTextIcon } from "@/components/icons/book-text"
+import { BoxIcon } from "@/components/icons/box"
 import { CalendarDaysIcon } from "@/components/icons/calendar-days"
+import { CartIcon } from "@/components/icons/cart"
 import { ChartLineIcon } from "@/components/icons/chart-line"
 import { CheckIcon } from "@/components/icons/check"
 import { ChevronDownIcon } from "@/components/icons/chevron-down"
@@ -23,7 +26,9 @@ import { EyeOffIcon } from "@/components/icons/eye-off"
 import { FileTextIcon } from "@/components/icons/file-text"
 import { GraduationCapIcon } from "@/components/icons/graduation-cap"
 import { HeartHandshakeIcon } from "@/components/icons/heart-handshake"
+import { HomeIcon } from "@/components/icons/home"
 import { ItalicIcon } from "@/components/icons/italic"
+import { LayoutGridIcon } from "@/components/icons/layout-grid"
 import { LayoutPanelTopIcon } from "@/components/icons/layout-panel-top"
 import { LinkIcon } from "@/components/icons/link"
 import { LinkedinIcon } from "@/components/icons/linkedin"
@@ -37,6 +42,7 @@ import { SearchIcon } from "@/components/icons/search"
 import { SparklesIcon } from "@/components/icons/sparkles"
 import { SquarePenIcon } from "@/components/icons/square-pen"
 import { TrendingUpIcon } from "@/components/icons/trending-up"
+import { TruckIcon } from "@/components/icons/truck"
 import { UnderlineIcon } from "@/components/icons/underline"
 import { UndoIcon } from "@/components/icons/undo"
 import { UploadIcon } from "@/components/icons/upload"
@@ -55,10 +61,13 @@ const ICONS = {
   "arrow-left": ArrowLeftIcon,
   "arrow-right": ArrowRightIcon,
   "badge-alert": BadgeAlertIcon,
+  "badge-percent": BadgePercentIcon,
   bell: BellIcon,
   bold: BoldIcon,
   "book-text": BookTextIcon,
+  box: BoxIcon,
   "calendar-days": CalendarDaysIcon,
+  cart: CartIcon,
   "chart-line": ChartLineIcon,
   check: CheckIcon,
   "check-check": CheckCheckIcon,
@@ -73,7 +82,9 @@ const ICONS = {
   "file-text": FileTextIcon,
   "graduation-cap": GraduationCapIcon,
   "heart-handshake": HeartHandshakeIcon,
+  home: HomeIcon,
   italic: ItalicIcon,
+  "layout-grid": LayoutGridIcon,
   "layout-panel-top": LayoutPanelTopIcon,
   link: LinkIcon,
   linkedin: LinkedinIcon,
@@ -87,6 +98,7 @@ const ICONS = {
   sparkles: SparklesIcon,
   "square-pen": SquarePenIcon,
   "trending-up": TrendingUpIcon,
+  truck: TruckIcon,
   underline: UnderlineIcon,
   undo: UndoIcon,
   upload: UploadIcon,
