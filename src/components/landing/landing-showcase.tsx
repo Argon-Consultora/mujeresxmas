@@ -192,6 +192,7 @@ function Product() {
             {home.secondaryCta}
           </ArrowLink>
         </div>
+        <p className="mt-4 text-sm text-muted-foreground">{home.priceNote}</p>
       </BlurFade>
 
       <KieroStoreMockup />

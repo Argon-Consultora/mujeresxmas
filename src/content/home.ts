@@ -1,5 +1,7 @@
 import type { IconName } from "@/components/icons/hover-icon"
 import { JOIN_LABEL } from "@/config/navigation"
+import { KIERO_PRICE_ARS } from "@/config/pricing"
+import { formatPrice } from "@/lib/format"
 
 // Textos e imágenes de la home, separados del diseño. Son provisorios: se reemplazan acá cuando esté
 // el contenido definitivo, sin tocar los componentes. Las fotos están en public/images/home y su
@@ -238,6 +240,7 @@ export const HOME_PRODUCT = {
       { icon: "wallet", title: "Cobros online", text: "Con los medios de pago que actives." },
     ] satisfies { icon: IconName; title: string; text: string }[],
     secondaryCta: JOIN_LABEL,
+    priceNote: `Incluida en los planes Crecer e Impulso. Sola cuesta ${formatPrice(KIERO_PRICE_ARS)} por mes.`,
   },
 }
 

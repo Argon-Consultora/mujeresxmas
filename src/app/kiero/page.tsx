@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { Suspense } from "react"
 
 import { SessionCta } from "@/components/cta/session-cta"
+import { KieroPricing, KieroPricingSkeleton } from "@/components/kiero/kiero-pricing"
 import { cycleTone, IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { KieroFeatures } from "@/components/kiero/kiero-features"
@@ -165,6 +167,18 @@ export default function KieroPage() {
             </li>
           ))}
         </ol>
+      </ScreenSection>
+
+      <ScreenSection>
+        <SectionHeading
+          eyebrow={KIERO_PAGE.pricing.eyebrow}
+          title={KIERO_PAGE.pricing.title}
+          accent={KIERO_PAGE.pricing.highlight}
+          description={KIERO_PAGE.pricing.description}
+        />
+        <Suspense fallback={<KieroPricingSkeleton />}>
+          <KieroPricing />
+        </Suspense>
       </ScreenSection>
 
       <ScreenClosing

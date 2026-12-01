@@ -1,5 +1,7 @@
 import type { IconName } from "@/components/icons/hover-icon"
 import { HOME_PRODUCT } from "@/content/home"
+import { KIERO_PRICE_ARS } from "@/config/pricing"
+import { formatPrice } from "@/lib/format"
 
 // Textos e imágenes de la página de Kiero, separados del diseño. Son provisorios hasta tener el
 // contenido definitivo de la clienta. Las funciones salen del diseño de la app, que todavía está en
@@ -10,8 +12,32 @@ export const KIERO_PAGE = {
   description:
     "Tu tienda online para vender desde tus redes: catálogo, pedidos y cobros en un mismo lugar. Te acompañamos en cada paso.",
   cta: { guest: "Quiero mi tienda", member: "Activar mi tienda" },
-  ctaNote: "Gratis con los planes Crecer e Impulso.",
+  ctaNote: `Incluida en los planes Crecer e Impulso. Sola cuesta ${formatPrice(KIERO_PRICE_ARS)} por mes.`,
   highlights: ["Link y QR para compartir", "Envío o retiro", "Cobros online"],
+
+  // Precio: Kiero sola contra los planes que la incluyen (sus precios y beneficios salen del admin)
+  pricing: {
+    eyebrow: "Precio",
+    title: "Sumá Kiero",
+    highlight: "y ahorrá",
+    description:
+      "Kiero se puede contratar sola, pero con los planes Crecer e Impulso viene incluida en tu suscripción.",
+    standalone: {
+      name: "Kiero sola",
+      text: "Solo la tienda online, sin los beneficios de la comunidad.",
+      features: ["Tu tienda online en Kiero"],
+    },
+    perMonth: "/mes",
+    included: "Kiero incluida",
+    featured: "Más elegido",
+    savings: "Ahorrás {monto} por mes",
+    planCta: "Quiero este plan",
+    memberCta: "Activar mi tienda",
+    unavailable: "A confirmar",
+    // Planes que incluyen Kiero, en el orden en que se muestran (id de la tabla plans)
+    planIds: ["crecimiento", "impulso"],
+    featuredPlanId: "crecimiento",
+  },
 
   featuresEyebrow: "La app",
   featuresTitle: "Todo lo que tu tienda",
