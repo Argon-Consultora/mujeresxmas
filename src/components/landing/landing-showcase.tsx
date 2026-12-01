@@ -15,7 +15,7 @@ import {
   SectionHeading,
 } from "@/components/landing/landing-ui"
 import { BandBackdrop, PAGE_WIDTH_CLASS, PhotoTile } from "@/components/page-band"
-import { KieroPriceCallout } from "@/components/kiero/kiero-price-callout"
+import { KieroPriceBar } from "@/components/kiero/kiero-price-callout"
 import { KieroStoreMockup } from "@/components/landing/kiero-store-mockup"
 import { ScreenSection } from "@/components/landing/screen"
 import { BlurFade } from "@/components/ui/blur-fade"
@@ -146,34 +146,33 @@ function Courses({ items }: { items: ShowcaseCard[] }) {
   )
 }
 
-// Kiero: franja oscura a todo el ancho. A la izquierda, la marca, el beneficio, tres ventajas y
-// las acciones; a la derecha, una maqueta de tienda en perspectiva con tarjetas flotando.
+// Kiero: a la izquierda, la marca, el beneficio y tres ventajas en una línea; a la derecha, la maqueta
+// de la app. Abajo, a todo el ancho, una barra oscura con el precio (sin membresía contra Crecer) y las acciones.
 function Product() {
   const { home } = HOME_PRODUCT
   return (
     <ScreenSection
       id={HOME_SECTION_IDS.products}
-      backdrop={<BandBackdrop tone="green" />}
-      innerClassName="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16"
+      backdrop={<BandBackdrop tone="soft" />}
+      innerClassName="grid items-center gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-y-10"
     >
       <BlurFade inView className="flex flex-col">
-        <p className="flex items-center gap-2 font-heading text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-heading text-xs font-semibold tracking-[0.1em] text-muted-foreground uppercase sm:text-sm sm:tracking-[0.14em]">
           <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-          {home.eyebrow}
+          <span className="text-foreground">{HOME_PRODUCT.title}</span>
+          <span aria-hidden>·</span>
+          <span className="whitespace-nowrap">{home.eyebrow}</span>
         </p>
-        <p className="mt-6 font-heading text-2xl leading-none font-bold tracking-[-0.02em] text-brand-green-strong">
-          {HOME_PRODUCT.title}
-        </p>
-        <h2 className={cn(HEADING_CLASS, "mt-3 text-4xl leading-[1.02] sm:text-5xl xl:text-6xl")}>
+        <h2 className={cn(HEADING_CLASS, "mt-6 text-4xl leading-[1.02] sm:text-5xl xl:text-6xl")}>
           {home.titleStart} <span className="text-brand-green-strong">{home.titleHighlight}</span>
         </h2>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-pretty text-muted-foreground">{home.description}</p>
 
-        <ul className="mt-8 grid gap-3 sm:grid-cols-3">
-          {home.benefits.map((benefit) => (
+        <ul className="mt-9 grid gap-5 border-t border-foreground/[0.08] pt-7 sm:grid-cols-3 sm:gap-6">
+          {home.benefits.map((benefit, index) => (
             <li key={benefit.title}>
-              <IconHoverArea className="flex h-full flex-col gap-3 rounded-xl bg-background/85 p-4 shadow-[0_18px_36px_-24px_rgb(26_26_26/0.35)] ring-1 ring-foreground/[0.06]">
-                <IconBadge tone="green" size="sm">
+              <IconHoverArea className="flex items-start gap-3 sm:flex-col">
+                <IconBadge tone={cycleTone(index)} size="sm">
                   <HoverIcon name={benefit.icon} size={17} />
                 </IconBadge>
                 <div className="flex flex-col gap-1">
@@ -184,19 +183,24 @@ function Product() {
             </li>
           ))}
         </ul>
-
-        <div className="mt-9 flex flex-col items-stretch gap-5 sm:flex-row sm:items-center">
-          <ShimmerLink href={ROUTES.kiero} className="w-full sm:w-auto">
-            {HOME_PRODUCT.cta}
-          </ShimmerLink>
-          <ArrowLink href={ROUTES.membresia} className="justify-center sm:justify-start">
-            {home.secondaryCta}
-          </ArrowLink>
-        </div>
-        <KieroPriceCallout className="mt-6" />
       </BlurFade>
 
       <KieroStoreMockup />
+
+      <BlurFade inView delay={0.1} className="min-w-0 lg:col-span-2">
+        <KieroPriceBar
+          actions={
+            <>
+              <ShimmerLink href={ROUTES.kiero} className="w-full sm:w-auto">
+                {HOME_PRODUCT.cta}
+              </ShimmerLink>
+              <ArrowLink href={ROUTES.membresia} className="justify-center text-white sm:justify-start">
+                {home.secondaryCta}
+              </ArrowLink>
+            </>
+          }
+        />
+      </BlurFade>
     </ScreenSection>
   )
 }

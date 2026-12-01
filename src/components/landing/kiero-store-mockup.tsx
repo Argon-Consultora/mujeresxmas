@@ -262,8 +262,8 @@ function useEnter() {
 function Glows() {
   return (
     <>
-      <div className="absolute inset-x-[12%] top-[12%] bottom-[12%] -z-10 rounded-full bg-brand-green/35 blur-[80px]" />
-      <div className="absolute right-0 bottom-0 -z-10 size-56 rounded-full bg-brand-soft/60 blur-[80px]" />
+      <div className="absolute inset-x-[12%] top-[12%] bottom-[12%] -z-10 rounded-full bg-brand-soft/45 blur-[80px]" />
+      <div className="absolute right-0 bottom-0 -z-10 size-56 rounded-full bg-brand/15 blur-[80px]" />
     </>
   )
 }
@@ -277,7 +277,7 @@ export function KieroStoreMockup() {
       <Glows />
       <motion.p
         {...enter(0.9, { y: 8 })}
-        className="absolute top-0 left-[2%] hidden font-hand text-2xl leading-none font-semibold text-brand-green-strong sm:block sm:text-3xl"
+        className="absolute top-0 left-[2%] hidden font-hand text-2xl leading-none font-semibold text-brand-pink-strong sm:block sm:text-3xl"
       >
         {KIERO_APP.note}
       </motion.p>
