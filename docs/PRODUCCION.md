@@ -1,8 +1,9 @@
 # Pasar a producción
 
 Lista de lo que falta para publicar el sitio en las cuentas de la clienta, con el dominio
-`mujeresxmas.com`. Hoy el sitio corre en cuentas de prueba (Supabase, Vercel) en
-`https://mujeresxmas.vercel.app`.
+`mujeresxmas.com`. Desde el 02/12/2026 el sitio corre en las cuentas de la clienta: Railway
+(`https://mujeresxmas-staging.up.railway.app`, ver [RAILWAY.md](RAILWAY.md)) y el Supabase `mujeres-x-mas`
+de su organización. Vercel quedó desconectado.
 
 Cada punto dice **quién** lo resuelve: el equipo (programación), la clienta, o un tercero
 (Kiero, Pay per TIC). Marcá cada casilla a medida que se completa.
@@ -11,7 +12,7 @@ Cada punto dice **quién** lo resuelve: el equipo (programación), la clienta, o
 
 ## 0. Estado actual (actualizado el 30/11/2026)
 
-El sitio está **terminado y revisado** en `https://mujeresxmas.vercel.app`: todas las páginas se
+El sitio está **terminado y revisado** (hoy en Railway): todas las páginas se
 probaron en celular (320 y 375 px), tablet y escritorio sin desbordes, con página de error propia,
 imagen para compartir en todas las páginas (`src/app/opengraph-image.jpg`), sitemap y robots.
 
@@ -20,14 +21,15 @@ y el **alta automática en Kiero simulada**. Para lanzar faltan solo estos tres 
 
 ### Paso 1: dominio real
 
-1. Conectar `mujeresxmas.com` y `www.mujeresxmas.com` en Vercel → Settings → Domains (uno redirige
-   al otro) y cargar los DNS que pide Vercel en el proveedor del dominio. — clienta carga los DNS
+1. Conectar `mujeresxmas.com` y `www.mujeresxmas.com` en Railway (servicio `web` → Settings →
+   Networking → Custom Domain) y cargar los DNS que pide Railway en el proveedor del dominio (ver
+   [RAILWAY.md](RAILWAY.md), punto 5). — clienta carga los DNS
 2. Marcar `mujeresxmas.com` como dominio de producción. Los links absolutos (correos, sitemap, imagen
    para compartir, avisos de Pay per TIC) toman ese dominio solos (`src/config/site-url.ts`).
    Opcional: cargar `NEXT_PUBLIC_SITE_URL=https://mujeresxmas.com` para fijarlo.
 3. Supabase → Authentication → URL Configuration: **Site URL** `https://mujeresxmas.com` y sumar
    `https://mujeresxmas.com/**` y `https://www.mujeresxmas.com/**` a las Redirect URLs (punto 3).
-4. Cargar `SITE_MODE=abierto` en Vercel para mostrar el sitio completo.
+4. Cargar `SITE_MODE=abierto` en Railway para mostrar el sitio completo.
 5. Volver a publicar (Deployments → Redeploy) y revisar que cargue con el dominio.
 
 ### Paso 2: pagos reales (Pay per TIC)

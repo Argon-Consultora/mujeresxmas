@@ -5,12 +5,13 @@ hay que cargarla a mano en el dashboard, y repetirla al pasar el proyecto a la c
 
 ## 1. URLs (Authentication → URL Configuration)
 
-- **Site URL:** la URL de producción, p. ej. `https://mujeresxmas.vercel.app` (después `https://mujeresxmas.com`).
+- **Site URL:** la URL de producción. Hoy `https://mujeresxmas-staging.up.railway.app`; al conectar el dominio,
+  `https://mujeresxmas.com`.
 - **Redirect URLs:**
+  - `https://mujeresxmas-staging.up.railway.app/**`
+  - `https://mujeresxmas.com/**`
+  - `https://www.mujeresxmas.com/**`
   - `http://localhost:3000/**`
-  - `https://mujeresxmas.vercel.app/**`
-  - `https://*-firezx.vercel.app/**` (previews de Vercel; cambiar `firezx` por el equipo de Vercel que corresponda)
-  - `https://mujeresxmas.com/**` (cuando esté el dominio)
 
 ## 2. Contraseñas y correo (Authentication → Sign In / Providers → Email)
 
