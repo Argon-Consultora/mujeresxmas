@@ -9,7 +9,7 @@ export const MEMBERSHIP_PAGE = {
   titleHighlight: "para tu momento",
   description: "Empezás sin costo y subís cuando lo necesites. Sin permanencia: cambiás o cancelás desde tu perfil.",
   metaDescription:
-    "Comunidad, Crecer e Impulso: elegí la membresía de Mujeres x Más para tu momento. Empezás sin costo y sin permanencia.",
+    "Inicio, Crecer e Impulso: elegí la membresía de Mujeres x Más para tu momento. Empezás sin costo y sin permanencia.",
 }
 
 // "¿En qué momento estás?": cada opción resalta la membresía que le corresponde (por id de plan)

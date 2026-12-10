@@ -12,6 +12,8 @@ export const ACCESS_LABELS = {
   free: "Gratis",
   // Gratis al registrarse (plan Inicio)
   starter: "Gratis con el plan Inicio",
+  // Destacado: viene sin costo dentro del plan Crecer (p. ej. Kiero)
+  crecer: "Gratis para miembros Crecer",
   member: "Con membresía",
 }
 
@@ -22,8 +24,8 @@ export type PillarItem = {
   title: string
   text: string
   access: Access
-  // Logo en lugar del ícono (p. ej. el isologo de Kiero) y link a otra página
-  logo?: { src: string; alt: string }
+  // Logos de Kiero y Paq.ar (Correo Argentino) en lugar del ícono, y link a otra página
+  partners?: boolean
   link?: { href: string; label: string }
 }
 
@@ -79,19 +81,18 @@ export const PILLARS: Record<Pillar["slug"], Pillar> = {
           access: "starter",
         },
         {
+          icon: "layout-panel-top",
+          title: "Tu tienda online con Kiero",
+          text: "Tu ecommerce listo en tres pasos: cobrás con los medios que elijas y enviás con Paq.ar de Correo Argentino.",
+          access: "crecer",
+          partners: true,
+          link: { href: ROUTES.kiero, label: "Conocé Kiero" },
+        },
+        {
           icon: "cpu",
           title: "Digitalización",
           text: "Presencia online, catálogo, pedidos y cobros con herramientas simples, sumando automatización e IA.",
           access: "member",
-        },
-        {
-          icon: "layout-panel-top",
-          title: "Tu tienda online con Kiero",
-          text: "Tu ecommerce listo en tres pasos, cobrando con los medios que elijas.",
-          access: "member",
-          // Falta el isologo de Kiero (lo pasa Ian): cargarlo en public/brand y sumar
-          // logo: { src: "/brand/kiero-isologo.svg", alt: "Kiero" }
-          link: { href: ROUTES.kiero, label: "Conocé Kiero" },
         },
         {
           icon: "graduation-cap",
@@ -166,8 +167,8 @@ export const PILLARS: Record<Pillar["slug"], Pillar> = {
     icon: "sparkles",
     badgeTone: "pink",
     heroTone: "pink",
-    image: "/images/home/florista-taller.jpg",
-    imageAlt: "Florista sonriendo mientras arma un ramo",
+    image: "/images/home/cierre-amigas.jpg",
+    imageAlt: "Tres amigas abrazadas y sonriendo al aire libre",
     hero: {
       titleStart: "Cuidarte también es",
       titleHighlight: "crecer",

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { Suspense } from "react"
 
+import { CorreoArgentinoMark, PAQAR_LABEL } from "@/components/brand/partner-logos"
 import { SessionCta } from "@/components/cta/session-cta"
 import { KieroPricing, KieroPricingSkeleton } from "@/components/kiero/kiero-pricing"
 import { cycleTone, IconBadge } from "@/components/icon-badge"
@@ -130,6 +131,12 @@ export default function KieroPage() {
                   </li>
                 ))}
               </ul>
+            </BlurFade>
+            <BlurFade delay={0.16}>
+              <div className="mt-6 flex items-center gap-3 rounded-lg bg-background/80 py-2 pr-4 pl-3 ring-1 ring-foreground/[0.08]">
+                <CorreoArgentinoMark />
+                <span className="text-sm font-medium text-muted-foreground">{PAQAR_LABEL}</span>
+              </div>
             </BlurFade>
             <BlurFade delay={0.18} className="mt-9 w-full sm:w-auto">
               <KieroCta />

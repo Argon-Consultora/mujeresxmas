@@ -3,8 +3,11 @@ import Link from "next/link"
 import { Suspense } from "react"
 
 import { LogoSeal } from "@/components/brand/logo"
+import { KieroPartners } from "@/components/brand/partner-logos"
+import { ShimmerLink } from "@/components/buttons/shimmer-link"
 import { HoverRevealLink } from "@/components/buttons/hover-reveal-link"
 import { RegisterCta } from "@/components/cta/register-cta"
+import { CountUp } from "@/components/count-up"
 import { cycleTone, IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import {
@@ -40,6 +43,7 @@ import {
   HOME_SECTION_IDS,
   HOME_STATEMENT,
   HOME_STEPS,
+  HOME_VALUE,
 } from "@/content/home"
 import { PILLARS, type Pillar } from "@/content/pilares"
 import { COMMUNITY_PORTRAITS } from "@/content/retratos"
@@ -96,6 +100,10 @@ export function LandingHero({ ctaId }: { ctaId: string }) {
           </p>
         </BlurFade>
 
+        <BlurFade delay={0.15}>
+          <CommunityCount />
+        </BlurFade>
+
         <BlurFade delay={0.18} className="w-full sm:w-auto">
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <RegisterCta id={ctaId} className="w-full sm:w-auto" />
@@ -140,6 +148,27 @@ export function LandingHero({ ctaId }: { ctaId: string }) {
   )
 }
 
+// Cifra de la comunidad, destacada: retratos superpuestos, el número grande en naranja y el texto
+function CommunityCount() {
+  const { community } = HOME_HERO
+  return (
+    <div className="mt-8 inline-flex items-center gap-4 rounded-xl bg-background/85 py-3 pr-6 pl-3 text-left shadow-[0_16px_40px_-20px_rgb(26_26_26/0.35)] ring-1 ring-foreground/[0.08] backdrop-blur-sm">
+      <div aria-hidden className="hidden -space-x-3 sm:flex">
+        {COMMUNITY_PORTRAITS.slice(5, 9).map((src) => (
+          <PortraitTile key={src} src={src} className="size-11 rounded-lg shadow-none ring-2 ring-background" />
+        ))}
+      </div>
+      <p className="flex flex-col">
+        <span className="font-heading text-4xl leading-none font-bold tracking-[-0.03em] text-brand-strong sm:text-5xl">
+          {community.prefix}
+          <CountUp value={community.value} delay={0.3} className="tabular-nums" />
+        </span>
+        <span className="mt-1 text-sm font-medium text-pretty sm:text-base">{community.text}</span>
+      </p>
+    </div>
+  )
+}
+
 // ─── Cintas con palabras (las de antes) ──────────────────────────────────────────────────
 
 function RibbonWords({ words, dotClass }: { words: string[]; dotClass: string }) {
@@ -174,6 +203,58 @@ export function LandingRibbons() {
         </div>
       </ScrollVelocityContainer>
     </div>
+  )
+}
+
+// ─── Ser miembro tiene valor ─────────────────────────────────────────────────────────────
+
+const VALUE_TONES: CardTone[] = ["green", "pink"]
+
+// Qué somos y qué te llevás con la membresía, apenas se baja de la portada
+export function LandingValue() {
+  return (
+    <Section className="lg:pt-16 lg:pb-8">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <BlurFade inView className="flex flex-col items-start gap-6">
+          <SectionHeading
+            align="left"
+            className="mb-0 md:mb-0"
+            eyebrow={HOME_VALUE.eyebrow}
+            title={HOME_VALUE.title}
+            accent={HOME_VALUE.titleHighlight}
+            description={HOME_VALUE.description}
+          />
+          <ShimmerLink href={ROUTES.membresia} className="w-full sm:w-auto">
+            {HOME_VALUE.cta}
+          </ShimmerLink>
+        </BlurFade>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {HOME_VALUE.items.map((item, index) => (
+            <li key={item.title} className="min-w-0">
+              <BlurFade inView delay={0.08 * index} className="h-full">
+                <IconHoverArea
+                  className={cardClass(
+                    VALUE_TONES[index],
+                    "flex h-full min-h-72 flex-col gap-4 p-6 transition-transform duration-500 ease-premium hover:-translate-y-1 sm:p-7"
+                  )}
+                >
+                  {item.partners ? (
+                    <KieroPartners className="min-h-11" />
+                  ) : (
+                    <IconBadge tone={cycleTone(index)}>
+                      <HoverIcon name={item.icon} size={22} />
+                    </IconBadge>
+                  )}
+                  <h3 className={cn(HEADING_CLASS, "mt-auto text-2xl sm:text-3xl")}>{item.title}</h3>
+                  <p className="text-[15px] leading-relaxed text-pretty">{item.text}</p>
+                  {item.link && <ArrowLink href={ROUTES.kiero}>{item.link.label}</ArrowLink>}
+                </IconHoverArea>
+              </BlurFade>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
   )
 }
 
@@ -304,11 +385,11 @@ export function LandingSteps() {
   return (
     <DarkSection screen={false}>
       <SectionHeading eyebrow={HOME_STEPS.eyebrow} title={HOME_STEPS.title} accent={HOME_STEPS.titleHighlight} />
-      <ol className="relative grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+      <ol className="relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {/* Hilo que une los pasos en escritorio */}
         <span
           aria-hidden
-          className="absolute top-7 right-[16%] left-[16%] hidden border-t-2 border-dashed border-brand-green/50 md:block"
+          className="absolute top-7 right-[12%] left-[12%] hidden border-t-2 border-dashed border-brand-green/50 lg:block"
         />
         {HOME_STEPS.items.map((step, index) => (
           <li key={step.title} className="relative min-w-0">
@@ -322,6 +403,9 @@ export function LandingSteps() {
                   <span className="absolute -top-2.5 -right-2.5 flex size-6 items-center justify-center rounded-full bg-foreground font-heading text-xs font-semibold text-background">
                     {index + 1}
                   </span>
+                </span>
+                <span className="rounded-md bg-white/10 px-2.5 py-1 font-heading text-xs font-semibold tracking-[0.08em] text-brand-green uppercase">
+                  {step.tag}
                 </span>
                 <h3 className={cn(HEADING_CLASS, "text-2xl")}>{step.title}</h3>
               </IconHoverArea>

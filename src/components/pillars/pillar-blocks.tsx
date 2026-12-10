@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
+import { KieroPartners } from "@/components/brand/partner-logos"
 import { cycleTone, IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { ArrowBadge, ArrowLink, cardClass, HEADING_CLASS, Pill, type CardTone } from "@/components/landing/landing-ui"
@@ -16,6 +17,14 @@ const ACCESS_CLASS: Record<Access, string> = {
   free: "bg-brand-green/18 text-brand-green-strong",
   starter: "bg-brand-green/18 text-brand-green-strong",
   member: "bg-brand-soft/45 text-foreground",
+  crecer: "bg-brand-strong font-semibold text-white",
+}
+
+const ACCESS_DOT: Record<Access, string> = {
+  free: "bg-brand-green-strong",
+  starter: "bg-brand-green-strong",
+  member: "bg-brand",
+  crecer: "bg-white",
 }
 
 // Etiqueta de acceso de cada servicio: gratis o con membresía
@@ -29,7 +38,7 @@ export function AccessTag({ access }: { access: Access }) {
     >
       <span
         aria-hidden
-        className={cn("size-1.5 rounded-full", access === "member" ? "bg-brand" : "bg-brand-green-strong")}
+        className={cn("size-1.5 rounded-full", ACCESS_DOT[access])}
       />
       {ACCESS_LABELS[access]}
     </span>
@@ -50,14 +59,8 @@ function ServiceCard({ item, index, wide }: { item: PillarItem; index: number; w
           )
         )}
       >
-        {item.logo ? (
-          <Image
-            src={item.logo.src}
-            alt={item.logo.alt}
-            width={96}
-            height={48}
-            className="h-12 w-auto object-contain object-left"
-          />
+        {item.partners ? (
+          <KieroPartners className="min-h-12" />
         ) : (
           <IconBadge tone={cycleTone(index)}>
             <HoverIcon name={item.icon} size={22} />

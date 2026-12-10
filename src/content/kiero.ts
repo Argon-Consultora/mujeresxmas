@@ -11,15 +11,14 @@ export const KIERO_PAGE = {
     "Tu tienda online para vender desde tus redes: catálogo, pedidos y cobros en un mismo lugar. Te acompañamos en cada paso.",
   cta: { guest: "Quiero mi tienda", member: "Activar mi tienda" },
   // Recuadro de precio debajo del botón (y en la franja del inicio): Kiero sin membresía contra el
-  // plan Crecer, cuyo precio sale del panel
+  // plan Crecer, que la incluye gratis
   priceCallout: {
     without: "Sin membresía",
     withPlan: "Con el plan Crecer",
-    included: "Kiero incluida",
-    includedFallback: "A partir del plan Crecer, Kiero viene incluida",
+    free: "$0",
+    included: "Gratis para miembros Crecer",
     savings: "Ahorrás {monto} por mes",
     perMonth: "/mes",
-    planId: "crecimiento",
   },
   highlights: ["Link y QR para compartir", "Envío o retiro", "Cobros online"],
 
@@ -27,16 +26,16 @@ export const KIERO_PAGE = {
   pricing: {
     eyebrow: "Precio",
     title: "Con tu membresía, Kiero",
-    highlight: "te sale menos",
+    highlight: "es gratis",
     description:
-      "Si comprás Kiero sin ser socia de Mujeres x Más, cuesta {kiero} por mes. A partir del plan Crecer ya viene incluida en tu membresía y pagás menos que por Kiero sola.",
+      "Si comprás Kiero sin ser socia de Mujeres x Más, cuesta {kiero} por mes. A partir del plan Crecer viene gratis con tu membresía, junto con todos los beneficios de la comunidad.",
     standalone: {
       name: "Kiero sin membresía",
       text: "Solo la tienda online, sin ser socia ni los beneficios de la comunidad.",
       features: ["Tu tienda online en Kiero"],
     },
     perMonth: "/mes",
-    included: "Kiero incluida",
+    included: "Kiero gratis incluida",
     featured: "Más elegido",
     savings: "Ahorrás {monto} por mes",
     planCta: "Quiero este plan",

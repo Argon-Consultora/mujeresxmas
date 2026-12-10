@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { BrandCard } from "@/components/account/account-card"
+import { KieroPartners } from "@/components/brand/partner-logos"
 import { ShimmerLink } from "@/components/buttons/shimmer-link"
 import { cycleTone, IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea, type IconName } from "@/components/icons/hover-icon"
@@ -167,6 +168,7 @@ function Product() {
           {home.titleStart} <span className="text-brand-green-strong">{home.titleHighlight}</span>
         </h2>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-pretty text-muted-foreground">{home.description}</p>
+        <KieroPartners className="mt-6" />
 
         <ul className="mt-9 grid gap-5 border-t border-foreground/[0.08] pt-7 sm:grid-cols-3 sm:gap-6">
           {home.benefits.map((benefit, index) => (

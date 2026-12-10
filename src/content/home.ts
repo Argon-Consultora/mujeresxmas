@@ -18,7 +18,9 @@ export const HOME_HERO = {
   titleHighlight: "Crecemos con vos",
   description:
     "La comunidad que ya conocés da un paso más: un espacio para formarte, cuidarte y hacer red, con acompañamiento real en cada etapa.",
-  checks: ["Empezás gratis", "Cancelás cuando quieras", "+14.000 mujeres ya son parte"],
+  checks: ["Empezás gratis", "Cancelás cuando quieras"],
+  // Cifra destacada debajo de la bajada
+  community: { value: 14000, prefix: "+", text: "mujeres ya son parte de la comunidad" },
   secondaryCta: "Conocé los pilares",
   chips: ["Desarrollo", "Bienestar", "Conexión"],
   ribbonTop: ["Desarrollo", "Bienestar", "Conexión", "Crecemos juntas", "#HoyTambiénSoyMás"],
@@ -88,6 +90,32 @@ export const HOME_MOMENTS = {
   ],
 } satisfies { items: { icon: IconName; title: string; text: string }[] } & Record<string, unknown>
 
+// Ser miembro tiene valor: qué te llevás con la membresía desde el primer día
+export const HOME_VALUE = {
+  eyebrow: "Ser miembro tiene valor",
+  title: "No somos una comunidad de dichos,",
+  titleHighlight: "sino de hechos",
+  description: "Por eso, con tu membresía ya tenés impacto desde el primer día.",
+  items: [
+    {
+      icon: "layout-panel-top",
+      title: "Tu tienda online",
+      text: "Kiero, gratis con el plan Crecer: vendés desde tus redes, cobrás online y enviás con Paq.ar.",
+      partners: true,
+      link: { label: "Conocé Kiero" },
+    },
+    {
+      icon: "graduation-cap",
+      title: "Un curso para sacarle el jugo",
+      text: "Aprendés a usar tu tienda y a vender más, paso a paso y a tu ritmo.",
+      partners: false,
+    },
+  ],
+  cta: "Quiero ser miembro",
+} satisfies {
+  items: { icon: IconName; title: string; text: string; partners: boolean; link?: { label: string } }[]
+} & Record<string, unknown>
+
 // Los planes salen del admin; acá van los textos que los rodean y los beneficios
 export const HOME_PLANS = {
   eyebrow: "Membresía",
@@ -100,27 +128,37 @@ export const HOME_PLANS = {
 export const HOME_STEPS = {
   // Foto de fondo de la franja (va con un velo oscuro encima)
   image: "/images/home/socias-cafe.jpg",
-  eyebrow: "Cómo funciona",
-  title: "Empezá en",
-  titleHighlight: "tres pasos",
+  eyebrow: "Cómo empezar",
+  title: "Tu camino,",
+  titleHighlight: "paso a paso",
+  // Infografía: cada paso con un dato corto arriba del título
   items: [
     {
       icon: "user-plus",
+      tag: "1 minuto",
       title: "Creá tu cuenta",
-      text: "Te registrás en un minuto y empezás gratis. Si querés más, pasás al plan pago cuando quieras.",
+      text: "Te registrás gratis con tu correo y ya sos parte del plan Inicio.",
     },
     {
-      icon: "compass",
-      title: "Elegí por dónde arrancar",
-      text: "Activá tu tienda online o elegí los contenidos y encuentros que más te sirvan.",
+      icon: "trending-up",
+      tag: "Sin permanencia",
+      title: "Pasate a Crecer",
+      text: "Elegí la membresía cuando quieras y cancelás cuando quieras.",
     },
     {
-      icon: "sparkles",
-      title: "¡Y listo!",
-      text: "Cursos, encuentros y red en un mismo lugar desde el primer día. Ya sos una mujer que va por más.",
+      icon: "layout-panel-top",
+      tag: "Gratis con Crecer",
+      title: "Activá tu tienda",
+      text: "Cargás tus productos en Kiero y compartís tu link en redes.",
+    },
+    {
+      icon: "graduation-cap",
+      tag: "A tu ritmo",
+      title: "Hacé tu primer curso",
+      text: "Aprendés a sacarle el jugo a tu tienda y a tu negocio.",
     },
   ],
-} satisfies { items: { icon: IconName; title: string; text: string }[] } & Record<string, unknown>
+} satisfies { items: { icon: IconName; tag: string; title: string; text: string }[] } & Record<string, unknown>
 
 export const HOME_EVOLUTION = {
   eyebrow: "Nuestra historia",

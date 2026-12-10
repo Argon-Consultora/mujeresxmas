@@ -1,3 +1,4 @@
+import { CorreoArgentinoMark, KieroMark, PARTNER_LOGOS } from "@/components/brand/partner-logos"
 import { ShimmerLink } from "@/components/buttons/shimmer-link"
 import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea, type IconName } from "@/components/icons/hover-icon"
@@ -236,6 +237,17 @@ function Tag({ dot, className, children }: { dot: string; className?: string; ch
   )
 }
 
+// Beneficios de Kiero y Paq.ar: llevan el logo de la marca al final
+const KIERO_PATTERN = /kiero/i
+const PAQAR_PATTERN = /paq.?ar|correo argentino/i
+
+function FeatureLogo({ text, dark }: { text: string; dark: boolean }) {
+  if (PAQAR_PATTERN.test(text)) return <CorreoArgentinoMark onDark={dark} className="h-5" />
+  // Kiero solo con su isologo: sin el archivo, el nombre ya está en el texto
+  if (KIERO_PATTERN.test(text) && PARTNER_LOGOS.kiero) return <KieroMark className="h-6" />
+  return null
+}
+
 // Cada beneficio con su tilde. El destacado (p. ej. Kiero) va en un recuadro naranja suave que resalta.
 function FeatureItem({ feature, dark }: { feature: PlanFeature; dark: boolean }) {
   if (feature.highlighted) {
@@ -249,7 +261,8 @@ function FeatureItem({ feature, dark }: { feature: PlanFeature; dark: boolean })
         <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand text-brand-foreground">
           <HoverIcon name="sparkles" size={15} />
         </span>
-        {feature.text}
+        <span className="min-w-0 flex-1">{feature.text}</span>
+        <FeatureLogo text={feature.text} dark={dark} />
       </li>
     )
   }
@@ -263,7 +276,8 @@ function FeatureItem({ feature, dark }: { feature: PlanFeature; dark: boolean })
       >
         <HoverIcon name="check" size={13} />
       </span>
-      {feature.text}
+      <span className="min-w-0 flex-1">{feature.text}</span>
+      <FeatureLogo text={feature.text} dark={dark} />
     </li>
   )
 }
