@@ -1,4 +1,4 @@
-import { CorreoArgentinoMark, KieroMark, PARTNER_LOGOS } from "@/components/brand/partner-logos"
+import { CorreoArgentinoMark, KieroMark } from "@/components/brand/partner-logos"
 import { ShimmerLink } from "@/components/buttons/shimmer-link"
 import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea, type IconName } from "@/components/icons/hover-icon"
@@ -238,13 +238,12 @@ function Tag({ dot, className, children }: { dot: string; className?: string; ch
 }
 
 // Beneficios de Kiero y Paq.ar: llevan el logo de la marca al final
-const KIERO_PATTERN = /kiero/i
+const KIERO_PATTERN = /kiero|tienda en l[ií]nea|tienda online/i
 const PAQAR_PATTERN = /paq.?ar|correo argentino/i
 
 function FeatureLogo({ text, dark }: { text: string; dark: boolean }) {
   if (PAQAR_PATTERN.test(text)) return <CorreoArgentinoMark onDark={dark} className="h-5" />
-  // Kiero solo con su isologo: sin el archivo, el nombre ya está en el texto
-  if (KIERO_PATTERN.test(text) && PARTNER_LOGOS.kiero) return <KieroMark className="h-6" />
+  if (KIERO_PATTERN.test(text)) return <KieroMark onDark={dark} className="h-5" />
   return null
 }
 

@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { motion, useReducedMotion } from "motion/react"
 
+import { KieroIcon } from "@/components/brand/partner-logos"
 import { HoverIcon, type IconName } from "@/components/icons/hover-icon"
 import { kieroAppFont } from "@/components/kiero/kiero-app-font"
 import { OrderStatus } from "@/components/kiero/order-status"
@@ -203,9 +204,7 @@ function PushCard({ className }: { className?: string }) {
   const { push } = KIERO_APP
   return (
     <div className={cn(FLOAT_CARD_CLASS, "flex items-center gap-3 p-2.5", className)}>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-kiero text-base font-bold text-white">
-        K
-      </span>
+      <KieroIcon className="shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="flex justify-between text-[0.625rem] text-zinc-500">
           {push.app}

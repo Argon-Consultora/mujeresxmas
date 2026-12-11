@@ -5,30 +5,31 @@ import { cn } from "@/lib/utils"
 // Marcas aliadas que se muestran junto a Kiero: Kiero (la tienda online) y Paq.ar de Correo Argentino
 // (los envíos). Los archivos van en public/brand.
 export const PARTNER_LOGOS = {
-  // Falta el isologo de Kiero: cuando llegue, guardarlo en public/brand y poner la ruta acá
-  // (p. ej. "/brand/kiero-isologo.svg"). Mientras tanto se escribe el nombre.
-  kiero: null as string | null,
+  // Kiero: positivo para fondos claros, negativo para oscuros y el ícono de la app
+  kiero: "/brand/kiero/kiero-a-positive.svg",
+  kieroOnDark: "/brand/kiero/kiero-a-negative.svg",
+  kieroIcon: "/brand/kiero/kiero-icon-coral.svg",
   correoArgentino: "/brand/correo-argentino.png",
 }
 
 export const PAQAR_LABEL = "Envíos con Paq.ar"
 
-// Kiero: el isologo si está cargado; si no, el nombre con la tipografía de títulos
-export function KieroMark({ className }: { className?: string }) {
-  if (PARTNER_LOGOS.kiero) {
-    return (
-      <Image
-        src={PARTNER_LOGOS.kiero}
-        alt="Kiero"
-        width={120}
-        height={40}
-        className={cn("h-8 w-auto object-contain", className)}
-      />
-    )
-  }
+// Isologo de Kiero (proporción 2593 × 822). Sobre fondo oscuro va la versión en negativo.
+export function KieroMark({ className, onDark = false }: { className?: string; onDark?: boolean }) {
   return (
-    <span className={cn("font-heading text-2xl leading-none font-bold tracking-[-0.03em]", className)}>Kiero</span>
+    <Image
+      src={onDark ? PARTNER_LOGOS.kieroOnDark : PARTNER_LOGOS.kiero}
+      alt="Kiero"
+      width={2593}
+      height={822}
+      className={cn("h-7 w-auto", className)}
+    />
   )
+}
+
+// Ícono de la app de Kiero (cuadrado, coral)
+export function KieroIcon({ className }: { className?: string }) {
+  return <Image src={PARTNER_LOGOS.kieroIcon} alt="" width={1000} height={1000} className={cn("size-9", className)} />
 }
 
 // Logo de Correo Argentino (Paq.ar). Sobre fondo oscuro va en una plaquita blanca para que se lea.
@@ -50,7 +51,7 @@ export function CorreoArgentinoMark({ className, onDark = false }: { className?:
 export function KieroPartners({ className, onDark = false }: { className?: string; onDark?: boolean }) {
   return (
     <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2", className)}>
-      <KieroMark />
+      <KieroMark onDark={onDark} />
       <span aria-hidden className={cn("text-lg", onDark ? "text-white/40" : "text-muted-foreground")}>
         +
       </span>

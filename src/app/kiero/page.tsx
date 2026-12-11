@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { Suspense } from "react"
 
-import { CorreoArgentinoMark, PAQAR_LABEL } from "@/components/brand/partner-logos"
+import { CorreoArgentinoMark, KieroMark, PAQAR_LABEL } from "@/components/brand/partner-logos"
 import { SessionCta } from "@/components/cta/session-cta"
 import { KieroPricing, KieroPricingSkeleton } from "@/components/kiero/kiero-pricing"
 import { cycleTone, IconBadge } from "@/components/icon-badge"
@@ -113,8 +113,9 @@ export default function KieroPage() {
               <Pill className="bg-brand text-brand-foreground">{KIERO_PAGE.eyebrow}</Pill>
             </BlurFade>
             <BlurFade delay={0.06}>
-              <h1 className={cn(HEADING_CLASS, "mt-7 text-7xl leading-none sm:text-8xl xl:text-9xl")}>
-                {KIERO_PAGE.title}
+              <h1 className={cn(HEADING_CLASS, "mt-7")}>
+                <span className="sr-only">{KIERO_PAGE.title}</span>
+                <KieroMark className="h-16 sm:h-20 xl:h-24" />
               </h1>
             </BlurFade>
             <BlurFade delay={0.12}>
