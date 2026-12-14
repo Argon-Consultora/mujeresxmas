@@ -7,6 +7,7 @@ import { SignUpForm } from "@/components/auth/sign-up-form"
 export const metadata: Metadata = {
   title: "Crear cuenta",
   description: "Registrate en Mujeres x Más con tu correo y sumate a la comunidad.",
+  robots: { index: false },
 }
 
 export default function RegistroPage() {

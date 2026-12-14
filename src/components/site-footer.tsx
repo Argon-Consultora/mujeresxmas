@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Logo } from "@/components/brand/logo"
 import { JOIN_HREF, ROUTES } from "@/config/navigation"
 import { PILLARS, SOCIAL_LINKS } from "@/config/site"
+import { LEGAL_LINKS } from "@/content/legales"
 
 // Solo las secciones principales: el detalle (cada pilar, el inicio) ya está en el menú de arriba
 const FOOTER_LINKS = [
@@ -49,7 +50,21 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
-        <div className="flex flex-col gap-2 border-t border-background/10 py-6 text-sm text-background/60 sm:flex-row sm:items-center sm:justify-between">
+        <nav aria-label="Legales" className="border-t border-background/10 pt-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {LEGAL_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-background/60 underline-offset-4 transition-colors duration-300 hover:text-background hover:underline"
+                >
+                  {link.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex flex-col gap-2 py-6 text-sm text-background/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© Mujeres x Más</p>
           <p className="font-hand text-2xl leading-none font-semibold text-brand-green">#CrecemosJuntas</p>
         </div>

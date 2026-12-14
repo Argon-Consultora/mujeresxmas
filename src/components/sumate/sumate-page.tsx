@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Suspense } from "react"
 
 import { Logo } from "@/components/brand/logo"
@@ -8,6 +9,7 @@ import { HeroLights } from "@/components/landing/screen"
 import { PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { SignupForm } from "@/components/sumate/signup-form"
 import { BlurFade } from "@/components/ui/blur-fade"
+import { LEGAL_LINKS } from "@/content/legales"
 import { SIGNUP_PAGE } from "@/content/sumate"
 import { getSignupIntro } from "@/lib/site-texts"
 import { cn } from "@/lib/utils"
@@ -107,7 +109,19 @@ export function SumatePage() {
           </BlurFade>
         </div>
 
-        <p className="text-center text-sm text-muted-foreground">© Mujeres x Más · crecemos juntas</p>
+        <div className="flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
+          <p>© Mujeres x Más · crecemos juntas</p>
+          {/* Las páginas legales, a mano antes de dejar los datos (es la única página abierta antes del lanzamiento) */}
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {LEGAL_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="underline-offset-4 hover:text-foreground hover:underline">
+                  {link.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </main>
   )

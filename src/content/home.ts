@@ -9,6 +9,13 @@ import { JOIN_LABEL } from "@/config/navigation"
 // SHOW_SAMPLE_CONTENT=true. En producción cada sección muestra datos reales o no aparece.
 export const SHOW_SAMPLES = process.env.NODE_ENV === "development" || process.env.SHOW_SAMPLE_CONTENT === "true"
 
+// Título y descripción del inicio para buscadores y al compartir el link
+export const HOME_SEO = {
+  title: "Mujeres x Más | Comunidad de mujeres emprendedoras",
+  description:
+    "Comunidad de mujeres emprendedoras de Argentina: formación, bienestar, networking y tu tienda online con Kiero. Más de 14.000 mujeres ya son parte. Empezá gratis.",
+}
+
 export const HOME_HERO = {
   // Aviso de arriba: lleva a Kiero, la tienda online
   noticeTag: "Nuevo",

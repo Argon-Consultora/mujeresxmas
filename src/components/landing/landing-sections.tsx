@@ -444,9 +444,11 @@ export function LandingPlans() {
 
 // ─── Frase que se enciende al bajar ──────────────────────────────────────────────────────
 
+// El fondo pegajoso se recorta al final de la sección: sin el recorte asomaba debajo de la sección
+// siguiente cuando esta no tiene fondo propio
 export function LandingStatement() {
   return (
-    <section className="relative">
+    <section className="relative overflow-clip">
       <div className="sticky top-0 -mb-[100dvh] h-dvh">
         <BandBackdrop tone="soft" />
       </div>

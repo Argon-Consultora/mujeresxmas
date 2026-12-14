@@ -21,8 +21,10 @@ import { formatPrice } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
-  title: "Kiero",
-  description: "Kiero es la tienda online de Mujeres x Más: catálogo, pedidos y cobros para vender desde tus redes.",
+  title: "Kiero: tu tienda online gratis con el plan Crecer",
+  description:
+    "Kiero es la tienda online de Mujeres x Más: catálogo, pedidos, cobros online y envíos con Paq.ar para vender desde tus redes. Gratis con el plan Crecer.",
+  alternates: { canonical: ROUTES.kiero },
 }
 
 // Sin sesión lleva a los planes (la tienda viene incluida a partir de Crecer); con sesión, a la activación.

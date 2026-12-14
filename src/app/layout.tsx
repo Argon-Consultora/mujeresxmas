@@ -36,7 +36,8 @@ export const metadata: Metadata = {
     template: "%s | Mujeres x Más",
   },
   description:
-    "Una comunidad de emprendedoras que se acompañan para vender más, ordenar sus números y crecer.",
+    "Comunidad de mujeres emprendedoras: formación, bienestar, networking y tu tienda online con Kiero. Empezá gratis.",
+  applicationName: "Mujeres x Más",
   // Al compartir un link: la imagen sale de app/opengraph-image.jpg
   openGraph: { siteName: "Mujeres x Más", locale: "es_AR", type: "website" },
   twitter: { card: "summary_large_image" },

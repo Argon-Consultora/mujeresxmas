@@ -1,5 +1,7 @@
 import type { NextConfig } from "next"
 
+import { LEGACY_REDIRECTS } from "./src/config/legacy-redirects"
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 
 // En Railway, si no se cargó NEXT_PUBLIC_SITE_URL, se usa el dominio público del servicio. Va en `env`
@@ -36,6 +38,8 @@ const nextConfig: NextConfig = {
       { source: "/planes", destination: "/membresia", permanent: true },
       // El perfil se unió a Mi cuenta (se edita desde ahí, en una ventana)
       { source: "/mi-cuenta/perfil", destination: "/mi-cuenta", permanent: false },
+      // Direcciones del sitio anterior (WordPress), para no perder el posicionamiento al pasar el dominio
+      ...LEGACY_REDIRECTS,
     ]
   },
   cacheComponents: true,

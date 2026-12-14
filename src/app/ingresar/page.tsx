@@ -7,6 +7,7 @@ import { SignInForm } from "@/components/auth/sign-in-form"
 export const metadata: Metadata = {
   title: "Iniciar sesión",
   description: "Ingresá a tu cuenta de Mujeres x Más.",
+  robots: { index: false },
 }
 
 export default function IngresarPage() {

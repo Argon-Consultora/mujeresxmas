@@ -11,6 +11,11 @@ export const REGISTRATION_ONLY = process.env.SITE_MODE !== "abierto"
 export const REGISTRATION_ONLY_PUBLIC = [
   ROUTES.sumate,
   ROUTES.baja,
+  // Las páginas legales tienen que poder leerse antes de dejar los datos en /sumate
+  ROUTES.avisoLegal,
+  ROUTES.privacidad,
+  ROUTES.cookies,
+  ROUTES.datosPersonales,
   ROUTES.admin,
   ROUTES.authConfirm,
   PAYMENT_NOTIFICATIONS_PATH,

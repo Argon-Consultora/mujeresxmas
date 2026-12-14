@@ -56,6 +56,11 @@ export const ROUTES = {
   sumate: "/sumate",
   baja: "/baja",
   blog: "/blog",
+  // Páginas legales (mismas direcciones que en el sitio anterior)
+  avisoLegal: "/aviso-legal",
+  privacidad: "/politica-de-privacidad",
+  cookies: "/politica-de-cookies",
+  datosPersonales: "/proteccion-de-datos-personales",
   // Provisoria hasta que la clienta defina cómo se pide Kiero (función 2)
   kieroSolicitud: "/kiero/solicitud",
 } as const
