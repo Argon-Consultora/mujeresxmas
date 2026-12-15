@@ -1,5 +1,5 @@
 import { MemberViewBar } from "@/components/admin/member-view-bar"
-import { NotificationsDrawer } from "@/components/notifications/notifications-drawer"
+import { LazyNotificationsDrawer } from "@/components/notifications/lazy-notifications-drawer"
 import { SessionHintSync } from "@/components/session/session-hint"
 import { SiteHeader } from "@/components/site-header/site-header"
 import { NewNotificationsToast } from "@/components/toast/new-notifications-toast"
@@ -19,7 +19,7 @@ export async function SiteHeaderWithSession() {
     <>
       <SessionHintSync signedIn={Boolean(user)} />
       <SiteHeader user={user} adminView={adminView} unread={unread.length} />
-      {user && <NotificationsDrawer notifications={notifications} />}
+      {user && <LazyNotificationsDrawer notifications={notifications} />}
       <NewNotificationsToast unread={unread.map(({ id, title }) => ({ id, title }))} />
       {adminView === "member" && <MemberViewBar />}
     </>

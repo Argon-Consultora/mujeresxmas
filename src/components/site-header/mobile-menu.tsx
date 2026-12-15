@@ -159,7 +159,7 @@ function MobileDropdown({
                       <span className="flex min-w-0 flex-col">
                         <span className="font-heading text-[15px] font-medium">{child.label}</span>
                         {pillar && (
-                          <span className="font-hand text-base leading-tight text-muted-foreground">{pillar.tag}</span>
+                          <span className="font-hand text-base leading-tight font-semibold text-muted-foreground">{pillar.tag}</span>
                         )}
                       </span>
                       {childActive && (

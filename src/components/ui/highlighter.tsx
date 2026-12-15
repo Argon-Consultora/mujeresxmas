@@ -3,7 +3,6 @@
 import { useLayoutEffect, useRef } from "react"
 import type React from "react"
 import { useInView } from "motion/react"
-import { annotate } from "rough-notation"
 import { type RoughAnnotation } from "rough-notation/lib/model"
 
 type AnnotationAction = "highlight" | "underline" | "box" | "circle" | "strike-through" | "crossed-off" | "bracket"
@@ -53,7 +52,11 @@ export function Highlighter({
     let annotation: RoughAnnotation | null = null
     let resizeObserver: ResizeObserver | null = null
 
-    if (shouldShow && element) {
+    let cancelled = false
+
+    // Adaptado: rough-notation se descarga recién cuando hay que dibujar, para no sumarlo a la carga inicial
+    if (shouldShow && element) void import("rough-notation").then(({ annotate }) => {
+      if (cancelled) return
       // Adaptado: rough-notation pone el trazo (un svg absoluto) dentro del elemento padre. Si ese
       // padre no está posicionado, el trazo se ubica respecto de un ancestro más lejano (p. ej. la
       // animación de entrada) y queda corrido cuando esa animación termina. Se ancla al padre.
@@ -102,9 +105,10 @@ export function Highlighter({
       resizeObserver.observe(element)
       resizeObserver.observe(parent)
       document.fonts?.ready.then(redraw)
-    }
+    })
 
     return () => {
+      cancelled = true
       annotation?.remove()
       if (resizeObserver) {
         resizeObserver.disconnect()

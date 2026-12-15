@@ -1,5 +1,6 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -12,8 +13,6 @@ import { ShimmerLink } from "@/components/buttons/shimmer-link"
 import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { UserIcon } from "@/components/icons/user"
-import { MobileMenu } from "@/components/site-header/mobile-menu"
-import { UserMenu } from "@/components/site-header/user-menu"
 import { JOIN_HREF, JOIN_LABEL, MAIN_NAV, ROUTES, type NavLink } from "@/config/navigation"
 import { PILLAR_LIST, PILLARS_MENU, PILLARS_PAGE } from "@/content/pilares"
 import type { AdminView } from "@/lib/admin"
@@ -21,6 +20,11 @@ import type { CurrentUser } from "@/lib/supabase/user"
 import { cn } from "@/lib/utils"
 
 const ease = [0.22, 1, 0.36, 1] as const
+
+// El menú de la cuenta y el menú del celular se descargan recién cuando se usan: la mayoría de las
+// visitas entra sin sesión y sin abrir el menú, y así la página carga menos código al principio.
+const UserMenu = dynamic(() => import("@/components/site-header/user-menu").then((m) => m.UserMenu))
+const MobileMenu = dynamic(() => import("@/components/site-header/mobile-menu").then((m) => m.MobileMenu))
 
 type SiteHeaderProps = {
   user: CurrentUser | null

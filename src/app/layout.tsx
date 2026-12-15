@@ -24,10 +24,12 @@ const display = Saira({
 });
 
 // Acentos manuscritos: solo palabras sueltas, hashtag o rótulos de foto
-// No se precarga: aparece en pocas páginas y siempre lejos del principio
+// No se precarga: aparece en pocas páginas y siempre lejos del principio. Solo el semibold, que es
+// el que se usa: un archivo fijo pesa bastante menos que la versión con todos los grosores.
 const script = Caveat({
   variable: "--font-script",
   subsets: ["latin"],
+  weight: "600",
   preload: false,
 });
 
