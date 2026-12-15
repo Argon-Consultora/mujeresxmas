@@ -3,7 +3,9 @@
 import { animate, useInView, useReducedMotion } from "motion/react"
 import { useEffect, useRef } from "react"
 
-const format = (value: number) => new Intl.NumberFormat("es-AR").format(Math.max(0, Math.round(value)))
+// Un solo formateador para todos los cuadros de la animación (crearlo en cada cuadro es costoso)
+const NUMBER_FORMAT = new Intl.NumberFormat("es-AR")
+const format = (value: number) => NUMBER_FORMAT.format(Math.max(0, Math.round(value)))
 
 // Cifra que cuenta desde cero al aparecer en pantalla. El HTML ya trae el número final, así lo ven
 // los buscadores y quien tenga "reducir movimiento" activado.

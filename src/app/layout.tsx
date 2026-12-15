@@ -24,9 +24,11 @@ const display = Saira({
 });
 
 // Acentos manuscritos: solo palabras sueltas, hashtag o rótulos de foto
+// No se precarga: aparece en pocas páginas y siempre lejos del principio
 const script = Caveat({
   variable: "--font-script",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {

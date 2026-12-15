@@ -46,6 +46,8 @@ function Hero() {
       </div>
       {/* Destino de todos los "Sumate a MX+" del sitio */}
       <div id={PLANS_ANCHOR} className="scroll-mt-28" />
+      {/* Título solo para lectores de pantalla y buscadores: ordena los encabezados (h1 → h2 → h3) */}
+      <h2 className="sr-only">Planes</h2>
       <BlurFade delay={0.18}>
         <MomentChooser>
           <Suspense fallback={<PlansListSkeleton />}>
