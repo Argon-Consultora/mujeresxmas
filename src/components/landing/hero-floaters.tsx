@@ -1,10 +1,10 @@
 "use client"
 
-import Image from "next/image"
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react"
 import { useRef } from "react"
 
 import { CountUp } from "@/components/count-up"
+import { PortraitTile } from "@/components/landing/portrait-tile"
 import { HOME_IMPACT } from "@/content/home"
 import { COMMUNITY_PORTRAITS } from "@/content/retratos"
 import { cn } from "@/lib/utils"
@@ -86,28 +86,6 @@ const CHIP_CLASS: Record<Accent, string> = {
 }
 
 const ease = [0.16, 1, 0.3, 1] as const
-
-export function PortraitTile({
-  src,
-  className,
-  style,
-}: {
-  src: string
-  className?: string
-  style?: React.CSSProperties
-}) {
-  return (
-    <div
-      style={style}
-      className={cn(
-        "relative overflow-hidden rounded-xl bg-muted shadow-[0_24px_48px_-24px_rgb(26_26_26/0.45)] ring-4 ring-white",
-        className
-      )}
-    >
-      <Image src={src} alt="" fill sizes="10rem" className="object-cover" />
-    </div>
-  )
-}
 
 // Cifra en una tarjeta de vidrio claro, entre los retratos
 function FloatingStat({ stat, delay }: { stat: (typeof HOME_IMPACT.stats)[number]; delay: number }) {

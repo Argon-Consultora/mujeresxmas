@@ -8,12 +8,14 @@ import { cn } from "@/lib/utils"
 // Piezas de pantalla completa para las páginas internas, con el estilo del inicio.
 
 // Luces de marca difusas detrás del título de las portadas
+// Son degradados radiales y no círculos con desenfoque: se ven igual y el navegador no tiene que
+// calcular un desenfoque de 120 px al cargar (eso trababa la página en el celular).
 export function HeroLights() {
   return (
     <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[46rem]">
-      <div className="absolute -top-40 left-[8%] size-[36rem] rounded-full bg-brand-green/25 blur-[120px]" />
-      <div className="absolute -top-24 right-[6%] size-[32rem] rounded-full bg-brand-soft/45 blur-[120px]" />
-      <div className="absolute top-40 left-1/2 size-[18rem] -translate-x-1/2 rounded-full bg-brand/10 blur-[100px]" />
+      <div className="absolute -top-[25rem] left-[calc(8%-15rem)] size-[66rem] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand-green)_25%,transparent)_10%,color-mix(in_srgb,var(--brand-green)_12%,transparent)_55%,transparent)]" />
+      <div className="absolute -top-[21rem] right-[calc(6%-15rem)] size-[62rem] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand-soft)_45%,transparent)_10%,color-mix(in_srgb,var(--brand-soft)_22%,transparent)_52%,transparent)]" />
+      <div className="absolute -top-[2.5rem] left-1/2 size-[43rem] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand)_6%,transparent),transparent)]" />
     </div>
   )
 }

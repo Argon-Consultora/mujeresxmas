@@ -21,15 +21,16 @@ import {
   SectionHeading,
   type CardTone,
 } from "@/components/landing/landing-ui"
-import { HeroFloaters, PortraitTile } from "@/components/landing/hero-floaters"
+import { DesktopHeroFloaters } from "@/components/landing/desktop-hero-floaters"
+import { PortraitTile } from "@/components/landing/portrait-tile"
 import { LatestMembers } from "@/components/latest-members"
-import { ScreenSection } from "@/components/landing/screen"
+import { HeroLights, ScreenSection } from "@/components/landing/screen"
 import { BandBackdrop, PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { BrandHighlight } from "@/components/page-hero"
 import { PlansList, PlansListSkeleton } from "@/components/plans/plans-list"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { DotPattern } from "@/components/ui/dot-pattern"
-import { ScrollVelocityContainer, ScrollVelocityRow } from "@/components/ui/scroll-based-velocity"
+import { Marquee } from "@/components/ui/marquee"
 import { TextReveal } from "@/components/ui/text-reveal"
 import { ROUTES } from "@/config/navigation"
 import {
@@ -58,11 +59,7 @@ export function LandingHero({ ctaId }: { ctaId: string }) {
   return (
     <section className="relative isolate flex flex-col overflow-hidden pb-16 lg:h-svh lg:min-h-[46rem] lg:max-h-[64rem] lg:justify-center lg:pb-0">
       {/* Luces de marca detrás del título */}
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[46rem]">
-        <div className="absolute -top-40 left-[8%] size-[36rem] rounded-full bg-brand-green/25 blur-[120px]" />
-        <div className="absolute -top-24 right-[6%] size-[32rem] rounded-full bg-brand-soft/45 blur-[120px]" />
-        <div className="absolute top-40 left-1/2 size-[18rem] -translate-x-1/2 rounded-full bg-brand/10 blur-[100px]" />
-      </div>
+      <HeroLights />
       {/* Trama de puntos muy suave, que se desvanece hacia el centro y los bordes */}
       <DotPattern
         width={22}
@@ -143,7 +140,7 @@ export function LandingHero({ ctaId }: { ctaId: string }) {
       </BlurFade>
 
       {/* Escritorio: retratos y cifras flotando a los costados, con parallax */}
-      <HeroFloaters />
+      <DesktopHeroFloaters />
     </section>
   )
 }
@@ -186,22 +183,20 @@ function RibbonWords({ words, dotClass }: { words: string[]; dotClass: string })
   )
 }
 
-// Dos cintas cruzadas que aceleran al bajar
+// Dos cintas cruzadas que se desplazan solas (animación de CSS, sin JavaScript)
 export function LandingRibbons() {
   return (
     <div aria-hidden className="relative h-40 overflow-x-clip sm:h-52">
-      <ScrollVelocityContainer className="absolute inset-0">
-        <div className="absolute top-1/2 -left-[5%] w-[110%] -translate-y-1/2 rotate-2 bg-brand-strong py-2.5 text-brand-foreground sm:py-3.5">
-          <ScrollVelocityRow baseVelocity={2} direction={-1}>
-            <RibbonWords words={HOME_HERO.ribbonBottom} dotClass="bg-background" />
-          </ScrollVelocityRow>
-        </div>
-        <div className="absolute top-1/2 -left-[5%] w-[110%] -translate-y-1/2 -rotate-2 bg-foreground py-2.5 text-background shadow-[0_18px_36px_-16px_rgb(26_26_26/0.6)] sm:py-3.5">
-          <ScrollVelocityRow baseVelocity={2}>
-            <RibbonWords words={HOME_HERO.ribbonTop} dotClass="bg-brand" />
-          </ScrollVelocityRow>
-        </div>
-      </ScrollVelocityContainer>
+      <div className="absolute top-1/2 -left-[5%] w-[110%] -translate-y-1/2 rotate-2 bg-brand-strong py-2.5 text-brand-foreground sm:py-3.5">
+        <Marquee reverse repeat={3} className="p-0 [--duration:60s] [--gap:0px]">
+          <RibbonWords words={HOME_HERO.ribbonBottom} dotClass="bg-background" />
+        </Marquee>
+      </div>
+      <div className="absolute top-1/2 -left-[5%] w-[110%] -translate-y-1/2 -rotate-2 bg-foreground py-2.5 text-background shadow-[0_18px_36px_-16px_rgb(26_26_26/0.6)] sm:py-3.5">
+        <Marquee repeat={3} className="p-0 [--duration:60s] [--gap:0px]">
+          <RibbonWords words={HOME_HERO.ribbonTop} dotClass="bg-brand" />
+        </Marquee>
+      </div>
     </div>
   )
 }
