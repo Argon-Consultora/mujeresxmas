@@ -1,94 +1,38 @@
-"use client"
+import { FadeInView } from "@/components/ui/fade-in-view"
+import { cn } from "@/lib/utils"
 
-import { useRef } from "react"
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  type MotionProps,
-  type UseInViewOptions,
-  type Variants,
-} from "motion/react"
-
-type MarginType = UseInViewOptions["margin"]
-
-interface BlurFadeProps extends MotionProps {
-  children: React.ReactNode
-  className?: string
-  variant?: {
-    hidden: { y: number }
-    visible: { y: number }
-  }
-  duration?: number
-  delay?: number
-  offset?: number
-  direction?: "up" | "down" | "left" | "right"
-  inView?: boolean
-  inViewMargin?: MarginType
-  blur?: string
-}
-
-const getFilter = (v: Variants[string]) =>
-  typeof v === "function" ? undefined : v.filter
-
+// Aparición suave (sube 6 px y se vuelve visible) hecha con CSS, sin JavaScript: el contenido llega
+// dibujado con el HTML y la página se vuelve interactiva antes, sobre todo en el celular.
+// Con `inView`, la animación arranca cuando el bloque entra en pantalla (una sola vez).
+// Conserva el nombre de Magic UI para no tocar las páginas que lo usan.
 export function BlurFade({
   children,
   className,
-  variant,
-  duration = 0.4,
   delay = 0,
-  offset = 6,
-  direction = "down",
+  duration = 0.4,
   inView = false,
-  inViewMargin = "-50px",
-  blur = "6px",
-  ...props
-}: BlurFadeProps) {
-  const ref = useRef(null)
-  const inViewResult = useInView(ref, { once: true, margin: inViewMargin })
-  const isInView = !inView || inViewResult
-  const defaultVariants: Variants = {
-    hidden: {
-      [direction === "left" || direction === "right" ? "x" : "y"]:
-        direction === "right" || direction === "down" ? -offset : offset,
-      opacity: 0,
-      filter: `blur(${blur})`,
-    },
-    visible: {
-      [direction === "left" || direction === "right" ? "x" : "y"]: 0,
-      opacity: 1,
-      filter: `blur(0px)`,
-    },
-  }
-  const combinedVariants = variant ?? defaultVariants
+}: {
+  children: React.ReactNode
+  className?: string
+  delay?: number
+  duration?: number
+  inView?: boolean
+}) {
+  const style = {
+    "--fade-delay": `${0.04 + delay}s`,
+    "--fade-duration": `${duration}s`,
+  } as React.CSSProperties
 
-  const hiddenFilter = getFilter(combinedVariants.hidden)
-  const visibleFilter = getFilter(combinedVariants.visible)
-
-  const shouldTransitionFilter =
-    hiddenFilter != null &&
-    visibleFilter != null &&
-    hiddenFilter !== visibleFilter
-
-  return (
-    <AnimatePresence>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: 0.04 + delay,
-          duration,
-          ease: "easeOut",
-          ...(shouldTransitionFilter ? { filter: { duration } } : {}),
-        }}
-        className={className}
-        {...props}
-      >
+  if (inView) {
+    return (
+      <FadeInView className={className} style={style}>
         {children}
-      </motion.div>
-    </AnimatePresence>
+      </FadeInView>
+    )
+  }
+  return (
+    <div className={cn("fade-in", className)} style={style}>
+      {children}
+    </div>
   )
 }

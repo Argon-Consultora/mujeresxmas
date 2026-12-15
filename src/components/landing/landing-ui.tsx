@@ -4,8 +4,6 @@ import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { BrandHighlight } from "@/components/page-hero"
 import { BlurFade } from "@/components/ui/blur-fade"
-import { FlickeringGrid } from "@/components/ui/flickering-grid"
-import { BRAND_HEX } from "@/config/brand-effects"
 import { cn } from "@/lib/utils"
 
 // Piezas del inicio: cada sección ocupa la pantalla en escritorio. Secciones blancas y el color en las tarjetas (grilla tipo bento). El título
@@ -185,17 +183,17 @@ export function SampleTag() {
 
 // ─── Franjas oscuras ─────────────────────────────────────────────────────────────────────
 
-// Fondo negro de marca con la grilla titilante de Magic UI (Flickering Grid), sin más adornos
+// Fondo negro de marca con una grilla de cuadraditos blancos que se desvanece hacia los bordes.
+// Es una textura fija de CSS (antes titilaba con un canvas, que trababa la carga en el celular).
+const SQUARE_GRID =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='3' height='3' fill='white'/%3E%3C/svg%3E\")"
+
 export function DarkBackdrop() {
   return (
     <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-primary">
-      <FlickeringGrid
-        squareSize={3}
-        gridGap={7}
-        flickerChance={0.1}
-        maxOpacity={0.3}
-        color={BRAND_HEX.white}
-        className="absolute inset-0 opacity-50 [mask-image:radial-gradient(75%_70%_at_50%_50%,white,transparent)]"
+      <div
+        className="absolute inset-0 opacity-[0.08] [mask-image:radial-gradient(75%_70%_at_50%_50%,white,transparent)]"
+        style={{ backgroundImage: SQUARE_GRID }}
       />
     </div>
   )
