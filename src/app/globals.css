@@ -204,7 +204,7 @@
   --secondary: #f5f5f5;
   --secondary-foreground: #1a1a1a;
   --muted: #f5f5f5;
-  --muted-foreground: #666666;
+  --muted-foreground: #575757;
   --accent: #f5f5f5;
   --accent-foreground: #1a1a1a;
   --destructive: oklch(0.577 0.245 27.325);
@@ -226,7 +226,7 @@
   --brand-soft: #eabbd2;
   --brand-green: #5aad8b;
   /* Más oscuros que la paleta, solo para íconos sobre el fondo suave de su color */
-  --brand-green-strong: #3a8f6d;
+  --brand-green-strong: #25654b;
   --brand-pink-strong: #c4488a;
   --kiero: #cf3f2a;
   --radius: 0.5rem;
@@ -446,9 +446,9 @@ html:not([data-session="in"]) .only-member {
 .surface-light {
   --background: var(--primary-foreground);
   --foreground: var(--primary);
-  --muted-foreground: #666666;
+  --muted-foreground: #575757;
   --border: #e5e5e5;
-  --brand-green-strong: #3a8f6d;
+  --brand-green-strong: #25654b;
   --brand-pink-strong: #c4488a;
   /* Las que leen --color-* directo (Magic Card) toman los valores de esta franja */
   --color-background: var(--background);

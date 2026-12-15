@@ -112,7 +112,7 @@ export default function KieroPage() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col items-start">
             <BlurFade>
-              <Pill className="bg-brand text-brand-foreground">{KIERO_PAGE.eyebrow}</Pill>
+              <Pill className="bg-brand-strong text-brand-foreground">{KIERO_PAGE.eyebrow}</Pill>
             </BlurFade>
             <BlurFade delay={0.06}>
               <h1 className={cn(HEADING_CLASS, "mt-7")}>

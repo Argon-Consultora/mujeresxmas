@@ -92,7 +92,7 @@ function StoreScreen() {
     <>
       <AppHeader title={store.name} />
       <div className="px-3">
-        <div className="mt-2 flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2 py-1.5 text-[0.5rem] text-zinc-400">
+        <div className="mt-2 flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2 py-1.5 text-[0.5rem] text-zinc-500">
           <HoverIcon name="search" size={9} />
           {store.search}
         </div>
@@ -126,13 +126,13 @@ function StoreScreen() {
                     {product.price}
                   </span>
                   {product.oldPrice && (
-                    <span className="text-[0.4375rem] text-zinc-400 line-through">{product.oldPrice}</span>
+                    <span className="text-[0.4375rem] text-zinc-500 line-through">{product.oldPrice}</span>
                   )}
                 </span>
                 <span
                   className={cn(
                     "mt-0.5 rounded-md py-0.5 text-center text-[0.4375rem] font-semibold",
-                    product.soldOut ? "bg-zinc-100 text-zinc-400" : "bg-kiero text-white"
+                    product.soldOut ? "bg-zinc-100 text-zinc-600" : "bg-kiero text-white"
                   )}
                 >
                   {store.add}

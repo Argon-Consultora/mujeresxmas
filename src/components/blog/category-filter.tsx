@@ -12,7 +12,7 @@ function FilterLink({ href, active, children }: { href: string; active: boolean;
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex min-h-10 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors sm:px-4 duration-300 outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-        active ? "bg-brand-soft text-foreground" : "text-foreground/55 hover:text-foreground"
+        active ? "bg-brand-soft text-foreground" : "text-foreground/70 hover:text-foreground"
       )}
     >
       {active && <span aria-hidden className="size-1.5 rounded-full bg-brand" />}

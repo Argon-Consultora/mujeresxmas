@@ -44,7 +44,7 @@ export function Pill({ children, className }: { children: React.ReactNode; class
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-2 rounded-md bg-brand-green/15 px-3 py-1 font-heading text-xs font-semibold tracking-[0.08em] text-brand-green-strong uppercase",
+        "inline-flex w-fit items-center gap-2 rounded-md bg-brand-green/15 px-3 py-1 font-heading text-xs font-semibold tracking-[0.08em] text-[color-mix(in_srgb,var(--brand-green-strong)_85%,black)] uppercase",
         className
       )}
     >
