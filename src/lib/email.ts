@@ -1,6 +1,8 @@
 import nodemailer from "nodemailer"
 import { Resend } from "resend"
 
+import { getAutoEmailsEnabled } from "@/lib/site-settings"
+
 // Envío de correos. Funciona con SMTP (p. ej. el correo de Hostinger), Brevo o Resend según las
 // variables de entorno (ver .env.example):
 // - SMTP: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD y EMAIL_FROM con la misma casilla que SMTP_USER.
@@ -211,10 +213,12 @@ export { adminNoticeEmail, campaignEmail, personalize, thankYouEmail, welcomeEma
 // Casilla del equipo que recibe los avisos importantes (registros, pedidos de empresas, cuentas nuevas).
 const adminNoticeAddress = () => process.env.ADMIN_NOTIFY_EMAIL?.trim() || null
 
-// Manda un aviso a la casilla del equipo, si hay una configurada y el envío de correos funciona.
+// Manda un aviso a la casilla del equipo, si hay una configurada, el envío de correos funciona y
+// los correos automáticos están prendidos (panel → Contactos).
 export async function notifyTeam(subject: string, message: { html: string; text: string }) {
   const to = adminNoticeAddress()
   if (!to || !isEmailConfigured()) return
+  if (!(await getAutoEmailsEnabled())) return
   const { failed } = await sendEmails([{ to, subject, ...message }], "info")
   if (failed) console.error("[notifyTeam] no salió el aviso:", subject)
 }

@@ -5,6 +5,7 @@ import { after, type NextRequest } from "next/server"
 import { ROUTES } from "@/config/navigation"
 import { TEAM_NOTICES, WELCOME_EMAIL } from "@/content/correos"
 import { adminNoticeEmail, isEmailConfigured, notifyTeam, sendEmails, welcomeEmail } from "@/lib/email"
+import { getAutoEmailsEnabled } from "@/lib/site-settings"
 import { safeInternalPath } from "@/lib/site-url"
 import { createClient } from "@/lib/supabase/server"
 
@@ -18,6 +19,7 @@ function sendAccountEmails(user: User | null, origin: string) {
   if (!user?.email || !isEmailConfigured()) return
   const to = user.email
   after(async () => {
+    if (!(await getAutoEmailsEnabled())) return
     const message = welcomeEmail({ copy: WELCOME_EMAIL, siteUrl: origin, accountPath: ROUTES.miCuenta })
     const { failed } = await sendEmails([{ to, ...message }])
     if (failed) console.error("[auth/confirm] no salió el correo de bienvenida")

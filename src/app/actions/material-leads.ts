@@ -7,6 +7,7 @@ import { ROUTES } from "@/config/navigation"
 import { TEAM_NOTICES } from "@/content/correos"
 import { SIGNUP_PAGE, THANK_YOU_EBOOK, THANK_YOU_EMAIL } from "@/content/sumate"
 import { adminNoticeEmail, isEmailConfigured, notifyTeam, sendEmails, thankYouEmail } from "@/lib/email"
+import { getAutoEmailsEnabled } from "@/lib/site-settings"
 import { getRequestOrigin } from "@/lib/site-url"
 import { createClient } from "@/lib/supabase/server"
 import { HONEYPOT_FIELD } from "@/lib/validations/auth"
@@ -61,6 +62,7 @@ export async function registerMaterialLead(_prev: MaterialLeadState, formData: F
     const message = thankYouEmail({ copy: THANK_YOU_EMAIL, fullName, siteUrl, unsubscribeUrl, ebookUrl })
     // Después de responder: la persona ve el agradecimiento sin esperar al envío
     after(async () => {
+      if (!(await getAutoEmailsEnabled())) return
       const { failed } = await sendEmails([{ to: email, ...message, unsubscribeUrl }], "crecer")
       if (failed) console.error("[registerMaterialLead] no salió el correo de agradecimiento")
     })

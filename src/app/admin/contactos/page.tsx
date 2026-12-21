@@ -9,6 +9,7 @@ import {
   AdminSection,
   AdminSectionSkeleton,
 } from "@/components/admin/admin-ui"
+import { AutoEmailsSwitch } from "@/components/admin/auto-emails-switch"
 import { EmailCampaignForm } from "@/components/admin/email-campaign-form"
 import { MaterialLeadsTable } from "@/components/admin/material-leads-table"
 import { SignupIntroForm } from "@/components/admin/signup-intro-form"
@@ -18,6 +19,7 @@ import { ALL_AUDIENCE } from "@/content/sumate"
 import { isEmailConfigured } from "@/lib/email"
 import { formatDateTime, formatShortDate } from "@/lib/format"
 import { listEmailCampaigns, listMaterialLeads } from "@/lib/material-leads"
+import { getAutoEmailsEnabled } from "@/lib/site-settings"
 import { getSignupIntro } from "@/lib/site-texts"
 
 export const metadata: Metadata = {
@@ -25,8 +27,8 @@ export const metadata: Metadata = {
   robots: { index: false },
 }
 
-// Sección Contactos: quienes se sumaron desde /sumate, correos masivos para ellas y el
-// historial de lo enviado.
+// Sección Contactos: el interruptor de los correos automáticos, quienes se sumaron desde /sumate,
+// correos masivos para ellas y el historial de lo enviado.
 export default function AdminContactsPage() {
   return (
     <Suspense
@@ -42,7 +44,7 @@ export default function AdminContactsPage() {
 }
 
 async function Contacts() {
-  const [leads, intro] = await Promise.all([listMaterialLeads(), getSignupIntro()])
+  const [leads, intro, autoEmails] = await Promise.all([listMaterialLeads(), getSignupIntro(), getAutoEmailsEnabled()])
   if (!leads) {
     return (
       <Band className="py-3 md:py-3">
@@ -64,6 +66,13 @@ async function Contacts() {
 
   return (
     <>
+      <AdminSection
+        title="Correos automáticos"
+        description="Los que el sitio manda solo cuando alguien se registra. Apagalos si no querés que salgan por un tiempo."
+      >
+        <AutoEmailsSwitch enabled={autoEmails} />
+      </AdminSection>
+
       <AdminSection
         title="Textos de la página de registro"
         description="El título, la descripción y los puntos que se ven en /sumate, al lado del formulario."
