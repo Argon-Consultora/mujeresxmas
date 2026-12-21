@@ -1,9 +1,10 @@
 "use client"
 
-import { useDeferredValue, useState } from "react"
+import { useDeferredValue, useEffect, useRef, useState } from "react"
 
 import { SearchIcon, type SearchIconHandle } from "@/components/icons/search"
 import { KieroToggle } from "@/components/admin/kiero-toggle"
+import { MembersBulkActions } from "@/components/admin/members-bulk-actions"
 import { IconBadge } from "@/components/icon-badge"
 import { UsersRoundIcon } from "@/components/icons/users-round"
 import { UserAvatar } from "@/components/site-header/user-menu"
@@ -66,12 +67,63 @@ function Identity({ member }: { member: MemberRow }) {
   )
 }
 
+// Casilla para elegir usuarias. "mixed" = algunas de la lista elegidas (casilla de "todas").
+function SelectBox({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean | "mixed"
+  onChange: (next: boolean) => void
+  label: string
+}) {
+  const ref = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (ref.current) ref.current.indeterminate = checked === "mixed"
+  }, [checked])
+  return (
+    <input
+      ref={ref}
+      type="checkbox"
+      aria-label={label}
+      checked={checked === true}
+      onChange={(e) => onChange(e.target.checked)}
+      className="size-4 shrink-0 cursor-pointer rounded accent-brand-green-strong"
+    />
+  )
+}
+
 // Lista de usuarias con buscador: tabla en escritorio y tarjetas en celular.
 export function MembersTable({ members }: { members: MemberRow[] }) {
   const [query, setQuery] = useState("")
   const { iconRef: searchIconRef, triggerProps: searchTriggerProps } = useIconAnimation<SearchIconHandle>()
   const deferredQuery = useDeferredValue(query.trim().toLowerCase())
   const visible = members.filter((member) => matches(member, deferredQuery))
+
+  // Usuarias elegidas para las acciones masivas. Solo cuentan las que siguen en la lista.
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set())
+  const selected = members.filter((m) => selectedIds.has(m.id))
+  const visibleSelected = visible.filter((m) => selectedIds.has(m.id)).length
+  const allVisible: boolean | "mixed" =
+    visibleSelected === 0 ? false : visibleSelected === visible.length ? true : "mixed"
+
+  const toggleOne = (id: string, on: boolean) =>
+    setSelectedIds((prev) => {
+      const next = new Set(prev)
+      if (on) next.add(id)
+      else next.delete(id)
+      return next
+    })
+  // "Todas" elige (o suelta) las que se ven con el filtro actual
+  const toggleVisible = (on: boolean) =>
+    setSelectedIds((prev) => {
+      const next = new Set(prev)
+      for (const m of visible) {
+        if (on) next.add(m.id)
+        else next.delete(m.id)
+      }
+      return next
+    })
 
   return (
     <div className="flex flex-col gap-4">
@@ -99,6 +151,18 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
         </p>
       </div>
 
+      {selected.length > 0 && (
+        <MembersBulkActions
+          selected={selected.map((m) => ({
+            id: m.id,
+            name: fullName(m),
+            email: m.email,
+            kieroActive: m.kieroActive,
+          }))}
+          onClear={() => setSelectedIds(new Set())}
+        />
+      )}
+
       {visible.length === 0 ? (
         <div className="flex flex-col items-center rounded-lg border border-dashed border-border px-4 py-10 text-center">
           <IconBadge tone="pink">
@@ -118,7 +182,10 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
             <table className="w-full table-fixed text-left text-sm">
               <thead className="bg-foreground/[0.025] text-xs text-muted-foreground">
                 <tr>
-                  <th className="w-[30%] px-4 py-3 font-medium">Usuario</th>
+                  <th className="w-12 py-3 pr-0 pl-4">
+                    <SelectBox checked={allVisible} onChange={toggleVisible} label="Elegir todos los de la lista" />
+                  </th>
+                  <th className="w-[27%] px-4 py-3 font-medium">Usuario</th>
                   <th className="w-[18%] px-4 py-3 font-medium">Emprendimiento</th>
                   <th className="w-[11%] px-4 py-3 font-medium">Plan</th>
                   <th className="w-[19%] px-4 py-3 font-medium">Kiero</th>
@@ -128,7 +195,20 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
               </thead>
               <tbody className="divide-y divide-border/70">
                 {visible.map((member) => (
-                  <tr key={member.id} className="transition-colors hover:bg-foreground/[0.02]">
+                  <tr
+                    key={member.id}
+                    className={cn(
+                      "transition-colors hover:bg-foreground/[0.02]",
+                      selectedIds.has(member.id) && "bg-brand-green/[0.06] hover:bg-brand-green/[0.08]"
+                    )}
+                  >
+                    <td className="py-3 pr-0 pl-4">
+                      <SelectBox
+                        checked={selectedIds.has(member.id)}
+                        onChange={(on) => toggleOne(member.id, on)}
+                        label={`Elegir a ${fullName(member) || member.email}`}
+                      />
+                    </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <Identity member={member} />
@@ -163,9 +243,26 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
 
           {/* Celular */}
           <ul className="flex flex-col gap-2 md:hidden">
+            <li className="flex items-center gap-3 px-1 text-sm text-muted-foreground">
+              <SelectBox checked={allVisible} onChange={toggleVisible} label="Elegir todos los de la lista" />
+              Elegir todos
+            </li>
             {visible.map((member) => (
-              <li key={member.id} className="rounded-lg border border-border/70 p-4">
-                <Identity member={member} />
+              <li
+                key={member.id}
+                className={cn(
+                  "rounded-lg border border-border/70 p-4",
+                  selectedIds.has(member.id) && "border-brand-green/40 bg-brand-green/[0.06]"
+                )}
+              >
+                <div className="flex items-center gap-3">
+                  <SelectBox
+                    checked={selectedIds.has(member.id)}
+                    onChange={(on) => toggleOne(member.id, on)}
+                    label={`Elegir a ${fullName(member) || member.email}`}
+                  />
+                  <Identity member={member} />
+                </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {member.planName && <Badge>{member.planName}</Badge>}
                   <MemberBadges member={member} />
