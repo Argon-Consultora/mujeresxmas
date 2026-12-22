@@ -7,9 +7,9 @@ import { z } from "zod"
 // La API se usa con PAYPERTIC_MODE=test (cuenta de prueba, STARTING: solo acepta tarjetas de prueba)
 // o PAYPERTIC_MODE=live (producción), siempre con las credenciales cargadas. Las URLs son las mismas.
 
-const DEFAULT_AUTH_URL = "https://a.paypertic.com"
+const DEFAULT_AUTH_URL = "https://sso.paypertic.com"
 const DEFAULT_API_URL = "https://api.paypertic.com"
-const TOKEN_PATH = "/auth/realms/entidades/protocol/openid-connect/token"
+const TOKEN_PATH = "/realms/entidades/protocol/openid-connect/token"
 const TIMEOUT_MS = 15_000
 // Margen para renovar el token antes de que venza
 const TOKEN_MARGIN_MS = 60_000

@@ -7,8 +7,8 @@
 //     Pide el token de acceso (autenticación) y muestra si funcionó y cuánto dura. No crea pagos ni
 //     cobra nada, y no muestra el token.
 
-const DEFAULT_AUTH_URL = "https://a.paypertic.com"
-const TOKEN_PATH = "/auth/realms/entidades/protocol/openid-connect/token"
+const DEFAULT_AUTH_URL = "https://sso.paypertic.com"
+const TOKEN_PATH = "/realms/entidades/protocol/openid-connect/token"
 const TIMEOUT_MS = 15_000
 
 const confirmed = process.argv.slice(2).includes("--confirmar")
