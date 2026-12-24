@@ -72,7 +72,7 @@ export const MEMBERSHIP_COMPARISON = {
         { label: "Contenidos de bienestar por etapa", values: ["Incluido", "Incluido", "Incluido"] },
         { label: "Espacios de escucha grupales", values: [null, "Mensual", "Mensual"] },
         { label: "Talleres de hábitos y salud", values: [null, "Incluidos", "Incluidos"] },
-        { label: "Sesiones individuales de acompañamiento", values: [null, null, "[N] por año"] },
+        { label: "Sesiones individuales de acompañamiento", values: [null, null, "Incluidas"] },
       ],
     },
     {

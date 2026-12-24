@@ -142,7 +142,7 @@ export const COMPANIES_FORM = {
   description: "Contanos a quiénes querés impulsar y te enviamos una propuesta a medida.",
   nextTitle: "Qué pasa después",
   next: [
-    "Te escribimos en [N] días hábiles.",
+    "Te escribimos al correo que nos dejes.",
     "Definimos juntas el objetivo y el paquete.",
     "Lanzamos la convocatoria y empezás a ver resultados.",
   ],
