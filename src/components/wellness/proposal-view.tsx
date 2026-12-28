@@ -6,38 +6,12 @@ import { PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { pillLinkVariants } from "@/components/pill-link"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { DotPattern } from "@/components/ui/dot-pattern"
+import { BreathingRings } from "@/components/wellness/breathing-rings"
 import { cn } from "@/lib/utils"
 import { durationLabel, periodLabel, type WellnessProposal } from "@/lib/wellness-shared"
 
 // Una propuesta de Bienestar, siempre con el mismo formato: quincena, título, frase y profesional;
 // debajo, el video y la actividad lado a lado (en el celular, uno abajo del otro).
-
-// Círculos de marca que "respiran", de afuera hacia adentro. Cada uno arranca un poco después.
-// Van en degradé, más llenos de un lado, para que se vean livianos y no como un blanco de tiro.
-const RINGS = [
-  "inset-0 bg-linear-to-bl from-brand-soft/70 via-brand-soft/20 to-transparent ring-1 ring-brand-soft/60",
-  "inset-[14%] bg-linear-to-tr from-background via-background/60 to-brand-soft/60 ring-1 ring-background",
-  "inset-[29%] bg-linear-to-bl from-brand-green to-brand-green-strong shadow-[0_32px_64px_-24px_color-mix(in_srgb,var(--brand-green-strong)_60%,transparent)]",
-]
-
-function BreathingRings({ className }: { className?: string }) {
-  return (
-    <div aria-hidden className={cn("pointer-events-none absolute aspect-square", className)}>
-      {RINGS.map((ring, index) => (
-        <span
-          key={ring}
-          className={cn("absolute rounded-full motion-safe:animate-breathe", ring)}
-          style={{ animationDelay: `${(RINGS.length - index) * -0.35}s` }}
-        />
-      ))}
-      <span className="absolute inset-[29%] hidden items-center justify-center text-center font-hand text-4xl leading-[0.95] font-semibold text-white lg:flex xl:text-[2.75rem]">
-        Un momento
-        <br />
-        para vos
-      </span>
-    </div>
-  )
-}
 
 // Banner de la propuesta. Abajo deja lugar para que las tarjetas se monten sobre el borde.
 export function ProposalBanner({ proposal, back }: { proposal: WellnessProposal; back: React.ReactNode }) {
@@ -52,7 +26,10 @@ export function ProposalBanner({ proposal, back }: { proposal: WellnessProposal;
           className="text-brand-pink-strong/20 [mask-image:radial-gradient(60%_80%_at_50%_40%,white,transparent)]"
         />
         <div className={cn(PAGE_WIDTH_CLASS, "relative h-full")}>
-          <BreathingRings className="-top-20 -right-44 w-80 opacity-60 sm:w-[26rem] lg:top-[46%] lg:right-0 lg:w-[30rem] lg:-translate-y-1/2 lg:opacity-100 xl:right-10 xl:w-[36rem]" />
+          <BreathingRings
+            label
+            className="-top-20 -right-44 w-80 opacity-60 sm:w-[26rem] lg:top-[46%] lg:right-0 lg:w-[30rem] lg:-translate-y-1/2 lg:opacity-100 xl:right-10 xl:w-[36rem]"
+          />
         </div>
         {/* Se funde con la página, detrás de las tarjetas */}
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background" />

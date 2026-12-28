@@ -68,11 +68,14 @@ function Hero({ pillar }: { pillar: Pillar }) {
   )
 }
 
-export function PillarPage({ pillar }: { pillar: Pillar }) {
+// `feature`: contenido propio de un pilar, debajo de la portada
+export function PillarPage({ pillar, feature }: { pillar: Pillar; feature?: React.ReactNode }) {
   const others = PILLAR_LIST.filter((other) => other.slug !== pillar.slug)
   return (
     <main className="relative flex flex-1 flex-col">
       <Hero pillar={pillar} />
+
+      {feature}
 
       <ScreenSection fit backdrop={<BandBackdrop tone="soft" />}>
         <SectionHeading

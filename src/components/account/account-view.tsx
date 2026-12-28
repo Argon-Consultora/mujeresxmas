@@ -10,6 +10,7 @@ import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { DarkBackdrop, HEADING_CLASS } from "@/components/landing/landing-ui"
 import { BandBackdrop, PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { BlurFade } from "@/components/ui/blur-fade"
+import { AccountProposal } from "@/components/wellness/latest-proposal"
 import { PLANS_ANCHOR, ROUTES } from "@/config/navigation"
 import { ACCOUNT_SECTIONS, UPGRADE_PLAN_LABEL } from "@/content/mi-cuenta"
 import { PAYMENTS } from "@/content/pagos"
@@ -101,6 +102,8 @@ export function AccountView({
               )}
             </div>
           )}
+
+          <AccountProposal />
         </div>
       </div>
     </>
