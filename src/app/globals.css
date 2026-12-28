@@ -295,6 +295,13 @@
   --color-5: oklch(90.7% 0.231 133);
 }
 
+/* Al imprimir un presupuesto sale solo el documento, sin el resto de la página */
+@media print {
+  body:has(> [data-print-sheet]) > *:not([data-print-sheet]) {
+    display: none !important;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

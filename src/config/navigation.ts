@@ -56,9 +56,14 @@ export const ROUTES = {
   sumate: "/sumate",
   baja: "/baja",
   blog: "/blog",
-  // Espacio de socias: propuestas quincenales de Bienestar (video y actividad)
+  // Espacio de socias, desde el plan gratis: pide sesión (ver PROTECTED_ROUTES)
   comunidad: "/comunidad",
+  // Propuestas quincenales de Bienestar (video y actividad)
   propuestasBienestar: "/comunidad/bienestar",
+  // Herramientas para emprender (pilar Desarrollo)
+  herramientas: "/comunidad/herramientas",
+  herramientaPresupuesto: "/comunidad/herramientas/presupuesto",
+  herramientaGanancia: "/comunidad/herramientas/ganancia",
   // Páginas legales (mismas direcciones que en el sitio anterior)
   avisoLegal: "/aviso-legal",
   privacidad: "/politica-de-privacidad",

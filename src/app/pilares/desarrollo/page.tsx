@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { PillarPage } from "@/components/pillars/pillar-page"
+import { PillarTools } from "@/components/tools/tools-showcase"
 import { PILLARS } from "@/content/pilares"
 import { ROUTES } from "@/config/navigation"
 
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <PillarPage pillar={pillar} />
+  return <PillarPage pillar={pillar} feature={<PillarTools />} />
 }

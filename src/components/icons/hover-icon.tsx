@@ -19,6 +19,7 @@ import { CheckCheckIcon } from "@/components/icons/check-check"
 import { CircleCheckIcon } from "@/components/icons/circle-check"
 import { ClockIcon } from "@/components/icons/clock"
 import { CompassIcon } from "@/components/icons/compass"
+import { CopyIcon } from "@/components/icons/copy"
 import { CpuIcon } from "@/components/icons/cpu"
 import { DownloadIcon } from "@/components/icons/download"
 import { EyeIcon } from "@/components/icons/eye"
@@ -76,6 +77,7 @@ const ICONS = {
   "circle-check": CircleCheckIcon,
   clock: ClockIcon,
   compass: CompassIcon,
+  copy: CopyIcon,
   cpu: CpuIcon,
   download: DownloadIcon,
   eye: EyeIcon,
