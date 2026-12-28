@@ -34,6 +34,7 @@ import { LinkIcon } from "@/components/icons/link"
 import { LinkedinIcon } from "@/components/icons/linkedin"
 import { MailCheckIcon } from "@/components/icons/mail-check"
 import { MessageCircleIcon } from "@/components/icons/message-circle"
+import { PlayIcon } from "@/components/icons/play"
 import { PlusIcon } from "@/components/icons/plus"
 import { RedoIcon } from "@/components/icons/redo"
 import { RocketIcon } from "@/components/icons/rocket"
@@ -90,6 +91,7 @@ const ICONS = {
   linkedin: LinkedinIcon,
   "mail-check": MailCheckIcon,
   "message-circle": MessageCircleIcon,
+  play: PlayIcon,
   plus: PlusIcon,
   redo: RedoIcon,
   rocket: RocketIcon,

@@ -78,6 +78,17 @@
       transform: translateY(-8px);
     }
   }
+  /* Círculos del banner de Bienestar: se agrandan y se achican al ritmo de una respiración tranquila */
+  --animate-breathe: breathe 9s ease-in-out infinite;
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(0.94);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   --animate-shiny-text: shiny-text 8s infinite;
   @keyframes shimmer-slide {

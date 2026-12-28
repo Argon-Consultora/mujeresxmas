@@ -56,6 +56,9 @@ export const ROUTES = {
   sumate: "/sumate",
   baja: "/baja",
   blog: "/blog",
+  // Espacio de socias: propuestas quincenales de Bienestar (video y actividad)
+  comunidad: "/comunidad",
+  propuestasBienestar: "/comunidad/bienestar",
   // Páginas legales (mismas direcciones que en el sitio anterior)
   avisoLegal: "/aviso-legal",
   privacidad: "/politica-de-privacidad",
@@ -75,7 +78,13 @@ export const BILLING_CRON_PATH = "/api/cron/cobros"
 export const GUEST_ONLY_ROUTES = [ROUTES.login, ROUTES.registro] as const
 
 // Páginas privadas (incluye sus subpáginas): sin sesión, el proxy manda al login.
-export const PROTECTED_ROUTES = [ROUTES.miCuenta, ROUTES.kieroSolicitud, ROUTES.admin, ROUTES.membresiaPago] as const
+export const PROTECTED_ROUTES = [
+  ROUTES.miCuenta,
+  ROUTES.comunidad,
+  ROUTES.kieroSolicitud,
+  ROUTES.admin,
+  ROUTES.membresiaPago,
+] as const
 
 // Secciones del panel de administración. Para sumar una: ruta en ROUTES, página en
 // src/app/admin/<seccion>/page.tsx, ícono en src/components/icons/hover-icon.tsx y una línea acá.
