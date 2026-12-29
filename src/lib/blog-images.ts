@@ -7,7 +7,7 @@ const UPLOAD_MAX_BYTES = 5 * 1024 * 1024 // 5 MB, igual que el bucket
 const TYPES = ["image/jpeg", "image/png", "image/webp"]
 
 // Achica la imagen a un ancho razonable para el blog y la comprime a WebP.
-async function toWebp(file: File): Promise<Blob> {
+export async function toWebp(file: Blob): Promise<Blob> {
   const bitmap = await createImageBitmap(file)
   const scale = Math.min(1, MAX_WIDTH_PX / bitmap.width)
   const canvas = document.createElement("canvas")

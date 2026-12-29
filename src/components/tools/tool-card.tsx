@@ -3,8 +3,12 @@ import Link from "next/link"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { HEADING_CLASS } from "@/components/landing/landing-ui"
 import { DotPattern } from "@/components/ui/dot-pattern"
+import { ROUTES } from "@/config/navigation"
 import type { Tool, ToolId } from "@/content/herramientas"
+import type { CommunityTool } from "@/lib/community-tools-shared"
 import { cn } from "@/lib/utils"
+
+const DEFAULT_ACTION = "Abrir herramienta"
 
 // Tarjeta de una herramienta: el color de la marca a toda la tarjeta y, abajo, una muestra de lo que
 // se arma con ella, que asoma cortada por el borde y sube al pasar el mouse.
@@ -82,15 +86,28 @@ const SURFACES: Record<Tool["tone"], string> = {
   brand: "from-brand/15 via-brand/10 to-brand/30",
 }
 
-export function ToolCard({ tool }: { tool: Tool }) {
-  const Preview = PREVIEWS[tool.id]
+type CardProps = {
+  href: string
+  tone: Tool["tone"]
+  accent?: string | null
+  name: string
+  description?: string | null
+  action: string
+  // Lo que asoma abajo
+  children: React.ReactNode
+}
+
+function Card({ href, tone, accent, name, description, action, children }: CardProps) {
+  const external = href.startsWith("http")
   return (
     <IconHoverArea className="h-full">
       <Link
-        href={tool.href}
+        href={href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
         className={cn(
           "group relative isolate flex h-full flex-col overflow-hidden rounded-xl bg-linear-to-b shadow-[0_24px_56px_-32px_rgb(26_26_26/0.45)] outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-          SURFACES[tool.tone]
+          SURFACES[tone]
         )}
       >
         <DotPattern
@@ -100,24 +117,76 @@ export function ToolCard({ tool }: { tool: Tool }) {
           className="-z-10 text-foreground/10 [mask-image:linear-gradient(to_bottom,white,transparent_70%)]"
         />
         <span className="flex flex-1 flex-col items-start p-6 pb-0 sm:p-9 sm:pb-0">
-          <span className="font-hand text-2xl leading-none font-semibold text-foreground/85 sm:text-3xl">
-            {tool.accent}
+          {accent && (
+            <span className="mb-3 font-hand text-2xl leading-none font-semibold text-foreground/85 sm:text-3xl">
+              {accent}
+            </span>
+          )}
+          <span
+            className={cn(
+              HEADING_CLASS,
+              "max-w-full text-3xl leading-[1.05] text-balance [overflow-wrap:anywhere] sm:text-4xl xl:text-5xl"
+            )}
+          >
+            {name}
           </span>
-          <span className={cn(HEADING_CLASS, "mt-3 text-3xl leading-[1.05] text-balance sm:text-4xl xl:text-5xl")}>
-            {tool.name}
-          </span>
-          <span className="mt-4 max-w-md leading-relaxed text-pretty text-foreground/80 sm:text-lg">
-            {tool.description}
-          </span>
+          {description && (
+            <span className="mt-4 max-w-md leading-relaxed text-pretty text-foreground/80 sm:text-lg">
+              {description}
+            </span>
+          )}
           <span className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-brand-strong px-5 font-semibold text-white transition-opacity group-hover:opacity-90">
-            {tool.action}
+            {action}
+            {external && <span className="sr-only">(se abre en otra pestaña)</span>}
             <HoverIcon name="arrow-right" size={18} />
           </span>
         </span>
         <span aria-hidden className="relative mt-14 block h-52 shrink-0 sm:h-60">
-          <Preview />
+          {children}
         </span>
       </Link>
     </IconHoverArea>
+  )
+}
+
+export function ToolCard({ tool }: { tool: Tool }) {
+  const Preview = PREVIEWS[tool.id]
+  return (
+    <Card {...tool}>
+      <Preview />
+    </Card>
+  )
+}
+
+// Las cargadas desde el panel: asoma su imagen o, si no tiene, una hoja en blanco con su nombre
+export function CommunityToolCard({ tool }: { tool: CommunityTool }) {
+  const { title, accent, description, actionLabel, tone, kind, url, coverUrl, slug } = tool
+  const tilt = tone === "green" ? "-rotate-2 group-hover:-rotate-1" : "rotate-2 group-hover:rotate-1"
+  return (
+    <Card
+      href={kind === "link" && url ? url : `${ROUTES.herramientas}/${slug}`}
+      tone={tone}
+      accent={accent}
+      name={title}
+      description={description}
+      action={actionLabel || DEFAULT_ACTION}
+    >
+      {coverUrl ? (
+        <span className={cn(SHEET_CLASS, "overflow-hidden", tilt)}>
+          {/* Link firmado: no pasa por el optimizador de imágenes */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={coverUrl} alt="" className="absolute inset-0 size-full object-cover object-top" />
+        </span>
+      ) : (
+        <span className={cn(SHEET_CLASS, tilt)}>
+          <span className="block truncate font-heading text-xl font-semibold sm:text-2xl">{title}</span>
+          <span className="mt-6 flex flex-col gap-3.5">
+            {["w-full", "w-4/5", "w-3/5"].map((width) => (
+              <span key={width} className={cn("h-3.5 rounded-sm bg-foreground/[0.07]", width)} />
+            ))}
+          </span>
+        </span>
+      )}
+    </Card>
   )
 }

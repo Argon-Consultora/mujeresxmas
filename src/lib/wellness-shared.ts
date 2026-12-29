@@ -1,3 +1,5 @@
+import type { ContentStatus } from "@/lib/content-status"
+
 // Propuestas de Bienestar: cada quincena, un video y su actividad. Todas usan este mismo formato.
 
 export type WellnessPeriod = {
@@ -34,7 +36,39 @@ export type WellnessProposal = WellnessCardData & {
   }
 }
 
-const MONTHS = [
+// Una fila de la lista del panel
+export type AdminProposal = {
+  id: string
+  title: string
+  professional: string | null
+  period: WellnessPeriod
+  coverUrl: string | null
+  status: ContentStatus
+  publishedAt: string | null
+}
+
+// Lo que edita el formulario del panel. Las URL son links firmados, solo para mostrar los archivos.
+export type EditableProposal = {
+  id: string
+  title: string
+  summary: string
+  professional: string
+  period: WellnessPeriod
+  coverPath: string | null
+  coverUrl: string | null
+  videoPath: string | null
+  videoUrl: string | null
+  videoSeconds: number | null
+  videoLabel: string
+  pdfPath: string | null
+  pdfUrl: string | null
+  activityIntro: string
+  questions: string[]
+  status: ContentStatus
+  publishedAt: string | null
+}
+
+export const MONTHS = [
   "enero",
   "febrero",
   "marzo",
@@ -57,6 +91,12 @@ export const halfLabel = ({ half, month }: WellnessPeriod) =>
 
 // "Primera quincena de enero de 2027"
 export const periodLabel = (period: WellnessPeriod) => `${halfLabel(period)} de ${period.year}`
+
+// La quincena de hoy en Argentina (sin horario de verano), para proponerla en una propuesta nueva
+export function currentPeriod(): WellnessPeriod {
+  const today = new Date(Date.now() - 3 * 60 * 60 * 1000)
+  return { year: today.getUTCFullYear(), month: today.getUTCMonth() + 1, half: today.getUTCDate() <= 15 ? 1 : 2 }
+}
 
 // "4 min 22 s"
 export function durationLabel(seconds: number) {

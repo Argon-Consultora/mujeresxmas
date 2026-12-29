@@ -1,23 +1,44 @@
+import { Suspense } from "react"
+
 import { ArrowLink, HEADING_CLASS, Pill } from "@/components/landing/landing-ui"
 import { BandBackdrop, PAGE_WIDTH_CLASS } from "@/components/page-band"
-import { ToolCard } from "@/components/tools/tool-card"
+import { CommunityToolCard, ToolCard } from "@/components/tools/tool-card"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { ROUTES } from "@/config/navigation"
 import { TOOL_LIST, TOOLS_INTRO } from "@/content/herramientas"
+import { listCommunityTools } from "@/lib/community-tools"
 import { cn } from "@/lib/utils"
 
+// Si la cantidad es impar, la última ocupa las dos columnas
+const ITEM_CLASS = "min-w-0 md:last:odd:col-span-2"
+
+// Las dos propias del sitio y, a continuación, las cargadas desde el panel (solo con sesión)
 export function ToolGrid() {
   return (
     <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2 lg:gap-6">
       {TOOL_LIST.map((tool, index) => (
-        <li key={tool.id} className="min-w-0">
+        <li key={tool.id} className={ITEM_CLASS}>
           <BlurFade inView delay={index * 0.08} className="h-full">
             <ToolCard tool={tool} />
           </BlurFade>
         </li>
       ))}
+      <Suspense fallback={null}>
+        <CommunityTools />
+      </Suspense>
     </ul>
   )
+}
+
+async function CommunityTools() {
+  const tools = await listCommunityTools()
+  return tools.map((tool, index) => (
+    <li key={tool.slug} className={ITEM_CLASS}>
+      <BlurFade inView delay={(index % 2) * 0.08} className="h-full">
+        <CommunityToolCard tool={tool} />
+      </BlurFade>
+    </li>
+  ))
 }
 
 // En la página del pilar Desarrollo, debajo de la portada. El link pide la cuenta (gratis).
