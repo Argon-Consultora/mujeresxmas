@@ -149,7 +149,7 @@ export function ToolEditor({ tool }: { tool: EditableTool | null }) {
             />
           </PanelCell>
 
-          <PanelCell title="Publicación" className="flex-1 md:col-span-2 lg:col-auto">
+          <PanelCell title="Publicación" className="flex-1 md:col-span-2 xl:col-auto">
             <PublishDateField
               value={values.publishedLocal}
               onChange={(publishedLocal) => update({ publishedLocal })}

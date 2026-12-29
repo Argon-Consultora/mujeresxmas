@@ -3,10 +3,9 @@ import { connection } from "next/server"
 import { Suspense } from "react"
 
 import { AccountCard } from "@/components/account/account-card"
-import { AdminLoadError, AdminSectionSkeleton } from "@/components/admin/admin-ui"
+import { AdminBlock, AdminLoadError, AdminSectionSkeleton } from "@/components/admin/admin-ui"
 import { MembersTable, type MemberRow } from "@/components/admin/members-table"
 import { cn } from "@/lib/utils"
-import { Band } from "@/components/page-band"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { NumberTicker } from "@/components/ui/number-ticker"
 import { listMembers, memberStats } from "@/lib/admin"
@@ -26,9 +25,9 @@ export default function AdminMembersPage() {
   return (
     <Suspense
       fallback={
-        <Band className="py-3 md:py-3">
+        <AdminBlock>
           <AdminSectionSkeleton />
-        </Band>
+        </AdminBlock>
       }
     >
       <MembersDashboard />
@@ -42,9 +41,9 @@ async function MembersDashboard() {
   const [members, kiero] = await Promise.all([listMembers(), listKieroAccounts()])
   if (!members) {
     return (
-      <Band className="py-3 md:py-3">
+      <AdminBlock>
         <AdminLoadError />
-      </Band>
+      </AdminBlock>
     )
   }
 
@@ -61,7 +60,7 @@ async function MembersDashboard() {
   })
 
   return (
-    <Band className="flex flex-col gap-4 py-3 pb-16 md:py-3 md:pb-20">
+    <AdminBlock className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {stats.map((stat, i) => (
           <BlurFade key={stat.label} delay={0.1 + i * 0.05} inView className="h-full">
@@ -94,6 +93,6 @@ async function MembersDashboard() {
           <MembersTable members={rows} />
         </AccountCard>
       </BlurFade>
-    </Band>
+    </AdminBlock>
   )
 }

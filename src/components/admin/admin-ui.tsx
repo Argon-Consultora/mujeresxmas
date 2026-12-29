@@ -1,12 +1,17 @@
 import { AccountCard } from "@/components/account/account-card"
-import { Band } from "@/components/page-band"
 import { IconBadge, type IconBadgeTone } from "@/components/icon-badge"
+import { Band, PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { HoverIcon, IconHoverArea, type IconName } from "@/components/icons/hover-icon"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { type ContentStatus, STATUS_LABELS } from "@/lib/content-status"
 import { cn } from "@/lib/utils"
 
 // Piezas comunes de las secciones del panel de administración.
+
+// Un bloque de la columna de contenido, al lado de la barra lateral.
+export function AdminBlock({ className, children }: { className?: string; children: React.ReactNode }) {
+  return <div className={cn("min-w-0 py-3", className)}>{children}</div>
+}
 
 type AdminSectionProps = {
   title: string
@@ -18,7 +23,7 @@ type AdminSectionProps = {
 // Sección del panel, con título, descripción y acción a la derecha.
 export function AdminSection({ title, description, action, children }: AdminSectionProps) {
   return (
-    <Band className="py-3 md:py-3">
+    <AdminBlock>
       <BlurFade delay={0.1} inView>
         <AccountCard>
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -33,7 +38,7 @@ export function AdminSection({ title, description, action, children }: AdminSect
           {children}
         </AccountCard>
       </BlurFade>
-    </Band>
+    </AdminBlock>
   )
 }
 
@@ -119,9 +124,7 @@ export function AdminRow({
         <p className="truncate text-[15px] font-medium">{title}</p>
         {detail && <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{detail}</p>}
       </div>
-      {aside && (
-        <div className="flex shrink-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">{aside}</div>
-      )}
+      {aside && <div className="flex shrink-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">{aside}</div>}
     </li>
   )
 }
@@ -133,4 +136,22 @@ export function AdminList({ children }: { children: React.ReactNode }) {
 // Esqueleto mientras carga una sección
 export function AdminSectionSkeleton() {
   return <div aria-hidden className="h-72 animate-pulse rounded-xl bg-foreground/[0.05]" />
+}
+
+// Barra lateral y contenido
+export const ADMIN_GRID_CLASS = "grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-8 xl:gap-10"
+
+// Esqueleto de todo el panel, mientras se verifica el acceso
+export function AdminSkeleton() {
+  return (
+    <div aria-hidden>
+      <Band tone="green" className="pt-24 pb-7 md:pt-24 md:pb-8">
+        <div className="h-11 w-72 max-w-full animate-pulse rounded-lg bg-foreground/[0.06]" />
+      </Band>
+      <div className={cn(PAGE_WIDTH_CLASS, ADMIN_GRID_CLASS, "gap-y-4 pt-6 pb-20")}>
+        <div className="h-12 animate-pulse rounded-lg bg-foreground/[0.04] lg:h-96" />
+        <div className="h-96 animate-pulse rounded-xl bg-foreground/[0.04]" />
+      </div>
+    </div>
+  )
 }

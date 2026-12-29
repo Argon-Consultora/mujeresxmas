@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 
-import { AdminLoadError, AdminSectionSkeleton } from "@/components/admin/admin-ui"
+import { AdminBlock, AdminLoadError, AdminSectionSkeleton } from "@/components/admin/admin-ui"
 import { PostEditor } from "@/components/admin/blog/post-editor"
-import { Band } from "@/components/page-band"
 import { listBlogCategories } from "@/lib/blog"
 
 export const metadata: Metadata = {
@@ -13,11 +12,11 @@ export const metadata: Metadata = {
 
 export default function NewPostPage() {
   return (
-    <Band className="py-3 pb-16 md:py-3 md:pb-20">
+    <AdminBlock>
       <Suspense fallback={<AdminSectionSkeleton />}>
         <NewPost />
       </Suspense>
-    </Band>
+    </AdminBlock>
   )
 }
 

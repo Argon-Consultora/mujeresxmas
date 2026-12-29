@@ -3,9 +3,8 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { z } from "zod"
 
-import { AdminLoadError, AdminSectionSkeleton } from "@/components/admin/admin-ui"
+import { AdminBlock, AdminLoadError, AdminSectionSkeleton } from "@/components/admin/admin-ui"
 import { PostEditor } from "@/components/admin/blog/post-editor"
-import { Band } from "@/components/page-band"
 import { getPostForAdmin, listBlogCategories } from "@/lib/blog"
 
 export const metadata: Metadata = {
@@ -15,11 +14,11 @@ export const metadata: Metadata = {
 
 export default function EditPostPage({ params }: PageProps<"/admin/blog/[id]">) {
   return (
-    <Band className="py-3 pb-16 md:py-3 md:pb-20">
+    <AdminBlock>
       <Suspense fallback={<AdminSectionSkeleton />}>
         <EditPost params={params} />
       </Suspense>
-    </Band>
+    </AdminBlock>
   )
 }
 

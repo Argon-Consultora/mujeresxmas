@@ -95,20 +95,36 @@ export const PROTECTED_ROUTES = [
   ROUTES.membresiaPago,
 ] as const
 
-// Secciones del panel de administración. Para sumar una: ruta en ROUTES, página en
-// src/app/admin/<seccion>/page.tsx, ícono en src/components/icons/hover-icon.tsx y una línea acá.
+// Secciones del panel de administración, agrupadas como se ven en la barra lateral. Para sumar una: ruta
+// en ROUTES, página en src/app/admin/(panel)/<seccion>/page.tsx, ícono en
+// src/components/icons/hover-icon.tsx y una línea acá.
 // "pending": sección que todavía no se usa; queda oculta salvo que se active
 // "Mostrar en preparación" (cookie ADMIN_PENDING_COOKIE).
 export const ADMIN_NAV = [
-  { href: ROUTES.admin, label: "Usuarios", icon: "users-round" },
-  { href: ROUTES.adminCursos, label: "Cursos", icon: "book-text", pending: true },
-  { href: ROUTES.adminEventos, label: "Eventos", icon: "calendar-days", pending: true },
-  { href: ROUTES.adminBlog, label: "Blog", icon: "file-text" },
-  { href: ROUTES.adminBienestar, label: "Bienestar", icon: "play" },
-  { href: ROUTES.adminHerramientas, label: "Herramientas", icon: "layout-grid" },
-  { href: ROUTES.adminNotificaciones, label: "Notificaciones", icon: "bell" },
-  { href: ROUTES.adminPlanes, label: "Planes", icon: "sparkles" },
-  { href: ROUTES.adminPagos, label: "Pagos", icon: "wallet" },
-  { href: ROUTES.adminEmpresas, label: "Empresas", icon: "heart-handshake" },
-  { href: ROUTES.adminContactos, label: "Contactos", icon: "mail-check" },
+  {
+    title: "Comunidad",
+    items: [
+      { href: ROUTES.admin, label: "Usuarios", icon: "users-round" },
+      { href: ROUTES.adminContactos, label: "Contactos", icon: "mail-check" },
+      { href: ROUTES.adminEmpresas, label: "Empresas", icon: "heart-handshake" },
+    ],
+  },
+  {
+    title: "Contenido",
+    items: [
+      { href: ROUTES.adminBienestar, label: "Bienestar", icon: "play" },
+      { href: ROUTES.adminHerramientas, label: "Herramientas", icon: "layout-grid" },
+      { href: ROUTES.adminBlog, label: "Blog", icon: "file-text" },
+      { href: ROUTES.adminCursos, label: "Cursos", icon: "book-text", pending: true },
+      { href: ROUTES.adminEventos, label: "Eventos", icon: "calendar-days", pending: true },
+    ],
+  },
+  {
+    title: "Gestión",
+    items: [
+      { href: ROUTES.adminNotificaciones, label: "Notificaciones", icon: "bell" },
+      { href: ROUTES.adminPlanes, label: "Planes", icon: "sparkles" },
+      { href: ROUTES.adminPagos, label: "Pagos", icon: "wallet" },
+    ],
+  },
 ] as const

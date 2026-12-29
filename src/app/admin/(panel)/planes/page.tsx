@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 
-import { AdminLoadError, AdminSection, AdminSectionSkeleton } from "@/components/admin/admin-ui"
+import { AdminBlock, AdminLoadError, AdminSection, AdminSectionSkeleton } from "@/components/admin/admin-ui"
 import { PlanForm } from "@/components/admin/plan-form"
-import { Band } from "@/components/page-band"
 import { listPlans } from "@/lib/plans"
 
 export const metadata: Metadata = {
@@ -16,9 +15,9 @@ export default function AdminPlansPage() {
   return (
     <Suspense
       fallback={
-        <Band className="py-3 md:py-3">
+        <AdminBlock>
           <AdminSectionSkeleton />
-        </Band>
+        </AdminBlock>
       }
     >
       <PlanSections />
@@ -30,9 +29,9 @@ async function PlanSections() {
   const plans = await listPlans()
   if (!plans) {
     return (
-      <Band className="py-3 md:py-3">
+      <AdminBlock>
         <AdminLoadError />
-      </Band>
+      </AdminBlock>
     )
   }
 

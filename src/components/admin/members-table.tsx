@@ -177,20 +177,20 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
         </div>
       ) : (
         <>
-          {/* Escritorio */}
-          <div className="hidden overflow-hidden rounded-lg border border-border/70 md:block">
+          {/* Escritorio, desde el ancho en que entran todas las columnas al lado de la barra lateral */}
+          <div className="hidden overflow-hidden rounded-lg border border-border/70 xl:block">
             <table className="w-full table-fixed text-left text-sm">
               <thead className="bg-foreground/[0.025] text-xs text-muted-foreground">
                 <tr>
                   <th className="w-12 py-3 pr-0 pl-4">
                     <SelectBox checked={allVisible} onChange={toggleVisible} label="Elegir todos los de la lista" />
                   </th>
-                  <th className="w-[27%] px-4 py-3 font-medium">Usuario</th>
-                  <th className="w-[18%] px-4 py-3 font-medium">Emprendimiento</th>
-                  <th className="w-[11%] px-4 py-3 font-medium">Plan</th>
-                  <th className="w-[19%] px-4 py-3 font-medium">Kiero</th>
-                  <th className="w-[11%] px-4 py-3 font-medium">Se sumó</th>
-                  <th className="w-[11%] px-4 py-3 font-medium">Último ingreso</th>
+                  <th className="w-[27%] px-3 py-3 font-medium">Usuario</th>
+                  <th className="w-[17%] px-3 py-3 font-medium">Emprendimiento</th>
+                  <th className="w-[11%] px-3 py-3 font-medium">Plan</th>
+                  <th className="w-[17%] px-3 py-3 font-medium">Kiero</th>
+                  <th className="w-[12.5%] px-3 py-3 font-medium">Se sumó</th>
+                  <th className="w-[12.5%] px-3 py-3 font-medium">Último ingreso</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/70">
@@ -209,22 +209,22 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
                         label={`Elegir a ${fullName(member) || member.email}`}
                       />
                     </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2">
-                        <Identity member={member} />
-                        <div className="ml-auto flex gap-1.5">
+                    <td className="px-3 py-3">
+                      <Identity member={member} />
+                      {(member.isAdmin || !member.emailConfirmed) && (
+                        <div className="mt-2 ml-13 flex flex-wrap gap-1.5">
                           <MemberBadges member={member} />
                         </div>
-                      </div>
+                      )}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">
                       <p className="truncate">
                         {member.businessName || <span className="text-muted-foreground">—</span>}
                       </p>
                       {member.city && <p className="truncate text-sm text-muted-foreground">{member.city}</p>}
                     </td>
-                    <td className="px-4 py-3">{member.planName ? <Badge>{member.planName}</Badge> : "—"}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">{member.planName ? <Badge>{member.planName}</Badge> : "—"}</td>
+                    <td className="px-3 py-3">
                       <KieroToggle
                         userId={member.id}
                         label={member.kieroLabel}
@@ -233,17 +233,17 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
                         email={member.email}
                       />
                     </td>
-                    <td className="px-4 py-3 text-muted-foreground">{member.joinedLabel}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{member.lastSeenLabel ?? "Nunca"}</td>
+                    <td className="px-3 py-3 text-muted-foreground">{member.joinedLabel}</td>
+                    <td className="px-3 py-3 text-muted-foreground">{member.lastSeenLabel ?? "Nunca"}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          {/* Celular */}
-          <ul className="flex flex-col gap-2 md:hidden">
-            <li className="flex items-center gap-3 px-1 text-sm text-muted-foreground">
+          {/* Celular y pantallas medianas */}
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 md:grid-cols-2 xl:hidden">
+            <li className="flex items-center gap-3 px-1 text-sm text-muted-foreground md:col-span-2">
               <SelectBox checked={allVisible} onChange={toggleVisible} label="Elegir todos los de la lista" />
               Elegir todos
             </li>

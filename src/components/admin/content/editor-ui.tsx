@@ -135,9 +135,9 @@ export function EditorFrame({
         </div>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-px bg-border lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-px bg-border xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-10 bg-background p-5 sm:p-8">{children}</div>
-        <aside className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-px md:grid-cols-2 lg:flex lg:flex-col">
+        <aside className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-px md:grid-cols-2 xl:flex xl:flex-col">
           {aside}
         </aside>
       </div>

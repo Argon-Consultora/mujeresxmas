@@ -2,9 +2,8 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 
 import { AccountCard } from "@/components/account/account-card"
-import { AdminEmpty, AdminLoadError, AdminSectionSkeleton } from "@/components/admin/admin-ui"
+import { AdminBlock, AdminEmpty, AdminLoadError, AdminSectionSkeleton } from "@/components/admin/admin-ui"
 import { PaymentsTable, type PaymentRow } from "@/components/admin/payments-table"
-import { Band } from "@/components/page-band"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { NumberTicker } from "@/components/ui/number-ticker"
 import { ADMIN_PAYMENTS } from "@/content/admin-pagos"
@@ -24,9 +23,9 @@ export default function AdminPaymentsPage() {
   return (
     <Suspense
       fallback={
-        <Band className="py-3 md:py-3">
+        <AdminBlock>
           <AdminSectionSkeleton />
-        </Band>
+        </AdminBlock>
       }
     >
       <PaymentsDashboard />
@@ -38,9 +37,9 @@ async function PaymentsDashboard() {
   const data = await getAdminPayments()
   if (!data) {
     return (
-      <Band className="py-3 md:py-3">
+      <AdminBlock>
         <AdminLoadError />
-      </Band>
+      </AdminBlock>
     )
   }
 
@@ -54,8 +53,8 @@ async function PaymentsDashboard() {
   const rows: PaymentRow[] = data.payments.map((payment) => ({ ...payment, dateLabel: formatDateTime(payment.date) }))
 
   return (
-    <Band className="flex flex-col gap-4 py-3 pb-16 md:py-3 md:pb-20">
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+    <AdminBlock className="flex flex-col gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {cards.map((card, i) => (
           <BlurFade key={card.label} delay={0.1 + i * 0.05} inView className="h-full">
             <div
@@ -68,7 +67,7 @@ async function PaymentsDashboard() {
               <p
                 className={cn(
                   "font-heading leading-none font-semibold tracking-[-0.01em]",
-                  card.money ? "text-3xl sm:text-4xl" : "text-5xl"
+                  card.money ? "text-3xl 2xl:text-4xl" : "text-5xl"
                 )}
               >
                 {card.money ? (
@@ -114,7 +113,7 @@ async function PaymentsDashboard() {
           <PaymentsTable payments={rows} />
         </AccountCard>
       </BlurFade>
-    </Band>
+    </AdminBlock>
   )
 }
 

@@ -80,7 +80,7 @@ export function PaymentsTable({ payments }: { payments: PaymentRow[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div role="group" aria-label="Filtrar por estado" className="flex flex-wrap gap-1.5">
           {FILTERS.map((value) => (
             <button
@@ -102,7 +102,7 @@ export function PaymentsTable({ payments }: { payments: PaymentRow[] }) {
             </button>
           ))}
         </div>
-        <label {...searchTriggerProps} className="relative block w-full lg:max-w-xs">
+        <label {...searchTriggerProps} className="relative block w-full xl:max-w-xs">
           <span className="sr-only">Buscar pagos</span>
           <SearchIcon
             ref={searchIconRef}
@@ -128,7 +128,7 @@ export function PaymentsTable({ payments }: { payments: PaymentRow[] }) {
       ) : (
         <>
           {/* Escritorio */}
-          <div className="hidden overflow-hidden rounded-lg border border-border/70 md:block">
+          <div className="hidden overflow-hidden rounded-lg border border-border/70 xl:block">
             <table className="w-full table-fixed text-left text-sm">
               <thead className="bg-foreground/[0.025] text-xs text-muted-foreground">
                 <tr>
@@ -161,7 +161,7 @@ export function PaymentsTable({ payments }: { payments: PaymentRow[] }) {
           </div>
 
           {/* Celular */}
-          <ul className="flex flex-col gap-2 md:hidden">
+          <ul className="flex flex-col gap-2 xl:hidden">
             {visible.map((payment) => (
               <li key={payment.id} className="rounded-lg border border-border/70 p-4">
                 <div className="flex items-start justify-between gap-3">

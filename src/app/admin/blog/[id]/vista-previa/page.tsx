@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 // La publicación tal como quedó guardada, también si todavía es un borrador.
 export default function PostPreviewPage({ params }: PageProps<"/admin/blog/[id]/vista-previa">) {
   return (
-    <Band className="py-3 pb-16 md:py-3 md:pb-20">
+    <Band className="pt-24 pb-16 md:pt-28 md:pb-20">
       <Suspense fallback={<AdminSectionSkeleton />}>
         <Preview params={params} />
       </Suspense>

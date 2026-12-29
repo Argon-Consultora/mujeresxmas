@@ -373,7 +373,7 @@ export function PostEditor({ post, categories: initialCategories }: PostEditorPr
         </div>
       </div>
 
-      <div className="grid gap-px bg-border lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-px bg-border xl:grid-cols-[minmax(0,1fr)_20rem]">
         {/* Contenido */}
         <div className="flex min-w-0 flex-col gap-6 bg-background p-5 sm:p-8">
           <TextareaField
@@ -433,7 +433,7 @@ export function PostEditor({ post, categories: initialCategories }: PostEditorPr
         </div>
 
         {/* Datos de la publicación */}
-        <aside className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-px md:grid-cols-2 lg:flex lg:flex-col">
+        <aside className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-px md:grid-cols-2 xl:flex xl:flex-col">
           <PanelCell title="Publicación">
             <TextField
               label="Fecha y hora (Argentina)"
@@ -698,7 +698,7 @@ export function PostEditor({ post, categories: initialCategories }: PostEditorPr
             />
           </PanelCell>
 
-          <PanelCell title="Buscadores (SEO)" className="flex-1 md:col-span-2 lg:col-auto">
+          <PanelCell title="Buscadores (SEO)" className="flex-1 md:col-span-2 xl:col-auto">
             <div className="rounded-lg bg-foreground/[0.03] p-3">
               <p className="text-xs font-medium text-muted-foreground">Así se puede ver en Google</p>
               <p className="mt-2 text-[13px] break-all text-muted-foreground">

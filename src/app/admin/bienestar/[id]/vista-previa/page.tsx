@@ -4,8 +4,10 @@ import { Suspense } from "react"
 import { z } from "zod"
 
 import { AdminSectionSkeleton } from "@/components/admin/admin-ui"
+import { PreviewBar } from "@/components/admin/content/preview-bar"
 import { PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { ProposalBanner, ProposalContent } from "@/components/wellness/proposal-view"
+import { ROUTES } from "@/config/navigation"
 import { cn } from "@/lib/utils"
 import { getProposalPreview } from "@/lib/wellness"
 
@@ -32,6 +34,7 @@ async function Preview({ params }: { params: Props["params"] }) {
   if (!proposal) notFound()
   return (
     <>
+      <PreviewBar editHref={`${ROUTES.adminBienestar}/${id}`} />
       <ProposalBanner proposal={proposal} back={null} />
       <div className={cn(PAGE_WIDTH_CLASS, "relative z-10 -mt-20 pb-24 md:-mt-24")}>
         <ProposalContent proposal={proposal} />

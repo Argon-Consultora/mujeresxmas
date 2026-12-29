@@ -77,7 +77,7 @@ export function MaterialLeadsTable({ leads, countries }: { leads: MaterialLeadRo
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-col gap-3 sm:flex-row">
           <label {...searchTriggerProps} className="relative block w-full sm:max-w-xs">
             <span className="sr-only">Buscar registros</span>
@@ -111,7 +111,7 @@ export function MaterialLeadsTable({ leads, countries }: { leads: MaterialLeadRo
             </select>
           </label>
         </div>
-        <div className="flex items-center justify-between gap-4 lg:justify-end">
+        <div className="flex items-center justify-between gap-4 xl:justify-end">
           <p className="text-sm text-muted-foreground">
             {visible.length === leads.length
               ? `${leads.length} ${leads.length === 1 ? "contacto" : "contactos"}`
@@ -150,7 +150,7 @@ export function MaterialLeadsTable({ leads, countries }: { leads: MaterialLeadRo
       ) : (
         <>
           {/* Escritorio */}
-          <div className="hidden overflow-hidden rounded-lg border border-border/70 md:block">
+          <div className="hidden overflow-hidden rounded-lg border border-border/70 xl:block">
             <table className="w-full table-fixed text-left text-sm">
               <thead className="bg-foreground/[0.025] text-xs text-muted-foreground">
                 <tr>
@@ -185,7 +185,7 @@ export function MaterialLeadsTable({ leads, countries }: { leads: MaterialLeadRo
           </div>
 
           {/* Celular */}
-          <ul className="flex flex-col divide-y divide-border/70 md:hidden">
+          <ul className="flex flex-col divide-y divide-border/70 xl:hidden">
             {visible.map((lead) => (
               <li key={lead.id} className="flex items-start justify-between gap-3 py-3">
                 <div className="min-w-0">

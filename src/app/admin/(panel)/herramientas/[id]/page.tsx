@@ -3,9 +3,8 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { z } from "zod"
 
-import { AdminSectionSkeleton } from "@/components/admin/admin-ui"
+import { AdminBlock, AdminSectionSkeleton } from "@/components/admin/admin-ui"
 import { ToolEditor } from "@/components/admin/content/tool-editor"
-import { Band } from "@/components/page-band"
 import { getToolForAdmin } from "@/lib/community-tools"
 
 export const metadata: Metadata = {
@@ -17,11 +16,11 @@ type Props = PageProps<"/admin/herramientas/[id]">
 
 export default function EditToolPage({ params }: Props) {
   return (
-    <Band className="py-3 pb-16 md:py-3 md:pb-20">
+    <AdminBlock>
       <Suspense fallback={<AdminSectionSkeleton />}>
         <EditTool params={params} />
       </Suspense>
-    </Band>
+    </AdminBlock>
   )
 }
 

@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 
-import { AdminLoadError, AdminSection, AdminSectionSkeleton } from "@/components/admin/admin-ui"
-import { Band } from "@/components/page-band"
+import { AdminBlock, AdminLoadError, AdminSection, AdminSectionSkeleton } from "@/components/admin/admin-ui"
 import { listCompanyLeads } from "@/lib/company-leads"
 import { formatDateTime } from "@/lib/format"
 
@@ -16,9 +15,9 @@ export default function AdminCompaniesPage() {
   return (
     <Suspense
       fallback={
-        <Band className="py-3 md:py-3">
+        <AdminBlock>
           <AdminSectionSkeleton />
-        </Band>
+        </AdminBlock>
       }
     >
       <CompanyLeads />
@@ -30,9 +29,9 @@ async function CompanyLeads() {
   const leads = await listCompanyLeads()
   if (!leads) {
     return (
-      <Band className="py-3 md:py-3">
+      <AdminBlock>
         <AdminLoadError />
-      </Band>
+      </AdminBlock>
     )
   }
 
@@ -46,7 +45,10 @@ async function CompanyLeads() {
       ) : (
         <ul className="divide-y divide-foreground/[0.06]">
           {leads.map((lead) => (
-            <li key={lead.id} className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+            <li
+              key={lead.id}
+              className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+            >
               <div className="flex min-w-0 flex-col gap-1">
                 <p className="font-medium">
                   {lead.company} <span className="font-normal text-muted-foreground">· {lead.fullName}</span>

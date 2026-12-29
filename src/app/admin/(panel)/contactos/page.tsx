@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 
 import {
+  AdminBlock,
   AdminEmpty,
   AdminList,
   AdminLoadError,
@@ -13,7 +14,6 @@ import { AutoEmailsSwitch } from "@/components/admin/auto-emails-switch"
 import { EmailCampaignForm } from "@/components/admin/email-campaign-form"
 import { MaterialLeadsTable } from "@/components/admin/material-leads-table"
 import { SignupIntroForm } from "@/components/admin/signup-intro-form"
-import { Band } from "@/components/page-band"
 import { ROUTES } from "@/config/navigation"
 import { ALL_AUDIENCE } from "@/content/sumate"
 import { isEmailConfigured } from "@/lib/email"
@@ -33,9 +33,9 @@ export default function AdminContactsPage() {
   return (
     <Suspense
       fallback={
-        <Band className="py-3 md:py-3">
+        <AdminBlock>
           <AdminSectionSkeleton />
-        </Band>
+        </AdminBlock>
       }
     >
       <Contacts />
@@ -47,9 +47,9 @@ async function Contacts() {
   const [leads, intro, autoEmails] = await Promise.all([listMaterialLeads(), getSignupIntro(), getAutoEmailsEnabled()])
   if (!leads) {
     return (
-      <Band className="py-3 md:py-3">
+      <AdminBlock>
         <AdminLoadError />
-      </Band>
+      </AdminBlock>
     )
   }
 

@@ -2,9 +2,8 @@ import type { Metadata } from "next"
 import { connection } from "next/server"
 import { Suspense } from "react"
 
-import { AdminSectionSkeleton } from "@/components/admin/admin-ui"
+import { AdminBlock, AdminSectionSkeleton } from "@/components/admin/admin-ui"
 import { ProposalEditor } from "@/components/admin/content/proposal-editor"
-import { Band } from "@/components/page-band"
 import { currentPeriod } from "@/lib/wellness-shared"
 
 export const metadata: Metadata = {
@@ -14,11 +13,11 @@ export const metadata: Metadata = {
 
 export default function NewProposalPage() {
   return (
-    <Band className="py-3 pb-16 md:py-3 md:pb-20">
+    <AdminBlock>
       <Suspense fallback={<AdminSectionSkeleton />}>
         <NewProposal />
       </Suspense>
-    </Band>
+    </AdminBlock>
   )
 }
 
