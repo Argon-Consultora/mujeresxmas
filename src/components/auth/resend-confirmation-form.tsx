@@ -1,10 +1,11 @@
 "use client"
 
-import { useActionState, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 import { resendConfirmation, type ResendState } from "@/app/actions/auth"
 import { FormMessage } from "@/components/forms/form-message"
 import { TextField } from "@/components/forms/text-field"
+import { useFormAction } from "@/hooks/use-form-action"
 import { cn } from "@/lib/utils"
 
 // Debe coincidir con max_frequency de [auth.email] en supabase/config.toml
@@ -23,7 +24,7 @@ export function ResendConfirmationForm({ email, justSent = false, className }: R
   const [secondsLeft, setSecondsLeft] = useState(justSent ? COOLDOWN_SECONDS : 0)
   const [typedEmail, setTypedEmail] = useState("")
 
-  const [state, formAction, pending] = useActionState(
+  const [state, formAction, pending] = useFormAction(
     async (prev: ResendState, formData: FormData) => {
       const result = await resendConfirmation(prev, formData)
       if (result.status === "sent") setSecondsLeft(COOLDOWN_SECONDS)

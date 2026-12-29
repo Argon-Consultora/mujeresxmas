@@ -1,5 +1,6 @@
 "use client"
 
+import { unstable_isUnrecognizedActionError } from "next/navigation"
 import { useEffect } from "react"
 
 import { HoverRevealLink } from "@/components/buttons/hover-reveal-link"
@@ -32,7 +33,8 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
           <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
             <button
               type="button"
-              onClick={() => retry()}
+              // Si la pestaña quedó de una versión anterior del sitio, solo sirve recargarla
+              onClick={() => (unstable_isUnrecognizedActionError(error) ? window.location.reload() : retry())}
               className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-lg bg-brand-strong px-6 text-base font-semibold text-white transition-opacity outline-none hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/40 sm:w-auto"
             >
               Volver a intentar

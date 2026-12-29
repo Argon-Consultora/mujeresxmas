@@ -17,6 +17,15 @@ export const formatShortDate = (iso: string) =>
     new Date(iso)
   )
 
+// "Hoy", "Ayer" o "29/10/2026". Depende de la hora actual: usar solo en páginas que no se prerenderizan.
+export const formatRecentDay = (iso: string) => {
+  const day = formatShortDate(iso)
+  const now = Date.now()
+  if (day === formatShortDate(new Date(now).toISOString())) return "Hoy"
+  if (day === formatShortDate(new Date(now - 24 * 60 * 60 * 1000).toISOString())) return "Ayer"
+  return day
+}
+
 // "jue 12 de nov · 19:00"
 export const formatDateTime = (iso: string) => {
   const date = new Date(iso)

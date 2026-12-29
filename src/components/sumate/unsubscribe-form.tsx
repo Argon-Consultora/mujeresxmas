@@ -1,19 +1,19 @@
 "use client"
 
-import { useActionState } from "react"
-
 import { unsubscribe, type UnsubscribeState } from "@/app/actions/unsubscribe"
 import { ShimmerSubmit } from "@/components/buttons/shimmer-submit"
+import { FormMessage } from "@/components/forms/form-message"
 import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon } from "@/components/icons/hover-icon"
 import { HEADING_CLASS } from "@/components/landing/landing-ui"
 import { UNSUBSCRIBE_PAGE } from "@/content/sumate"
+import { useFormAction } from "@/hooks/use-form-action"
 import { cn } from "@/lib/utils"
 
 // Confirmación de baja. Se pide un clic para que los antivirus que abren los links de los
 // correos no den de baja a nadie sin querer.
 export function UnsubscribeForm({ token }: { token: string | null }) {
-  const [state, formAction, pending] = useActionState<UnsubscribeState, FormData>(unsubscribe, {
+  const [state, formAction, pending] = useFormAction<UnsubscribeState>(unsubscribe, {
     status: token ? "idle" : "invalid",
   })
 
@@ -36,8 +36,9 @@ export function UnsubscribeForm({ token }: { token: string | null }) {
       </IconBadge>
       <h1 className={cn(HEADING_CLASS, "text-3xl leading-tight sm:text-4xl")}>{copy.title}</h1>
       <p className="text-[15px] leading-relaxed text-pretty text-muted-foreground">{copy.text}</p>
-      {state.status === "idle" && token && (
+      {(state.status === "idle" || state.status === "error") && token && (
         <form action={formAction}>
+          <FormMessage trigger={state} message={state.status === "error" ? state.message : undefined} />
           <input type="hidden" name="token" value={token} />
           <ShimmerSubmit pending={pending} pendingLabel="Procesando…">
             {UNSUBSCRIBE_PAGE.confirm}

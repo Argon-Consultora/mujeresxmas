@@ -6,9 +6,11 @@ import { setLeadSubscribed } from "@/app/actions/email-campaigns"
 import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { SearchIcon, type SearchIconHandle } from "@/components/icons/search"
+import { useToast } from "@/components/toast/toaster"
 import { ALL_AUDIENCE } from "@/content/sumate"
 import { useIconAnimation } from "@/hooks/use-icon-animation"
 import type { MaterialLead } from "@/lib/material-leads"
+import { tryAction } from "@/lib/try-action"
 import { cn } from "@/lib/utils"
 
 export type MaterialLeadRow = MaterialLead & { createdLabel: string }
@@ -45,12 +47,20 @@ function downloadCsv(leads: MaterialLeadRow[]) {
 }
 
 function SubscribedToggle({ lead }: { lead: MaterialLeadRow }) {
+  const { toast } = useToast()
   const [pending, startTransition] = useTransition()
   return (
     <button
       type="button"
       disabled={pending}
-      onClick={() => startTransition(() => setLeadSubscribed(lead.id, !lead.subscribed))}
+      onClick={() =>
+        startTransition(() =>
+          tryAction(
+            () => setLeadSubscribed(lead.id, !lead.subscribed),
+            (message) => toast({ id: "lead-subscribed", tone: "error", title: "Algo no salió bien", message })
+          )
+        )
+      }
       title={lead.subscribed ? "Dar de baja de los correos" : "Volver a suscribir"}
       className={cn(
         "inline-flex h-7 shrink-0 cursor-pointer items-center rounded-md px-2.5 text-xs font-medium whitespace-nowrap transition-colors disabled:cursor-wait disabled:opacity-60",

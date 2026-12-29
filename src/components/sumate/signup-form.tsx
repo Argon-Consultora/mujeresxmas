@@ -1,7 +1,6 @@
 "use client"
 
 import { AnimatePresence, motion } from "motion/react"
-import { useActionState } from "react"
 
 import { registerMaterialLead, type MaterialLeadState } from "@/app/actions/material-leads"
 import { ShimmerSubmit } from "@/components/buttons/shimmer-submit"
@@ -11,6 +10,7 @@ import { TextField } from "@/components/forms/text-field"
 import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon } from "@/components/icons/hover-icon"
 import { COUNTRIES, SIGNUP_PAGE } from "@/content/sumate"
+import { useFormAction } from "@/hooks/use-form-action"
 import { HONEYPOT_FIELD } from "@/lib/validations/auth"
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -18,7 +18,7 @@ const ease = [0.22, 1, 0.36, 1] as const
 // Formulario de /sumate: nombre y apellido, email y país. Al enviarlo se guarda el contacto y le
 // muestra el agradecimiento (el correo sale solo si el envío está configurado).
 export function SignupForm() {
-  const [state, formAction, pending] = useActionState<MaterialLeadState, FormData>(registerMaterialLead, {
+  const [state, formAction, pending, submittedValue] = useFormAction<MaterialLeadState>(registerMaterialLead, {
     status: "idle",
   })
   const errors = state.status === "error" ? state.fieldErrors : undefined
@@ -60,6 +60,7 @@ export function SignupForm() {
           <TextField
             label="Nombre y apellido"
             name="fullName"
+            defaultValue={submittedValue("fullName")}
             autoComplete="name"
             placeholder="Nombre y apellido"
             required
@@ -68,6 +69,7 @@ export function SignupForm() {
           <TextField
             label="Email"
             name="email"
+            defaultValue={submittedValue("email")}
             type="email"
             inputMode="email"
             autoComplete="email"
@@ -77,7 +79,15 @@ export function SignupForm() {
             required
             error={errors?.email?.[0]}
           />
-          <SelectField label="País" name="country" defaultValue="" required error={errors?.country?.[0]}>
+          <SelectField
+            // La lista no toma un valor nuevo después de dibujada: se vuelve a crear con el elegido
+            key={submittedValue("country")}
+            label="País"
+            name="country"
+            defaultValue={submittedValue("country") ?? ""}
+            required
+            error={errors?.country?.[0]}
+          >
             <option value="" disabled>
               Elegí tu país
             </option>

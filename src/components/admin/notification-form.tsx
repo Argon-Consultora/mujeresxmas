@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useState } from "react"
+import { useState } from "react"
 import { z } from "zod"
 
 import { sendNotification, type SendNotificationState } from "@/app/actions/notifications"
@@ -8,6 +8,8 @@ import { ShimmerSubmit } from "@/components/buttons/shimmer-submit"
 import { FormMessage } from "@/components/forms/form-message"
 import { TextAreaField } from "@/components/forms/text-area-field"
 import { TextField } from "@/components/forms/text-field"
+import { useFormAction } from "@/hooks/use-form-action"
+import { MAYBE_SENT } from "@/lib/try-action"
 import { type NotificationField, notificationSchema } from "@/lib/validations/notification"
 
 type FieldErrors = Partial<Record<NotificationField, string[]>>
@@ -18,13 +20,14 @@ const EMPTY = { title: "", body: "", link: "" }
 export function NotificationForm() {
   const [values, setValues] = useState(EMPTY)
   // Al enviarse bien, el formulario queda vacío para la próxima
-  const [state, formAction, pending] = useActionState<SendNotificationState, FormData>(
+  const [state, formAction, pending] = useFormAction<SendNotificationState>(
     async (prev, formData) => {
       const result = await sendNotification(prev, formData)
       if (result.status === "sent") setValues(EMPTY)
       return result
     },
-    { status: "idle" }
+    { status: "idle" },
+    MAYBE_SENT
   )
   const [clientErrors, setClientErrors] = useState<FieldErrors>({})
 

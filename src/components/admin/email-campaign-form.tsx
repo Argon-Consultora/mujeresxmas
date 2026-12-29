@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useState } from "react"
+import { useState } from "react"
 import { z } from "zod"
 
 import { sendEmailCampaign, type EmailCampaignState } from "@/app/actions/email-campaigns"
@@ -11,6 +11,8 @@ import { TextField } from "@/components/forms/text-field"
 import { TextareaField } from "@/components/forms/textarea-field"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { ALL_AUDIENCE } from "@/content/sumate"
+import { useFormAction } from "@/hooks/use-form-action"
+import { MAYBE_SENT } from "@/lib/try-action"
 import { type EmailCampaignField, emailCampaignSchema } from "@/lib/validations/material-lead"
 
 type FieldErrors = Partial<Record<EmailCampaignField, string[]>>
@@ -36,13 +38,14 @@ export function EmailCampaignForm({
 }) {
   const [values, setValues] = useState(EMPTY)
   const [clientErrors, setClientErrors] = useState<FieldErrors>({})
-  const [state, formAction, pending] = useActionState<EmailCampaignState, FormData>(
+  const [state, formAction, pending] = useFormAction<EmailCampaignState>(
     async (prev, formData) => {
       const result = await sendEmailCampaign(prev, formData)
       if (result.status === "sent") setValues(EMPTY)
       return result
     },
-    { status: "idle" }
+    { status: "idle" },
+    MAYBE_SENT
   )
 
   const serverErrors = state.status === "error" ? state.fieldErrors : undefined

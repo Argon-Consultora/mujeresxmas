@@ -1,7 +1,7 @@
 "use client"
 
 import { AnimatePresence, motion } from "motion/react"
-import { useActionState, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 import { requestCompanyProposal, type CompanyLeadState } from "@/app/actions/company-leads"
 import { ShimmerSubmit } from "@/components/buttons/shimmer-submit"
@@ -11,6 +11,7 @@ import { TextField } from "@/components/forms/text-field"
 import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon } from "@/components/icons/hover-icon"
 import { COMPANIES_FORM, COMPANIES_FORM_ID, COMPANY_AUDIENCES } from "@/content/empresas"
+import { useFormAction } from "@/hooks/use-form-action"
 import { HONEYPOT_FIELD } from "@/lib/validations/auth"
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -18,7 +19,7 @@ const ease = [0.22, 1, 0.36, 1] as const
 // Formulario de pedido de propuesta de la página de Empresas. Valida en el servidor y, si sale
 // bien, muestra el agradecimiento en lugar del formulario.
 export function CompanyLeadForm() {
-  const [state, formAction, pending] = useActionState<CompanyLeadState, FormData>(requestCompanyProposal, {
+  const [state, formAction, pending, submittedValue] = useFormAction<CompanyLeadState>(requestCompanyProposal, {
     status: "idle",
   })
   const errors = state.status === "error" ? state.fieldErrors : undefined
@@ -73,6 +74,7 @@ export function CompanyLeadForm() {
             <TextField
               label="Nombre y apellido"
               name="fullName"
+            defaultValue={submittedValue("fullName")}
               autoComplete="name"
               placeholder="Nombre y apellido"
               required
@@ -81,6 +83,7 @@ export function CompanyLeadForm() {
             <TextField
               label="Empresa u organización"
               name="company"
+            defaultValue={submittedValue("company")}
               autoComplete="organization"
               placeholder="Nombre de la organización"
               required
@@ -90,6 +93,7 @@ export function CompanyLeadForm() {
           <TextField
             label="Email laboral"
             name="email"
+            defaultValue={submittedValue("email")}
             type="email"
             inputMode="email"
             autoComplete="email"

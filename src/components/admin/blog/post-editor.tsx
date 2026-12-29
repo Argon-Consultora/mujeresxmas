@@ -29,6 +29,7 @@ import {
 } from "@/lib/blog-shared"
 import type { ContentStatus } from "@/lib/content-status"
 import { SITE_URL } from "@/config/site-url"
+import { tryAction } from "@/lib/try-action"
 import { cn } from "@/lib/utils"
 import {
   countWords,
@@ -177,7 +178,7 @@ export function PostEditor({ post, categories: initialCategories }: PostEditorPr
     }
 
     startTransition(async () => {
-      const result = await savePost(id, input)
+      const result = await tryAction(() => savePost(id, input), (message) => ({ status: "error" as const, message }))
       if (result.status === "error") {
         setErrors(result.fieldErrors ?? {})
         notifyError(result.message ?? "Revisá los campos marcados en rojo.")
@@ -211,7 +212,7 @@ export function PostEditor({ post, categories: initialCategories }: PostEditorPr
   function handleDelete() {
     if (!id) return
     startTransition(async () => {
-      const result = await deletePost(id)
+      const result = await tryAction(() => deletePost(id), (message) => ({ ok: false as const, message }))
       if (!result.ok) {
         notifyError(result.message)
         return
@@ -233,7 +234,7 @@ export function PostEditor({ post, categories: initialCategories }: PostEditorPr
     const name = newCategory?.trim()
     if (!name) return
     startTransition(async () => {
-      const result = await saveCategory(null, { name, slug: slugify(name), description: "" })
+      const result = await tryAction(() => saveCategory(null, { name, slug: slugify(name), description: "" }), (message) => ({ status: "error" as const, message }))
       if (result.status === "error") {
         notifyError(
           result.message ?? result.fieldErrors?.slug?.[0] ?? result.fieldErrors?.name?.[0] ?? "Revisá el nombre."

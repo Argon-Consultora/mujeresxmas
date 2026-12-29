@@ -11,6 +11,7 @@ import { TextareaField } from "@/components/forms/textarea-field"
 import { pillLinkVariants } from "@/components/pill-link"
 import { useToast } from "@/components/toast/toaster"
 import type { BlogCategory } from "@/lib/blog-shared"
+import { tryAction } from "@/lib/try-action"
 import { cn } from "@/lib/utils"
 import { type CategoryField, categorySchema, slugify } from "@/lib/validations/blog"
 
@@ -54,7 +55,7 @@ export function CategoryManager({ categories }: { categories: BlogCategory[] }) 
       return
     }
     startTransition(async () => {
-      const result = await saveCategory(editingId, values)
+      const result = await tryAction(() => saveCategory(editingId, values), (message) => ({ status: "error" as const, message }))
       if (result.status === "error") {
         setErrors(result.fieldErrors ?? {})
         if (result.message)
@@ -73,7 +74,7 @@ export function CategoryManager({ categories }: { categories: BlogCategory[] }) 
 
   function handleDelete(id: string) {
     startTransition(async () => {
-      const result = await deleteCategory(id)
+      const result = await tryAction(() => deleteCategory(id), (message) => ({ ok: false as const, message }))
       setConfirmingId(null)
       if (!result.ok) {
         toast({ id: "blog-category", tone: "error", title: "Algo no salió bien", message: result.message })

@@ -1,6 +1,7 @@
 import { setMemberView } from "@/app/actions/admin"
 import { AdminNav } from "@/components/admin/admin-nav"
 import { ADMIN_GRID_CLASS } from "@/components/admin/admin-ui"
+import { ActionForm } from "@/components/forms/action-form"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { Band, PAGE_WIDTH_CLASS } from "@/components/page-band"
 import { BrandHighlight } from "@/components/page-hero"
@@ -21,7 +22,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           Panel de <BrandHighlight>la comunidad</BrandHighlight>
         </h1>
         <IconHoverArea className="w-fit">
-          <form action={setMemberView.bind(null, true)}>
+          <ActionForm action={setMemberView.bind(null, true)}>
             <RippleButton
               type="submit"
               rippleColor={BRAND_HEX.pink}
@@ -32,7 +33,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
                 Ver como usuario
               </span>
             </RippleButton>
-          </form>
+          </ActionForm>
         </IconHoverArea>
       </Band>
 

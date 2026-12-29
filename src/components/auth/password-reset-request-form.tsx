@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { useActionState, useState } from "react"
+import { useState } from "react"
 
 import { requestPasswordReset, type PasswordResetState } from "@/app/actions/auth"
 import { ShimmerSubmit } from "@/components/buttons/shimmer-submit"
@@ -11,13 +11,14 @@ import { HoverIcon } from "@/components/icons/hover-icon"
 import { FormMessage } from "@/components/forms/form-message"
 import { TextField } from "@/components/forms/text-field"
 import { ROUTES } from "@/config/navigation"
+import { useFormAction } from "@/hooks/use-form-action"
 import { emailSchema, HONEYPOT_FIELD } from "@/lib/validations/auth"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 // Pide el link para elegir una contraseña nueva.
 export function PasswordResetRequestForm() {
-  const [state, formAction, pending] = useActionState<PasswordResetState, FormData>(requestPasswordReset, {
+  const [state, formAction, pending] = useFormAction<PasswordResetState>(requestPasswordReset, {
     status: "idle",
   })
   const [email, setEmail] = useState("")

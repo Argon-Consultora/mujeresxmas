@@ -10,6 +10,7 @@ import { UserAvatar } from "@/components/site-header/user-menu"
 import { useIconAnimation } from "@/hooks/use-icon-animation"
 import { createClient } from "@/lib/supabase/client"
 import type { CurrentUser } from "@/lib/supabase/user"
+import { tryAction } from "@/lib/try-action"
 import { cn } from "@/lib/utils"
 import { AVATAR_MAX_BYTES, AVATAR_SIZE_PX, AVATAR_SOURCE_MAX_BYTES, AVATAR_TYPES } from "@/lib/validations/profile"
 
@@ -99,7 +100,7 @@ export function AvatarUploader({
   function handleRemove() {
     setError(undefined)
     startTransition(async () => {
-      const result = await removeAvatar()
+      const result = await tryAction(removeAvatar, (message) => ({ ok: false as const, message }))
       if (result.ok) setPreview(null)
       else setError(result.message)
     })

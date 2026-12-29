@@ -11,7 +11,7 @@ import { NumberTicker } from "@/components/ui/number-ticker"
 import { listMembers, memberStats } from "@/lib/admin"
 import { isKieroLive } from "@/lib/kiero"
 import { kieroStatusLabel, listKieroAccounts } from "@/lib/kiero-accounts"
-import { formatShortDate } from "@/lib/format"
+import { formatRecentDay, formatShortDate } from "@/lib/format"
 
 export const metadata: Metadata = {
   title: "Administración",
@@ -55,7 +55,7 @@ async function MembersDashboard() {
       kieroLabel: account ? kieroStatusLabel(account) : null,
       kieroActive: Boolean(account && !account.canceledAt),
       joinedLabel: formatShortDate(member.joinedAt),
-      lastSeenLabel: member.lastSignInAt ? formatShortDate(member.lastSignInAt) : null,
+      lastSeenLabel: member.lastSignInAt ? formatRecentDay(member.lastSignInAt) : null,
     }
   })
 
@@ -82,7 +82,12 @@ async function MembersDashboard() {
       <BlurFade delay={0.3} inView>
         <AccountCard>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-medium text-muted-foreground">Usuarios</h2>
+            <h2 className="flex items-center gap-2.5 font-heading text-xl font-semibold tracking-[-0.01em]">
+              Usuarios
+              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-foreground/[0.06] px-2 font-sans text-xs font-medium tracking-normal tabular-nums">
+                {rows.length}
+              </span>
+            </h2>
             {!isKieroLive() && (
               <p className="inline-flex items-center gap-2 rounded-md bg-foreground/[0.05] px-3 py-1.5 text-xs text-muted-foreground">
                 <span aria-hidden className="size-1.5 rounded-full bg-brand" />

@@ -7,6 +7,7 @@ import { setMembersKiero, type BulkKieroResult } from "@/app/actions/kiero"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { BULK_KIERO_MAX } from "@/config/kiero"
+import { tryAction } from "@/lib/try-action"
 import { cn } from "@/lib/utils"
 
 export type BulkMember = { id: string; name: string; email: string; kieroActive: boolean }
@@ -48,9 +49,13 @@ export function MembersBulkActions({ selected, onClear }: { selected: BulkMember
   const confirm = () =>
     startTransition(async () => {
       setError(null)
-      const response = await setMembersKiero(
-        targets.map((m) => m.id),
-        activate
+      const response = await tryAction(
+        () =>
+          setMembersKiero(
+            targets.map((m) => m.id),
+            activate
+          ),
+        (message) => ({ status: "error" as const, message })
       )
       if (response.status === "error") setError(response.message)
       else setResult(response)

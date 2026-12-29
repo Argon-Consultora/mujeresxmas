@@ -1,10 +1,11 @@
 "use client"
 
 import { Dialog } from "@base-ui/react/dialog"
-import { useActionState, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 import { setMemberKiero, type KieroActionState } from "@/app/actions/kiero"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
+import { useFormAction } from "@/hooks/use-form-action"
 import { cn } from "@/lib/utils"
 
 type KieroToggleProps = {
@@ -23,7 +24,7 @@ const BUTTON_BASE =
 // Kiero de verdad (alta = correo de invitación), antes pide confirmar en una ventana.
 export function KieroToggle({ userId, label, active, name, email }: KieroToggleProps) {
   const [open, setOpen] = useState(false)
-  const [state, formAction, pending] = useActionState<KieroActionState>(setMemberKiero.bind(null, userId, !active), {
+  const [state, formAction, pending] = useFormAction<KieroActionState>(setMemberKiero.bind(null, userId, !active), {
     status: "idle",
   })
 
@@ -36,21 +37,24 @@ export function KieroToggle({ userId, label, active, name, email }: KieroToggleP
   const who = name || email
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {label && (
-        <span
-          className={cn(
-            "inline-flex h-6 items-center gap-1.5 rounded-md px-2 text-xs font-medium whitespace-nowrap",
-            active ? "bg-brand-green/15 text-brand-green-strong" : "text-muted-foreground ring-1 ring-border"
-          )}
-        >
-          <span aria-hidden className={cn("size-1.5 rounded-full", active ? "bg-brand-green" : "bg-foreground/30")} />
-          {label}
-        </span>
-      )}
+    // En las tarjetas (celular), en una línea; en la tabla, la acción va debajo del estado
+    <div className="flex flex-wrap items-center justify-end gap-x-2 xl:flex-col xl:items-start">
+      <span className="inline-flex items-center gap-2 text-sm whitespace-nowrap">
+        <span aria-hidden className={cn("size-2 rounded-full", active ? "bg-brand-green" : "bg-foreground/25")} />
+        {label ?? "Sin tienda"}
+      </span>
 
       <Dialog.Root open={open} onOpenChange={(next) => !pending && setOpen(next)}>
-        <Dialog.Trigger className={cn(BUTTON_BASE, "h-7 px-2.5 text-xs ring-1 ring-border hover:bg-foreground/[0.04]")}>
+        <Dialog.Trigger
+          aria-label={`${active ? "Dar de baja" : "Dar de alta"} en Kiero a ${who}`}
+          className={cn(
+            BUTTON_BASE,
+            "h-8 px-2 text-sm xl:-ml-2 xl:h-7",
+            active
+              ? "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground"
+              : "text-brand-green-strong hover:bg-brand-green/15"
+          )}
+        >
           {active ? "Dar de baja" : "Dar de alta"}
         </Dialog.Trigger>
         <Dialog.Portal>

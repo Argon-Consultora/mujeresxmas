@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react"
 
 import { setAutoEmails } from "@/app/actions/site-settings"
+import { tryAction } from "@/lib/try-action"
 import { cn } from "@/lib/utils"
 
 const AFFECTED = [
@@ -22,7 +23,7 @@ export function AutoEmailsSwitch({ enabled }: { enabled: boolean }) {
     setOn(next)
     setError(null)
     startTransition(async () => {
-      const result = await setAutoEmails(next)
+      const result = await tryAction(() => setAutoEmails(next), (message) => ({ status: "error" as const, message }))
       if (result.status === "error") {
         setOn(!next)
         setError(result.message)

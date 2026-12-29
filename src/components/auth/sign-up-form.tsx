@@ -1,7 +1,7 @@
 "use client"
 
 import { AnimatePresence, motion } from "motion/react"
-import { useActionState, useState } from "react"
+import { useState } from "react"
 import { z } from "zod"
 
 import { signUp, type SignUpState } from "@/app/actions/auth"
@@ -15,6 +15,7 @@ import { FormMessage } from "@/components/forms/form-message"
 import { PasswordField } from "@/components/forms/password-field"
 import { TextField } from "@/components/forms/text-field"
 import { ROUTES } from "@/config/navigation"
+import { useFormAction } from "@/hooks/use-form-action"
 import { HONEYPOT_FIELD, signUpSchema } from "@/lib/validations/auth"
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -24,7 +25,7 @@ type FieldErrors = { email?: string[]; password?: string[] }
 // Formulario de registro: correo y contraseña. Valida en el navegador con el mismo esquema
 // que el servidor y, al terminar, muestra el aviso para confirmar el correo.
 export function SignUpForm() {
-  const [state, formAction, pending] = useActionState<SignUpState, FormData>(signUp, { status: "idle" })
+  const [state, formAction, pending] = useFormAction<SignUpState>(signUp, { status: "idle" })
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [clientErrors, setClientErrors] = useState<FieldErrors>({})

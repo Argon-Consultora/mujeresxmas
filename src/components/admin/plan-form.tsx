@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useState } from "react"
+import { useState } from "react"
 import { z } from "zod"
 
 import { updatePlan, type UpdatePlanState } from "@/app/actions/plans"
@@ -8,6 +8,7 @@ import { ShimmerSubmit } from "@/components/buttons/shimmer-submit"
 import { FormMessage } from "@/components/forms/form-message"
 import { TextAreaField } from "@/components/forms/text-area-field"
 import { TextField } from "@/components/forms/text-field"
+import { useFormAction } from "@/hooks/use-form-action"
 import type { Plan } from "@/lib/plans"
 import { FREE_PLAN_ID, type PlanField, planSchema } from "@/lib/validations/plan"
 
@@ -24,7 +25,7 @@ export function PlanForm({ plan }: { plan: Plan }) {
     price: plan.priceArs === null ? "" : PRICE_FORMAT.format(plan.priceArs),
     features: plan.features.join("\n"),
   })
-  const [state, formAction, pending] = useActionState<UpdatePlanState, FormData>(updatePlan.bind(null, plan.id), {
+  const [state, formAction, pending] = useFormAction<UpdatePlanState>(updatePlan.bind(null, plan.id), {
     status: "idle",
   })
   const [clientErrors, setClientErrors] = useState<FieldErrors>({})

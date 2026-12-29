@@ -6,6 +6,7 @@ import { addComment, deleteComment } from "@/app/actions/blog-comments"
 import { ShimmerSubmit } from "@/components/buttons/shimmer-submit"
 import { TextareaField } from "@/components/forms/textarea-field"
 import { useToast } from "@/components/toast/toaster"
+import { tryAction } from "@/lib/try-action"
 import { COMMENT_MAX, commentSchema } from "@/lib/validations/blog"
 
 const TOAST_ERROR = { id: "blog-comment", tone: "error", title: "Algo no salió bien" } as const
@@ -25,7 +26,7 @@ export function CommentForm({ postId, authorName }: { postId: string; authorName
       return
     }
     startTransition(async () => {
-      const result = await addComment(postId, body)
+      const result = await tryAction(() => addComment(postId, body), (message) => ({ ok: false as const, message }))
       if (!result.ok) {
         if (result.field) setError(result.message)
         else toast({ ...TOAST_ERROR, message: result.message })
@@ -89,7 +90,7 @@ export function CommentDelete({ id }: { id: string }) {
         disabled={pending}
         onClick={() =>
           startTransition(async () => {
-            const result = await deleteComment(id)
+            const result = await tryAction(() => deleteComment(id), (message) => ({ ok: false as const, message }))
             if (!result.ok) {
               setConfirming(false)
               toast({ ...TOAST_ERROR, message: result.message })

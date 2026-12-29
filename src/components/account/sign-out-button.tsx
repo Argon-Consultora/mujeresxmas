@@ -1,6 +1,7 @@
 "use client"
 
 import { signOut } from "@/app/actions/auth"
+import { ActionForm } from "@/components/forms/action-form"
 import { LogoutIcon, type LogoutIconHandle } from "@/components/icons/logout"
 import { RippleButton } from "@/components/ui/ripple-button"
 import { BRAND_HEX } from "@/config/brand-effects"
@@ -12,7 +13,7 @@ export function SignOutButton({ className }: { className?: string }) {
   const { iconRef, triggerProps } = useIconAnimation<LogoutIconHandle>()
 
   return (
-    <form action={signOut} className={className}>
+    <ActionForm action={signOut} className={className}>
       <RippleButton
         type="submit"
         rippleColor={BRAND_HEX.pink}
@@ -27,6 +28,6 @@ export function SignOutButton({ className }: { className?: string }) {
           Cerrar sesión
         </span>
       </RippleButton>
-    </form>
+    </ActionForm>
   )
 }

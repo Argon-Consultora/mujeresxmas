@@ -1,15 +1,14 @@
 "use client"
 
-import { useActionState } from "react"
-
 import { startSubscription, type SubscribeState } from "@/app/actions/payments"
 import { ShimmerSubmit } from "@/components/buttons/shimmer-submit"
 import { PAYMENTS } from "@/content/pagos"
+import { useFormAction } from "@/hooks/use-form-action"
 
 // Botón "Suscribirme" de un plan pago: lleva al formulario de Pay per TIC. Si algo falla, el error
 // queda debajo del botón.
 export function SubscribeButton({ planId, testMode = false }: { planId: string; testMode?: boolean }) {
-  const [state, formAction, pending] = useActionState<SubscribeState>(startSubscription.bind(null, planId), {
+  const [state, formAction, pending] = useFormAction<SubscribeState>(startSubscription.bind(null, planId), {
     status: "idle",
   })
   return (

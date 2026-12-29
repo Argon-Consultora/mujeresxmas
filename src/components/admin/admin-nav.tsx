@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { useId, useState } from "react"
 
 import { setShowPendingSections } from "@/app/actions/admin"
+import { ActionForm } from "@/components/forms/action-form"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { ADMIN_NAV, ROUTES } from "@/config/navigation"
 import { cn } from "@/lib/utils"
@@ -76,7 +77,7 @@ export function AdminNav({ showPending }: { showPending: boolean }) {
         </div>
 
         <IconHoverArea className="mt-4 border-t border-border pt-3 lg:mt-6">
-          <form action={setShowPendingSections.bind(null, !showPending)}>
+          <ActionForm action={setShowPendingSections.bind(null, !showPending)}>
             <button
               type="submit"
               className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-lg px-3 text-left text-[13px] text-muted-foreground transition-colors duration-300 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 lg:px-4"
@@ -84,7 +85,7 @@ export function AdminNav({ showPending }: { showPending: boolean }) {
               <HoverIcon name={showPending ? "eye-off" : "eye"} size={14} className="shrink-0" />
               {showPending ? "Ocultar en preparación" : "Mostrar en preparación"}
             </button>
-          </form>
+          </ActionForm>
         </IconHoverArea>
       </div>
     </nav>

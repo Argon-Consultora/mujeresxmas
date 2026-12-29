@@ -1,11 +1,12 @@
 "use client"
 
 import { Dialog } from "@base-ui/react/dialog"
-import { useActionState, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 import { cancelMembership, type CancelState } from "@/app/actions/payments"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { PAYMENTS } from "@/content/pagos"
+import { useFormAction } from "@/hooks/use-form-action"
 import { cn } from "@/lib/utils"
 
 const BUTTON_BASE =
@@ -15,7 +16,7 @@ const BUTTON_BASE =
 // hasta el vencimiento y después pasa a Inicio.
 export function CancelSubscription({ planName, until }: { planName: string; until: string }) {
   const [open, setOpen] = useState(false)
-  const [state, formAction, pending] = useActionState<CancelState>(cancelMembership, { status: "idle" })
+  const [state, formAction, pending] = useFormAction<CancelState>(cancelMembership, { status: "idle" })
   const copy = PAYMENTS.cancel
 
   useEffect(() => {

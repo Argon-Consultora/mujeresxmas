@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { useActionState, useState } from "react"
+import { useState } from "react"
 
 import { updatePassword, type UpdatePasswordState } from "@/app/actions/auth"
 import { PasswordChecklist } from "@/components/auth/password-checklist"
@@ -13,13 +13,14 @@ import { FormMessage } from "@/components/forms/form-message"
 import { HoverIcon } from "@/components/icons/hover-icon"
 import { PasswordField } from "@/components/forms/password-field"
 import { ROUTES } from "@/config/navigation"
+import { useFormAction } from "@/hooks/use-form-action"
 import { newPasswordSchema } from "@/lib/validations/auth"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 // Elige la contraseña nueva. Funciona con la sesión que abre el link del correo de recuperación.
 export function NewPasswordForm() {
-  const [state, formAction, pending] = useActionState<UpdatePasswordState, FormData>(updatePassword, {
+  const [state, formAction, pending] = useFormAction<UpdatePasswordState>(updatePassword, {
     status: "idle",
   })
   const [password, setPassword] = useState("")

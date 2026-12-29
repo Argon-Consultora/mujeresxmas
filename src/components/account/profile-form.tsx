@@ -1,12 +1,13 @@
 "use client"
 
-import { useActionState, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import { z } from "zod"
 
 import { updateProfile, type ProfileState } from "@/app/actions/profile"
 import { ShimmerSubmit } from "@/components/buttons/shimmer-submit"
 import { FormMessage } from "@/components/forms/form-message"
 import { TextField } from "@/components/forms/text-field"
+import { useFormAction } from "@/hooks/use-form-action"
 import { cn } from "@/lib/utils"
 import { PROFILE_FIELDS, profileSchema, type ProfileField } from "@/lib/validations/profile"
 
@@ -24,7 +25,7 @@ export function ProfileForm({
   wide?: boolean
   onSaved?: () => void
 }) {
-  const [state, formAction, pending] = useActionState<ProfileState, FormData>(updateProfile, { status: "idle" })
+  const [state, formAction, pending] = useFormAction<ProfileState>(updateProfile, { status: "idle" })
   const [values, setValues] = useState(initialValues)
   const [clientErrors, setClientErrors] = useState<FieldErrors>({})
 

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react"
 
 import { signOut } from "@/app/actions/auth"
 import { ShimmerLink } from "@/components/buttons/shimmer-link"
+import { ActionForm } from "@/components/forms/action-form"
 import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon } from "@/components/icons/hover-icon"
 import { UserAvatar } from "@/components/site-header/user-menu"
@@ -257,14 +258,14 @@ export function MobileMenu({ user, adminView = null, isActive, pathnameIs, onNav
               >
                 Mi cuenta
               </Link>
-              <form action={signOut}>
+              <ActionForm action={signOut}>
                 <button
                   type="submit"
                   className="flex h-10 w-full cursor-pointer items-center justify-center rounded-lg text-sm font-medium text-muted-foreground ring-1 ring-border transition-colors hover:text-foreground hover:ring-foreground/20"
                 >
                   Cerrar sesión
                 </button>
-              </form>
+              </ActionForm>
             </div>
           </div>
         ) : (

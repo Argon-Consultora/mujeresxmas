@@ -9,6 +9,7 @@ import { FormMessage } from "@/components/forms/form-message"
 import { UploadIcon, type UploadIconHandle } from "@/components/icons/upload"
 import { useIconAnimation } from "@/hooks/use-icon-animation"
 import { createClient } from "@/lib/supabase/client"
+import { tryAction } from "@/lib/try-action"
 import {
   AVATAR_SOURCE_MAX_BYTES,
   AVATAR_TYPES,
@@ -116,7 +117,7 @@ export function CoverUploader({
   function handleRemove() {
     setError(undefined)
     startTransition(async () => {
-      const result = await removeCover()
+      const result = await tryAction(removeCover, (message) => ({ ok: false as const, message }))
       if (result.ok) {
         setPreview(null)
         setRemoved(true)

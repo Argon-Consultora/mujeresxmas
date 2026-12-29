@@ -9,6 +9,7 @@ import { useToast } from "@/components/toast/toaster"
 import { fromArgentinaInput, isFutureDate, toArgentinaInput } from "@/lib/blog-shared"
 import { removeContentFile } from "@/lib/content-files"
 import type { ContentStatus } from "@/lib/content-status"
+import { tryAction } from "@/lib/try-action"
 
 type SaveResult = {
   status: "saved" | "error"
@@ -85,7 +86,7 @@ export function useContentEditor<Values extends { publishedLocal: string }, Inpu
       return
     }
     startTransition(async () => {
-      const result = await options.save(id, input)
+      const result = await tryAction(() => options.save(id, input), (message) => ({ status: "error" as const, message }))
       if (result.status === "error") {
         setErrors(result.fieldErrors ?? {})
         notifyError(result.message ?? "Revisá los campos marcados en rojo.")
@@ -117,7 +118,7 @@ export function useContentEditor<Values extends { publishedLocal: string }, Inpu
   function remove() {
     if (!id) return
     startTransition(async () => {
-      const result = await options.remove(id)
+      const result = await tryAction(() => options.remove(id), (message) => ({ ok: false as const, message }))
       if (!result.ok) {
         notifyError(result.message)
         return

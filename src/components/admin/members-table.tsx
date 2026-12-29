@@ -29,14 +29,14 @@ function matches(member: MemberRow, query: string) {
     .some((value) => value!.toLowerCase().includes(query))
 }
 
-function Badge({ tone = "soft", children }: { tone?: "soft" | "solid" | "outline"; children: React.ReactNode }) {
+function Badge({ tone = "soft", children }: { tone?: "soft" | "green" | "outline"; children: React.ReactNode }) {
   return (
     <span
       className={cn(
         "inline-flex h-6 shrink-0 items-center rounded-md px-2.5 text-xs font-medium whitespace-nowrap",
         tone === "soft" && "bg-brand-soft text-foreground",
-        tone === "solid" && "bg-primary text-primary-foreground",
-        tone === "outline" && "text-muted-foreground ring-1 ring-border"
+        tone === "green" && "h-5 bg-brand-green/20 px-2 text-brand-green-strong",
+        tone === "outline" && "h-5 px-2 text-muted-foreground ring-1 ring-border"
       )}
     >
       {children}
@@ -47,7 +47,7 @@ function Badge({ tone = "soft", children }: { tone?: "soft" | "solid" | "outline
 function MemberBadges({ member }: { member: MemberRow }) {
   return (
     <>
-      {member.isAdmin && <Badge tone="solid">Admin</Badge>}
+      {member.isAdmin && <Badge tone="green">Admin</Badge>}
       {!member.emailConfirmed && <Badge tone="outline">Sin confirmar</Badge>}
     </>
   )
@@ -56,12 +56,17 @@ function MemberBadges({ member }: { member: MemberRow }) {
 function Identity({ member }: { member: MemberRow }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <UserAvatar user={member} className="size-10 shrink-0" />
+      <UserAvatar user={member} className="size-11 shrink-0" />
       <div className="min-w-0">
-        <p className="truncate text-sm font-medium">
-          {fullName(member) || <span className="text-muted-foreground">Sin nombre</span>}
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <p className="max-w-full truncate text-[15px] font-semibold">
+            {fullName(member) || <span className="font-medium text-muted-foreground">Sin nombre</span>}
+          </p>
+          <MemberBadges member={member} />
+        </div>
+        <p title={member.email} className="mt-0.5 truncate text-sm text-muted-foreground">
+          {member.email}
         </p>
-        <p className="truncate text-sm text-muted-foreground">{member.email}</p>
       </div>
     </div>
   )
@@ -144,10 +149,9 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
             className="h-11 w-full rounded-lg border border-border bg-background/80 pr-4 pl-10 text-sm transition-[border-color,box-shadow] outline-none placeholder:text-muted-foreground/70 focus:border-foreground/25 focus:ring-3 focus:ring-ring/20"
           />
         </label>
-        <p className="text-sm text-muted-foreground">
-          {visible.length === members.length
-            ? `${members.length} ${members.length === 1 ? "usuario" : "usuarios"}`
-            : `${visible.length} de ${members.length}`}
+        {/* El total está al lado del título; acá, cuántos quedan con la búsqueda */}
+        <p aria-live="polite" className="text-sm text-muted-foreground">
+          {deferredQuery && `${visible.length} de ${members.length}`}
         </p>
       </div>
 
@@ -180,17 +184,17 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
           {/* Escritorio, desde el ancho en que entran todas las columnas al lado de la barra lateral */}
           <div className="hidden overflow-hidden rounded-lg border border-border/70 xl:block">
             <table className="w-full table-fixed text-left text-sm">
-              <thead className="bg-foreground/[0.025] text-xs text-muted-foreground">
+              <thead className="border-b border-border/70 bg-foreground/[0.025] text-[13px] text-muted-foreground">
                 <tr>
                   <th className="w-12 py-3 pr-0 pl-4">
                     <SelectBox checked={allVisible} onChange={toggleVisible} label="Elegir todos los de la lista" />
                   </th>
-                  <th className="w-[27%] px-3 py-3 font-medium">Usuario</th>
-                  <th className="w-[17%] px-3 py-3 font-medium">Emprendimiento</th>
+                  <th className="w-[31%] px-3 py-3 font-medium">Usuario</th>
+                  <th className="w-[19%] px-3 py-3 font-medium">Emprendimiento</th>
                   <th className="w-[11%] px-3 py-3 font-medium">Plan</th>
-                  <th className="w-[17%] px-3 py-3 font-medium">Kiero</th>
-                  <th className="w-[12.5%] px-3 py-3 font-medium">Se sumó</th>
-                  <th className="w-[12.5%] px-3 py-3 font-medium">Último ingreso</th>
+                  <th className="w-[14%] px-3 py-3 font-medium">Kiero</th>
+                  <th className="w-[11%] px-3 py-3 font-medium">Se sumó</th>
+                  <th className="w-[14%] py-3 pr-4 pl-3 font-medium">Último ingreso</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/70">
@@ -202,29 +206,24 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
                       selectedIds.has(member.id) && "bg-brand-green/[0.06] hover:bg-brand-green/[0.08]"
                     )}
                   >
-                    <td className="py-3 pr-0 pl-4">
+                    <td className="py-4 pr-0 pl-4">
                       <SelectBox
                         checked={selectedIds.has(member.id)}
                         onChange={(on) => toggleOne(member.id, on)}
                         label={`Elegir a ${fullName(member) || member.email}`}
                       />
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-4">
                       <Identity member={member} />
-                      {(member.isAdmin || !member.emailConfirmed) && (
-                        <div className="mt-2 ml-13 flex flex-wrap gap-1.5">
-                          <MemberBadges member={member} />
-                        </div>
-                      )}
                     </td>
-                    <td className="px-3 py-3">
-                      <p className="truncate">
+                    <td className="px-3 py-4">
+                      <p title={member.businessName ?? undefined} className="truncate">
                         {member.businessName || <span className="text-muted-foreground">—</span>}
                       </p>
                       {member.city && <p className="truncate text-sm text-muted-foreground">{member.city}</p>}
                     </td>
-                    <td className="px-3 py-3">{member.planName ? <Badge>{member.planName}</Badge> : "—"}</td>
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-4">{member.planName ? <Badge>{member.planName}</Badge> : "—"}</td>
+                    <td className="px-3 py-4">
                       <KieroToggle
                         userId={member.id}
                         label={member.kieroLabel}
@@ -233,8 +232,8 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
                         email={member.email}
                       />
                     </td>
-                    <td className="px-3 py-3 text-muted-foreground">{member.joinedLabel}</td>
-                    <td className="px-3 py-3 text-muted-foreground">{member.lastSeenLabel ?? "Nunca"}</td>
+                    <td className="px-3 py-4 text-muted-foreground tabular-nums">{member.joinedLabel}</td>
+                    <td className="py-4 pr-4 pl-3 text-muted-foreground tabular-nums">{member.lastSeenLabel ?? "Nunca"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -242,8 +241,8 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
           </div>
 
           {/* Celular y pantallas medianas */}
-          <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 md:grid-cols-2 xl:hidden">
-            <li className="flex items-center gap-3 px-1 text-sm text-muted-foreground md:col-span-2">
+          <ul className={cn("grid grid-cols-[minmax(0,1fr)] gap-3 xl:hidden", visible.length > 1 && "md:grid-cols-2")}>
+            <li className="flex items-center gap-3 px-4 text-sm text-muted-foreground md:col-span-full">
               <SelectBox checked={allVisible} onChange={toggleVisible} label="Elegir todos los de la lista" />
               Elegir todos
             </li>
@@ -263,12 +262,12 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
                   />
                   <Identity member={member} />
                 </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {member.planName && <Badge>{member.planName}</Badge>}
-                  <MemberBadges member={member} />
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/60 pt-3 text-sm">
+                  <span className="text-muted-foreground">Plan</span>
+                  {member.planName ? <Badge>{member.planName}</Badge> : "—"}
                 </div>
-                <div className="mt-3">
-                  <p className="mb-1.5 text-sm text-muted-foreground">Kiero</p>
+                <div className="mt-2 flex items-center justify-between gap-3 text-sm">
+                  <span className="text-muted-foreground">Kiero</span>
                   <KieroToggle
                     userId={member.id}
                     label={member.kieroLabel}
@@ -277,7 +276,7 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
                     email={member.email}
                   />
                 </div>
-                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border/60 pt-3 text-sm">
                   {member.businessName && (
                     <div className="col-span-2">
                       <dt className="text-muted-foreground">Emprendimiento</dt>

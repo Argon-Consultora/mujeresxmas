@@ -10,6 +10,7 @@ import { IconBadge } from "@/components/icon-badge"
 import { HoverIcon, IconHoverArea } from "@/components/icons/hover-icon"
 import { setNotificationsOpen, useNotificationsOpen } from "@/components/notifications/notifications-store"
 import type { UserNotification } from "@/lib/notifications"
+import { tryAction } from "@/lib/try-action"
 import { cn } from "@/lib/utils"
 
 const FILTERS = [
@@ -45,7 +46,7 @@ export function NotificationsDrawer({ notifications }: { notifications: UserNoti
   const markRead = (ids: string[]) => {
     startTransition(async () => {
       addJustRead(ids)
-      await markNotificationsRead(ids)
+      await tryAction(() => markNotificationsRead(ids), () => undefined)
     })
   }
 
